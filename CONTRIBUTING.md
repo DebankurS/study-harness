@@ -1,0 +1,49 @@
+# Contributing
+
+Thanks for your interest! Bug reports, teaching and testing ideas, and support for more agents are all welcome.
+
+## Development setup
+
+There is nothing to install. The harness is Markdown plus two POSIX shell scripts.
+
+```bash
+make check
+```
+
+`make check` checks shell syntax (and runs ShellCheck if it's installed), checks that every playbook has a Claude Code wrapper and a row in the `AGENTS.md` command table, checks that the track templates keep the headings `scripts/status.sh` reads, smoke-tests `status.sh` on a throwaway track, and checks relative links in every Markdown file. CI runs the same thing.
+
+To try a change for real, open your agent in the repo and run the command you changed against a scratch track (`/track-new scratch`). Delete `data/scratch/` when you're done.
+
+## How the pieces fit
+
+- **`AGENTS.md`** holds the rules every session follows. It's the one file every agent reads, so keep it short.
+- **`playbooks/<name>.md`** is the full procedure for one command, written for any agent.
+- **`.claude/skills/<name>/SKILL.md`** is a thin Claude Code wrapper that says "follow `playbooks/<name>.md`". Logic never goes here.
+- **`skills/study-harness/`** is the installable skill (`npx skills add DebankurS/study-harness`). It only points at the checkout.
+- **`templates/`** is copied into `data/` by `/track-new`. `scripts/status.sh` reads the line under `## Readiness verdict` and `## Next action` in `state.md`, so those headings must stay.
+
+## Conventions
+
+- **Agent-neutral first.** A playbook must work in an agent with no slash commands, no hooks and no subagents. Claude-only conveniences go in `.claude/`.
+- **Context is the budget.** Sessions read files by slice (`grep`, `sed -n`), never whole. A change that makes a session read more needs a reason.
+- **Files are the only memory.** Anything a later session needs must be written to `data/<track>/` at a checkpoint.
+- **Facts are verified.** Example questions and keys in docs must be correct. Cite a source if there's any doubt.
+- **Plain writing.** Short sentences, one idea each. Scripts carry no comments; explain the why in commit messages and docs.
+- **Never commit `data/`.** It's personal progress. `.gitignore` already excludes it.
+
+## Adding a command
+
+1. Write `playbooks/<name>.md`.
+2. Add `.claude/skills/<name>/SKILL.md` with `disable-model-invocation: true`, pointing at the playbook.
+3. Add a row to the command tables in `AGENTS.md` and `README.md`.
+4. Run `make check`.
+
+## Licence
+
+The project is AGPL-3.0 because it adapts parts of [LearnHarness](https://github.com/amosblomqvist/learnharness) (see [`NOTICE`](NOTICE)). Contributions are accepted under the same licence.
+
+## Pull requests
+
+- Keep changes focused, and describe what you changed and why.
+- Run `make check` before opening a PR.
+- If you changed a playbook, say which agent you tried it in and include a short transcript excerpt.

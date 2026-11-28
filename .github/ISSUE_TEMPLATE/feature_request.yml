@@ -1,0 +1,23 @@
+name: Feature request
+description: A new command, a teaching or testing idea, or an improvement
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - New command or playbook
+        - Teaching or testing method
+        - Support for another agent
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: The problem it solves, and how you'd imagine using it.
+    validations:
+      required: true

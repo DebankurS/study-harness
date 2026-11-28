@@ -1,80 +1,144 @@
-# Study harness
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="study-harness: learn anything by being questioned" width="100%">
+</p>
 
-A small, agent-neutral harness for learning anything through questions. It maps what you already know, teaches one reasoning step at a time, drills weak spots, and tests you with honest verdicts. It works for a certification, a language, a textbook or a skill, with or without an official syllabus. Built on ideas from [LearnHarness](https://github.com/amosblomqvist/learnharness).
+<p align="center">
+  <a href="https://github.com/DebankurS/study-harness/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DebankurS/study-harness/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg"></a>
+  <img alt="Agent-neutral" src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-purple.svg">
+  <img alt="No install" src="https://img.shields.io/badge/install-none%20(markdown%20%2B%20sh)-green.svg">
+</p>
 
-Every session is **stateless**. A session learns where you stand only from the files in `data/<track>/`. You can clear the conversation at any time and resume from those files.
+<p align="center">
+  Pick a goal: a certification, a language, a textbook, a skill.<br>
+  Your coding agent maps what you know, <b>drills the gaps</b>, and tells you <b>honestly</b> when you're ready.
+</p>
+
+---
+
+## Contents
+
+- [What it does](#what-it-does)
+- [How it works](#how-it-works)
+- [Quick start](#quick-start)
+- [What a session looks like](#what-a-session-looks-like)
+- [Use it with an AI agent](#use-it-with-an-ai-agent)
+- [Commands](#commands)
+- [How "ready" is decided](#how-ready-is-decided)
+- [Customize](#customize)
+- [Project layout](#project-layout)
+- [Troubleshooting](#troubleshooting)
+- [Licence and credits](#licence-and-credits)
+- [Contributing](#contributing)
+
+## What it does
+
+- 🗺️ **Maps what you already know.** One question at a time, it brackets each objective with a floor and a ceiling, so later sessions skip what you hold.
+- 🧠 **Teaches one reasoning step at a time.** Predict, teach, check. It aims for the few base facts that make many answers feel obvious, not for memorised lists.
+- 🎯 **Tests like the real thing.** Practice questions with a hint ladder, and full-length assessments with no feedback until the end.
+- 🔁 **Brings misses back.** Missed and shaky questions return in later sessions, and a fresh variant has to pass before a topic counts as learned.
+- ⚖️ **Gives honest verdicts.** Every answer carries a confidence %. A confident miss is treated as a misconception, and readiness is a rule, not a feeling.
+- 📁 **Keeps no hidden memory.** Every session starts cold and reads plain Markdown files in `data/`. Clear the chat whenever you like; nothing is lost.
+- 🤝 **Works with any coding agent.** Playbooks are plain Markdown. Claude Code also gets slash commands.
+
+## How it works
+
+```
+  goal or source ──► /track-new ──► syllabus + ledger (one row per objective)
+                                          │
+                                          ▼
+                     /probe   map floor and ceiling per objective, no teaching
+                                          │
+                     ┌────────────────────┴────────────────────┐
+                     ▼                                         ▼
+       /drill  repair the top gap,               /quiz practice  fresh questions,
+               one step at a time                       misses → drill queue + bank
+                     └────────────────────┬────────────────────┘
+                                          ▼
+                     /quiz full  full-length assessment ──► READY / CLOSE / NOT READY
+```
+
+Every command reads `data/<track>/state.md` first, reads only the slices it needs, and writes back at each checkpoint. That keeps sessions cheap and lets any session resume where the last one stopped.
 
 ## Quick start
 
-**You need:** a coding agent that can read files, run shell commands and follow written instructions (Claude Code, Codex, Cursor, Gemini CLI and similar). Claude Code also gets slash commands.
+**You need:** a coding agent that can read files, run shell commands and follow written instructions (Claude Code, Codex, Cursor, Gemini CLI and similar). There is nothing to install.
 
-1. **Get the repo.** Clone, fork or download it, and open your agent in that folder.
-2. **Load the rules.** Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
-3. **Create a track,** one per learning goal:
-   - Claude Code: `/track-new <slug> [source]`
-   - Any other agent: *"Follow playbooks/track-new.md for `<slug>`, source: `<...>`"*
-   - Examples: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`.
+```bash
+git clone https://github.com/DebankurS/study-harness.git && cd study-harness
+```
 
-   It asks up to four questions about your goal. If a source exists (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. If none exists, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it.
-4. **Map what you know, once:** `/probe <slug>`. One question at a time, no teaching, so the ledger learns your floor and ceiling per objective.
-5. **Study loop:** `/drill <slug>` to repair and teach the top gap, then `/quiz <slug> mixed practice 8` every few drills to retest on fresh questions.
-6. **Check readiness:** full-length assessments with `/quiz <slug> mixed full`, and `/status <slug>` any time for the verdict and the next step.
+Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
 
-In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for `<slug>`."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command.
+1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it.
+2. **Map what you know, once:** `/probe rust-basics`.
+3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills.
+4. **Check readiness:** `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
+
+In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for rust-basics."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command.
 
 ### Answering questions
 
-Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Type the option itself, not a position, so a slip is easy to tell from a gap. Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
+Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
 
-## Customize
+## What a session looks like
 
-All three live in `AGENTS.md`:
+An illustrative excerpt from `/quiz git-basics mixed practice`:
 
-- **Deep-understanding topics:** list the topic areas you want taught until they feel obviously true, not just passed. Matching rows get a `deep` tag. Leave it empty if you only want the objectives covered.
-- **Readiness:** the thresholds for "ready" (80% on the last three full assessments, 70% per area, and so on) are defaults. Edit them to suit you.
-- **Target date:** defaults to `ASAP` (the shortest realistic path). Change it if you want date-based pacing.
+> **Agent:** You amend the last commit with `git commit --amend` after it was already pushed to a shared branch that nobody else has touched, then run `git push`. What happens?
+> A. The push is rejected as a non-fast-forward
+> B. The remote commit is updated in place
+> C. Git creates a merge commit automatically
+> D. The push succeeds and the old commit is kept as the parent
+>
+> **You:** B 80
+>
+> **Agent:** Not right, at 80% confidence. Check the assumption behind B: does `--amend` change the commit that's on the remote, or make another one?
+>
+> **You:** It makes a new commit with a new hash, so the remote still has the old one and my branch no longer contains it. A, 85.
+>
+> **Agent:** Right. The load-bearing move: amend replaces a commit, it never edits one, so the histories diverge and a plain push is refused. That first answer was a confident miss, so it's queued for `/drill` and saved to the bank to come back in a later session.
+
+A full assessment is different: you answer in blocks (`1 B 70, 2 A 90, ...`) and get no feedback until the end, then a score per area and a review of every miss.
+
+## Use it with an AI agent
+
+The repo is built for coding agents. [`AGENTS.md`](AGENTS.md) holds the rules every session follows, and each command is a playbook in [`playbooks/`](playbooks/) that any agent can open and follow.
+
+There's also an installable skill for skill-aware agents:
+
+```bash
+npx skills add DebankurS/study-harness
+```
+
+Then just ask. For example:
+
+> *I'm sitting a cloud certification exam. Here's the official exam guide PDF: set up a track and find out what I already know.*
+
+> *I want to read Spanish news without a dictionary. There's no syllabus; build one with me.*
+
+> *Drill me on whatever I got wrong last time.*
+
+> *Give me a full-length practice exam, and tell me honestly whether I'm ready to book.*
 
 ## Commands
 
 | Command | Playbook | What it does |
 |---|---|---|
-| `/track-new <slug> [source]` | `playbooks/track-new.md` | Creates a track and its syllabus, from a source or from your goal. |
-| `/probe <track> [area]` | `playbooks/probe.md` | One question at a time. Finds the floor and ceiling of each objective. No teaching. Run once per track. |
-| `/drill <track> [id]` | `playbooks/drill.md` | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
-| `/quiz <track> [area\|mixed] practice [N]` | `playbooks/quiz.md` | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
-| `/quiz <track> mixed full` | `playbooks/quiz.md` | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
-| `/status [track]` | `playbooks/status.md` | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table. |
-
-## Layout
-
-```
-AGENTS.md                  Rules every session follows (agent-neutral)
-CLAUDE.md                  Imports AGENTS.md for Claude Code
-playbooks/                 One markdown playbook per command
-.claude/skills/            Thin Claude Code wrappers that point at the playbooks
-.claude/settings.json      Runs scripts/status.sh at session start (Claude Code)
-scripts/status.sh          Prints each track's verdict and next action (read-only)
-templates/track/           Blank track files, copied by /track-new
-templates/shared/          Blank shared-concepts file
-docs/method.md             The principles behind the playbooks
-data/                      Your tracks (created on first use, not committed)
-  <track>/
-    state.md               Hot file (<40 lines): next action, readiness verdict, drill queue
-    guidelines.md          Target, full-assessment length, question style, known traps
-    syllabus.md            Objectives with IDs and weights, and their source
-    bank.md                Missed and shaky questions, re-asked in later sessions
-    ledger.md              One row per objective: status, floor/ceiling, calibration, misconception
-    notes.md               Your generators: a few base facts that explain many answers
-    assessments.md         One row per full-length assessment
-    log.md                 Append-only session log
-  shared/concepts.md       Concepts learned once, reused by every track
-```
+| `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. |
+| `/probe <track> [area]` | [`probe.md`](playbooks/probe.md) | One question at a time. Finds the floor and ceiling of each objective. No teaching. Run once per track. |
+| `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
+| `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
+| `/quiz <track> mixed full` | [`quiz.md`](playbooks/quiz.md) | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
+| `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table. |
 
 ## How "ready" is decided
 
-At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**. The numbers are defaults, editable in `AGENTS.md`. They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee.
+At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**.
 
-## Principles worth remembering
+The numbers are defaults, editable in `AGENTS.md`. They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee, and use an official practice test if one exists.
+
+### Principles worth remembering
 
 - A fact you can recite but doesn't feel obvious is memorised, not learned. `/drill` aims for the click: loose facts collapsing into a few base facts.
 - Retrieval needs the answer to be inactive. Questions never name their target, topics interleave, and retests within a session use fresh scenarios.
@@ -83,6 +147,45 @@ At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY*
 - Rows tagged `deep` are taught to understanding, not just tested. `solid` needs a generator for them.
 - Only `/quiz` in a later session can promote a row to `solid`.
 
+The full reasoning is in [`docs/method.md`](docs/method.md).
+
+## Customize
+
+All three live in `AGENTS.md`:
+
+- **Deep-understanding topics:** list the topic areas you want taught until they feel obviously true, not just passed. Matching rows get a `deep` tag. Leave it empty if you only want the objectives covered.
+- **Readiness:** the thresholds for "ready" are defaults. Edit them to suit you.
+- **Target date:** defaults to `ASAP` (the shortest realistic path). Change it if you want date-based pacing.
+
+## Project layout
+
+```
+AGENTS.md                  rules every session follows (agent-neutral)
+CLAUDE.md                  imports AGENTS.md for Claude Code
+playbooks/                 one Markdown playbook per command
+.claude/skills/            thin Claude Code wrappers that point at the playbooks
+.claude/settings.json      runs scripts/status.sh at session start (Claude Code)
+skills/study-harness/      installable skill (npx skills add DebankurS/study-harness)
+scripts/status.sh          prints each track's verdict and next action (read-only)
+scripts/check.sh           repo checks, run by `make check` and CI
+templates/track/           blank track files, copied by /track-new
+templates/shared/          blank shared-concepts file
+docs/method.md             the principles behind the playbooks
+data/                      your tracks (created on first use, never committed)
+  <track>/
+    state.md               hot file (<40 lines): next action, readiness verdict, drill queue
+    guidelines.md          target, full-assessment length, question style, known traps
+    syllabus.md            objectives with IDs and weights, and their source
+    ledger.md              one row per objective: status, floor/ceiling, calibration, misconception
+    notes.md               your generators: a few base facts that explain many answers
+    bank.md                missed and shaky questions, re-asked in later sessions
+    assessments.md         one row per full-length assessment
+    log.md                 append-only session log
+  shared/concepts.md       concepts learned once, reused by every track
+```
+
+Your progress is plain Markdown in `data/`. It's excluded by `.gitignore`, so pulling updates to the harness never touches it. Back it up however you like.
+
 ## Troubleshooting
 
 - **The status script prints no tracks:** expected on a fresh copy. Run `/track-new`.
@@ -90,7 +193,7 @@ At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY*
 - **A fact in a question looks wrong:** sources change. Record it in `state.md` under "Open flags", and re-check the syllabus against its source.
 - **A self-derived syllabus feels off:** edit `syllabus.md` and the ledger rows directly. The IDs only need to stay stable.
 
-## Known gaps (planned, not built)
+### Known gaps (planned, not built)
 
 - **Spaced review scheduling.** Not built, by choice. Repeating banked questions in later sessions stands in for it.
 - **Fact flashcards** for quotas, limits and defaults, which Socratic drilling suits badly.
@@ -98,4 +201,8 @@ At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY*
 
 ## Licence and credits
 
-Licensed under the **GNU Affero General Public License v3.0** (see `LICENSE`). This project adapts parts of [LearnHarness](https://github.com/amosblomqvist/learnharness), also AGPL-3.0, mainly in `playbooks/probe.md`, `playbooks/drill.md` and `docs/method.md`; see `NOTICE`. If you fork or redistribute, keep `LICENSE` and `NOTICE`, and share your changes under the same licence.
+Licensed under the **[GNU Affero General Public License v3.0](LICENSE)**. This project adapts parts of [LearnHarness](https://github.com/amosblomqvist/learnharness), also AGPL-3.0, mainly in `playbooks/probe.md`, `playbooks/drill.md` and `docs/method.md`; see [`NOTICE`](NOTICE). If you fork or redistribute, keep `LICENSE` and `NOTICE`, and share your changes under the same licence.
+
+## Contributing
+
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) and the [`CHANGELOG`](CHANGELOG.md). Run `make check` before opening a PR.
