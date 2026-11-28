@@ -108,7 +108,7 @@ The repo is built for coding agents. [`AGENTS.md`](AGENTS.md) holds the rules ev
 There's also an installable skill for skill-aware agents:
 
 ```bash
-npx skills add DebankurS/study-harness
+npx skills add DebankurS/study-harness --skill study-harness
 ```
 
 Then just ask. For example:
@@ -165,7 +165,7 @@ CLAUDE.md                  imports AGENTS.md for Claude Code
 playbooks/                 one Markdown playbook per command
 .claude/skills/            thin Claude Code wrappers that point at the playbooks
 .claude/settings.json      runs scripts/status.sh at session start (Claude Code)
-skills/study-harness/      installable skill (npx skills add DebankurS/study-harness)
+skills/study-harness/      installable skill for `npx skills add`
 scripts/status.sh          prints each track's verdict and next action (read-only)
 scripts/check.sh           repo checks, run by `make check` and CI
 templates/track/           blank track files, copied by /track-new

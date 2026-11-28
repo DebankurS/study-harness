@@ -19,7 +19,7 @@ To try a change for real, open your agent in the repo and run the command you ch
 - **`AGENTS.md`** holds the rules every session follows. It's the one file every agent reads, so keep it short.
 - **`playbooks/<name>.md`** is the full procedure for one command, written for any agent.
 - **`.claude/skills/<name>/SKILL.md`** is a thin Claude Code wrapper that says "follow `playbooks/<name>.md`". Logic never goes here.
-- **`skills/study-harness/`** is the installable skill (`npx skills add DebankurS/study-harness`). It only points at the checkout.
+- **`skills/study-harness/`** is the installable skill (`npx skills add DebankurS/study-harness --skill study-harness`). It only points at the checkout. The `--skill` flag matters: without it the CLI also offers the `.claude/skills/` wrappers, which are useless outside a checkout.
 - **`templates/`** is copied into `data/` by `/track-new`. `scripts/status.sh` reads the line under `## Readiness verdict` and `## Next action` in `state.md`, so those headings must stay.
 
 ## Conventions
