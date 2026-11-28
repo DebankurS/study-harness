@@ -23,9 +23,19 @@ for p in playbooks/*.md; do
   grep -q "| \`/$n" AGENTS.md || err "AGENTS.md command table has no /$n"
 done
 for w in .claude/skills/*/SKILL.md; do
+  [ -L "$(dirname "$w")" ] && continue
   n=$(basename "$(dirname "$w")")
   [ -f "playbooks/$n.md" ] || err "$w has no matching playbook"
 done
+
+if command -v ruby >/dev/null 2>&1; then
+  for f in .claude/skills/*/SKILL.md skills/*/SKILL.md; do
+    [ -L "$(dirname "$f")" ] && continue
+    ruby -ryaml -e 'y = File.read(ARGV[0])[/\A---\n(.*?)\n---\n/m, 1] or abort "no frontmatter"; YAML.safe_load(y)' "$f" >/dev/null 2>&1 || err "invalid YAML frontmatter: $f"
+  done
+else
+  echo "skip: ruby not installed, frontmatter not parsed"
+fi
 
 for f in state guidelines syllabus ledger notes bank assessments log; do
   [ -f "templates/track/$f.md" ] || err "missing templates/track/$f.md"
