@@ -1,0 +1,39 @@
+name: Bug report
+description: A command or playbook doesn't behave as documented
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - /track-new (syllabus, track setup)
+        - /probe
+        - /drill
+        - /quiz (practice or full assessment)
+        - /status or scripts/status.sh
+        - Readiness verdict
+        - Question bank
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The command you ran, what the agent did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: Transcript or file excerpt
+      description: The relevant part of the conversation or of a data/<track>/ file. Remove anything personal.
+      render: markdown
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code + Sonnet 5.5, Codex, Cursor, Gemini CLI, ...
+    validations:
+      required: true
