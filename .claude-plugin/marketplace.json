@@ -1,0 +1,14 @@
+{
+  "name": "study-harness",
+  "description": "Study-harness: question-driven learning of any subject.",
+  "owner": {
+    "name": "Debankur Saha"
+  },
+  "plugins": [
+    {
+      "name": "study-harness",
+      "source": "./",
+      "description": "Study any subject by being questioned, with study-harness."
+    }
+  ]
+}
