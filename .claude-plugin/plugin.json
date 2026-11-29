@@ -7,6 +7,6 @@
   },
   "homepage": "https://github.com/DebankurS/study-harness",
   "repository": "https://github.com/DebankurS/study-harness",
-  "license": "AGPL-3.0",
+  "license": "AGPL-3.0-only",
   "keywords": ["learning", "study", "quiz", "certification", "exam-prep"]
 }
