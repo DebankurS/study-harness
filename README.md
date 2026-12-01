@@ -111,6 +111,21 @@ There's also an installable skill for skill-aware agents:
 npx skills add DebankurS/study-harness --skill study-harness
 ```
 
+In Claude Code, you can install it as a plugin instead:
+
+```
+/plugin install study-harness --marketplace DebankurS/study-harness
+```
+
+On Claude Code versions before 2.1.275, add the marketplace first, then install:
+
+```
+/plugin marketplace add DebankurS/study-harness
+/plugin install study-harness@study-harness
+```
+
+The plugin brings in the skill. Your progress still lives in `data/` inside a clone of this repo, and the skill offers to clone it if you aren't in one.
+
 Then just ask. For example:
 
 > *I'm sitting a cloud certification exam. Here's the official exam guide PDF: set up a track and find out what I already know.*
@@ -166,6 +181,7 @@ playbooks/                 one Markdown playbook per command
 .claude/skills/            thin Claude Code wrappers that point at the playbooks
 .claude/settings.json      runs scripts/status.sh at session start (Claude Code)
 skills/study-harness/      installable skill for `npx skills add`
+.claude-plugin/             Claude Code plugin and marketplace manifests
 scripts/status.sh          prints each track's verdict and next action (read-only)
 scripts/check.sh           repo checks, run by `make check` and CI
 templates/track/           blank track files, copied by /track-new

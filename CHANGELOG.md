@@ -4,6 +4,7 @@
 
 ### For other people to use
 - An installable skill, `skills/study-harness` (`npx skills add DebankurS/study-harness --skill study-harness`).
+- A Claude Code plugin and marketplace (`.claude-plugin/`) that carries the same skill (`/plugin install study-harness --marketplace DebankurS/study-harness`).
 - `make check` (`scripts/check.sh`) and a CI workflow that runs it on every push and pull request.
 - `CONTRIBUTING.md`, issue and pull request templates, `.editorconfig`.
 - A rewritten README: banner, what it does, how a session flows, an example exchange, and example prompts for agents.

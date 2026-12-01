@@ -1,0 +1,12 @@
+{
+  "name": "study-harness",
+  "description": "Learn any subject by being questioned: build a syllabus, map what you already know, drill weak spots, run full-length practice assessments, and get an honest readiness verdict.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Debankur Saha"
+  },
+  "homepage": "https://github.com/DebankurS/study-harness",
+  "repository": "https://github.com/DebankurS/study-harness",
+  "license": "AGPL-3.0-only",
+  "keywords": ["learning", "study", "quiz", "certification", "exam-prep"]
+}
