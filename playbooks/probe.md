@@ -5,10 +5,12 @@ Arguments: `$ARGUMENTS` → `<track> [area]`. With no area, work through the are
 This is the **prober doctrine**: your whole job is a precise map of what the learner already holds. The map decides what later sessions skip, so precision matters more than speed. Measure only. Never teach, hint or explain during the probe.
 
 ## 1. Load context
-- `state.md`, `guidelines.md`, and the syllabus and ledger rows for the chosen area (grep the slice).
+- Freshness quick check first, per `docs/rules/freshness.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/voice-input.md`.
+- `state.md`, optional `data/profile.md` (what is held, what is thin, deep topics), `guidelines.md`, and the syllabus and ledger rows for the chosen area (grep the slice).
 - `data/shared/concepts.md` section for any `deep`-tagged rows in scope.
 - Rows already `holding` or `solid` with a recent `last` need no probing. Skip them. Resuming a half-finished probe means starting at the first `unseen` row.
-- Learner context is in memory and `guidelines.md`. Enter high where the learner's background is strong, and expect thin spots elsewhere.
+- Learner context is in `data/profile.md` (if present) and `guidelines.md`. Enter high where the learner's background is strong, and expect thin spots elsewhere.
 
 ## 2. Reason out the strands
 Each syllabus task (or tight cluster of tasks) is a **strand**. For each, note the hardest thing the objective needs. That's where you enter.
@@ -35,7 +37,7 @@ Same craft as `/quiz`:
 4. Options are bare claims of the same grain. Each distractor is a believable wrong model. Nothing is eliminable on sight.
 5. Commit the key, the target IDs and each distractor's wrong model to `data/<track>/.session/key.md` before posing.
 
-Delivery: one question per turn, answer plus confidence (`B 70`) plus optional thinking aloud. Tell the learner only "correct" or "incorrect". No explanation, no key and no hint during the probe. If the learner asks for the answer, say it comes at the end.
+Delivery: one question per turn, in the turn format from `AGENTS.md` (all tool calls first, then one message: verdict, then the full question, nothing after the last option). Answer plus confidence (`B 70`) plus optional thinking aloud. Tell the learner only "correct" or "incorrect". No explanation, no key and no hint during the probe. If the learner asks for the answer, say it comes at the end.
 
 ## 5. Checkpoint (every ~5 questions, so /clear is always safe)
 For each row touched, edit `ledger.md` in place:
@@ -45,7 +47,7 @@ For each row touched, edit `ledger.md` in place:
 - "I don't know": leave `unseen` and write `gap` in the note.
 - Set `cal`, `miss` and `last`.
 
-- Add each missed, shaky (<=50% confidence) or "I don't know" question to `bank.md` at the checkpoint, so it returns in later sessions.
+- Add each missed, shaky (<=50% confidence) or "I don't know" question to `bank.md` at the checkpoint, so it returns in later sessions (`docs/rules/question-bank.md`).
 
 ## 6. Conclude
 Stop when every strand in scope is bracketed. Then:
