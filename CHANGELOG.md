@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Best practices and skill-ordered planning
+- **Skill-ordered study plan & learner profile:** optional `data/plan.md` (`templates/plan.md`) orders tracks by the skills to study (foundations and shared concepts first), and `data/profile.md` (`templates/profile.md`) captures held and deep-understanding topics. `scripts/status.sh` and `/status` display tracks in plan order.
+- **Progressive disclosure (`docs/rules/`):** moved `deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, and `voice-input.md` into `docs/rules/`, keeping `AGENTS.md` lean and loaded on demand by playbooks.
+- **Interactive turn format:** `AGENTS.md` enforces completing all tool work before emitting one message (verdict, then full question, nothing after the last option).
+- **Voice / dictated input:** `docs/rules/voice-input.md` handles transcribed speech by intent rather than spelling.
+- **Source freshness & `/refresh`:** `syllabus.md` tracks `Page:` and `Checked:`, `/probe`/`/quiz`/`/drill` quick-check anchored sources at session start, `scripts/status.sh` flags `STALE` sources (>30 days), and `/refresh <track>` (`playbooks/refresh.md`) diffs and syncs updated sources while preserving stable ledger IDs.
+- **Local overrides & agent compatibility:** `.gitignore` excludes `AGENTS.local.md`, `CLAUDE.local.md`, and `.claude/settings.local.json`; `.agents/skills` symlinks to `.claude/skills`.
+
 ### For other people to use
 - An installable skill, `skills/study-harness` (`npx skills add DebankurS/study-harness --skill study-harness`).
 - A Claude Code plugin and marketplace (`.claude-plugin/`) that carries the same skill (`/plugin install study-harness --marketplace DebankurS/study-harness`).

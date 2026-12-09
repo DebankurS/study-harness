@@ -70,16 +70,16 @@ git clone https://github.com/DebankurS/study-harness.git && cd study-harness
 
 Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
 
-1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it.
+1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`.
 2. **Map what you know, once:** `/probe rust-basics`.
 3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills.
-4. **Check readiness:** `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
+4. **Stay current & check readiness:** `/probe`, `/drill` and `/quiz` quick-check anchored sources automatically and run `/refresh <track>` if they changed. Use `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
 
-In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for rust-basics."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command.
+In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for rust-basics."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command (in `data/plan.md` order when present).
 
 ### Answering questions
 
-Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
+Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Dictated speech ("bee, seventy percent") is interpreted by intent (`docs/rules/voice-input.md`). Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
 
 ## What a session looks like
 
@@ -145,13 +145,14 @@ Then just ask. For example:
 | `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
 | `/quiz <track> mixed full` | [`quiz.md`](playbooks/quiz.md) | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
-| `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table. |
+| `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table (ordered by `data/plan.md`). |
+| `/refresh <track>` | [`refresh.md`](playbooks/refresh.md) | Re-checks the syllabus source and references, and updates files if anything changed. Auto-runs on anchored source changes. |
 
 ## How "ready" is decided
 
 At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**.
 
-The numbers are defaults, editable in `AGENTS.md`. They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee, and use an official practice test if one exists.
+The numbers are defaults, editable in [`docs/rules/readiness.md`](docs/rules/readiness.md) (or override locally in `AGENTS.local.md`). They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee, and use an official practice test if one exists.
 
 ### Principles worth remembering
 
@@ -166,28 +167,37 @@ The full reasoning is in [`docs/method.md`](docs/method.md).
 
 ## Customize
 
-All three live in `AGENTS.md`:
+Settings live in `AGENTS.md`, `docs/rules/`, or gitignored `AGENTS.local.md` (plus optional `data/profile.md` and `data/plan.md`):
 
-- **Deep-understanding topics:** list the topic areas you want taught until they feel obviously true, not just passed. Matching rows get a `deep` tag. Leave it empty if you only want the objectives covered.
-- **Readiness:** the thresholds for "ready" are defaults. Edit them to suit you.
+- **Skill-ordered study plan:** list your tracks in `data/plan.md` (from [`templates/plan.md`](templates/plan.md)) ordered by the skills you want to build first. `scripts/status.sh` and `/status` display tracks in that order and suggest the first track until you start; you can still switch tracks any time.
+- **Learner profile & held topics:** use `data/profile.md` (from [`templates/profile.md`](templates/profile.md)) to record your background, topics you already hold (probe-and-move-on), and deep-understanding topics.
+- **Deep-understanding topics:** list the topic areas you want taught until they feel obviously true, not just passed, in `AGENTS.md` or `data/profile.md`. Matching rows get a `deep` tag and share generators in `data/shared/concepts.md`.
+- **Readiness:** the thresholds for "ready" in [`docs/rules/readiness.md`](docs/rules/readiness.md) are defaults. Edit them or override in `AGENTS.local.md`.
 - **Target date:** defaults to `ASAP` (the shortest realistic path). Change it if you want date-based pacing.
 
 ## Project layout
 
 ```
-AGENTS.md                  rules every session follows (agent-neutral)
+AGENTS.md                  core rules every session follows (agent-neutral)
+AGENTS.local.md            your private overrides (gitignored)
 CLAUDE.md                  imports AGENTS.md for Claude Code
 playbooks/                 one Markdown playbook per command
 .claude/skills/            thin Claude Code wrappers that point at the playbooks
+.agents/skills             symlink to .claude/skills for other skill-aware agents
 .claude/settings.json      runs scripts/status.sh at session start (Claude Code)
 skills/study-harness/      installable skill for `npx skills add`
-.claude-plugin/             Claude Code plugin and marketplace manifests
-scripts/status.sh          prints each track's verdict and next action (read-only)
+.claude-plugin/            Claude Code plugin and marketplace manifests
+scripts/status.sh          prints each track's verdict and next action (ordered by data/plan.md)
 scripts/check.sh           repo checks, run by `make check` and CI
 templates/track/           blank track files, copied by /track-new
 templates/shared/          blank shared-concepts file
+templates/profile.md       blank learner profile template
+templates/plan.md          blank skill-ordered study plan template
 docs/method.md             the principles behind the playbooks
+docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input)
 data/                      your tracks (created on first use, never committed)
+  profile.md               optional learner profile (background, held topics, deep topics)
+  plan.md                  optional skill-ordered track sequence
   <track>/
     state.md               hot file (<40 lines): next action, readiness verdict, drill queue
     guidelines.md          target, full-assessment length, question style, known traps
@@ -206,7 +216,7 @@ Your progress is plain Markdown in `data/`. It's excluded by `.gitignore`, so pu
 
 - **The status script prints no tracks:** expected on a fresh copy. Run `/track-new`.
 - **A session seems to forget things:** it is stateless on purpose. Check that `data/<track>/state.md` and `ledger.md` were written at the last checkpoint.
-- **A fact in a question looks wrong:** sources change. Record it in `state.md` under "Open flags", and re-check the syllabus against its source.
+- **A fact in a question looks wrong, or a track shows STALE:** sources change. Record it in `state.md` under "Open flags", and run `/refresh <track>` to re-check the syllabus source and re-verify flagged facts.
 - **A self-derived syllabus feels off:** edit `syllabus.md` and the ledger rows directly. The IDs only need to stay stable.
 
 ### Known gaps (planned, not built)

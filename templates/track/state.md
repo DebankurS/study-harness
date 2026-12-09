@@ -7,7 +7,7 @@ Updated: {{YYYY-MM-DD}} · Target date: ASAP (default; set a date only if the le
 {{one line: the single best next session, e.g. "/drill {{track}} 2.3 — misconception: ..."}}
 
 ## Readiness verdict
-NOT READY: 0 of 5 full-length assessments done (see assessments.md). Rules in AGENTS.md "Readiness".
+NOT READY: 0 of 5 full-length assessments done (see assessments.md). Rules in `docs/rules/readiness.md`.
 
 ## Readiness (by area)
 <!-- weight = share of the syllabus. covered = ledger rows seen / total. solid = rows with status solid. -->

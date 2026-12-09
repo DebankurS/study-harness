@@ -7,15 +7,15 @@ A **track** is one learning goal. This playbook sets up its files and its syllab
 ## Steps
 
 1. **Refuse to overwrite.** If `data/<slug>/` exists, stop and say so. Offer `/status` instead.
-2. **Copy the template.** Create `data/` if it doesn't exist. Run `cp -R templates/track data/<slug>`. If `data/shared/` doesn't exist, run `cp -R templates/shared data/shared`. Replace the `{{...}}` placeholders as you fill them in. If you can't run `cp` (a restricted shell), create the files by hand from the templates, keeping the same names and headings.
+2. **Copy the template.** Create `data/` if it doesn't exist. Run `cp -R templates/track data/<slug>`. If `data/shared/` doesn't exist, run `cp -R templates/shared data/shared`. Replace the `{{...}}` placeholders as you fill them in. If you can't run `cp` (a restricted shell), create the files by hand from the templates, keeping the same names and headings. If `data/profile.md` doesn't exist and the learner wants a reusable profile (held topics, deep topics), offer to create it from `templates/profile.md`.
 3. **Settle the goal (one message, at most 4 questions).** Skip any question the arguments already answer, and all of them if the learner has said not to ask.
    - What do you want to be able to do or understand when this is done?
    - How will you know you are done: an external test with a pass mark, a thing you can build or explain, or just a feeling of fluency? ("none" is a valid answer.)
    - What is your starting level and background?
    - Is there an authoritative source to anchor on (an exam guide, a course outline, a book, a spec, official docs)?
 4. **Build the syllabus from the best available source.** Never present memory as if it were a source.
-   - **A source exists:** read it (the supplied URL or PDF, or search for the provider's official one) and build the syllabus **only** from it. Record its name, version and retrieved date. Use only official or primary sources.
-   - **No source exists:** derive the syllabus from the goal and your own knowledge, with the learner. Cross-check it against at least one authoritative reference (documentation, standards, a recognised textbook, or the working system itself) and list what you used. If you can't cross-check (no web access, nothing to run), say so under `Reference:`. Either way mark the file `Source: self-derived (unverified)`. Show the learner the draft and let them cut, add or reorder. This is the only approval gate in the playbook. Skip it if the learner has already approved the draft or asked not to be asked.
+   - **A source exists:** read it (the supplied URL or PDF, or search for the provider's official one) and build the syllabus **only** from it. Record its name, version, optional landing page (`Page:`), reference URL/path, retrieved date, and set `Checked:` to today. Use only official or primary sources.
+   - **No source exists:** derive the syllabus from the goal and your own knowledge, with the learner. Cross-check it against at least one authoritative reference (documentation, standards, a recognised textbook, or the working system itself) and list what you used. If you can't cross-check (no web access, nothing to run), say so under `Reference:`. Either way mark the file `Source: self-derived (unverified)` and set both `Retrieved or derived:` and `Checked:` to today. Show the learner the draft and let them cut, add or reorder. This is the only approval gate in the playbook. Skip it if the learner has already approved the draft or asked not to be asked.
    - **Shape:** areas, each with objectives that can be tested ("can do X", "can explain why Y"). Stable IDs `<area>.<n>`. Weights: use the source's weights, or equal weights unless the learner says otherwise. Keep it as small as it can be while covering the goal. Add one line of key concepts per objective.
 5. **Fill `guidelines.md`.**
    - **Target:** what done means (a pass mark, a demonstration criterion, or none), and whether it has an external date or fee.
@@ -24,11 +24,12 @@ A **track** is one learning goal. This playbook sets up its files and its syllab
    - **Pacing, known traps and study resources.** Mark anything not stated by a source as `(unverified)`.
 6. **Seed `ledger.md`.** One row per syllabus ID with status `unseen`, layers `-`, cal `?`, and the concept set to the objective's short title, not its key-concepts line. Leave the `miss`, `last` and misconception columns empty.
 7. **Seed `state.md`.** Next action: `/probe <slug>`, with at most a few words of reason. Keep the headings `## Readiness verdict` and `## Next action` exactly, with the content on the line below, because `scripts/status.sh` reads them. Target date `ASAP (default)`. Never ask for a date. Change it only if the learner volunteers one.
-8. **Log it.** Append one line to `log.md`: `YYYY-MM-DD · track-new · <slug> · source or self-derived`.
-9. **Report** the areas with weights, the number of ledger rows, the source (or "self-derived"), and anything unverified.
+8. **Update `data/plan.md` (when applicable).** If `data/plan.md` already exists, or the learner is setting up multiple tracks, offer to add `<slug>` in skill-progression order (foundations and shared skills first, dependent tracks later; copy `templates/plan.md` if creating it for the first time).
+9. **Log it.** Append one line to `log.md`: `YYYY-MM-DD · track-new · <slug> · source or self-derived`.
+10. **Report** the areas with weights, the number of ledger rows, the source (or "self-derived"), anything unverified, and where it sits in `data/plan.md` if used.
 
 ## Rules
 - Keep every file as small as it can be while staying useful. These files are re-read every session.
 - Do not write questions or study content here. This playbook sets up state only.
 - Facts must come from an authoritative source. If none exists for a fact, mark it unverified.
-- Leave `data/shared/concepts.md` and the deep-understanding topics list in `AGENTS.md` as they are. The learner edits those.
+- Leave `data/shared/concepts.md` and the deep-understanding topics list in `AGENTS.md` as they are unless the learner asks to change them.

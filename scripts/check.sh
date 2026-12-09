@@ -41,6 +41,11 @@ for f in state guidelines syllabus ledger notes bank assessments log; do
   [ -f "templates/track/$f.md" ] || err "missing templates/track/$f.md"
 done
 [ -f templates/shared/concepts.md ] || err "missing templates/shared/concepts.md"
+[ -f templates/profile.md ] || err "missing templates/profile.md"
+[ -f templates/plan.md ] || err "missing templates/plan.md"
+for r in deep-topics question-bank freshness readiness voice-input; do
+  [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
+done
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
 
@@ -49,11 +54,25 @@ trap 'rm -rf "$tmp"' EXIT
 cp -R scripts templates "$tmp/"
 sh "$tmp/scripts/status.sh" | grep -q 'no tracks yet' || err "status.sh: empty data/ not reported"
 mkdir -p "$tmp/data"
+cp -R templates/track "$tmp/data/alpha"
 cp -R templates/track "$tmp/data/demo"
 cp -R templates/shared "$tmp/data/shared"
 out=$(sh "$tmp/scripts/status.sh")
 echo "$out" | grep -q '^- demo | NOT READY' || err "status.sh: demo track not listed with its verdict"
 echo "$out" | grep -q '^- shared' && err "status.sh: listed data/shared as a track"
+cat <<'EOF' > "$tmp/data/plan.md"
+# Study plan
+| Order | Track | Skills to study | Builds on | Notes |
+|---|---|---|---|---|
+| 1 | `demo` | basics | — | first |
+| 2 | `alpha` | advanced | demo | second |
+EOF
+sed 's/{{YYYY-MM-DD}}/2020-01-01/' templates/track/syllabus.md > "$tmp/data/demo/syllabus.md"
+out_ordered=$(sh "$tmp/scripts/status.sh")
+demo_line=$(echo "$out_ordered" | awk '/^- demo \|/{print NR; exit}')
+alpha_line=$(echo "$out_ordered" | awk '/^- alpha \|/{print NR; exit}')
+[ -n "$demo_line" ] && [ -n "$alpha_line" ] && [ "$demo_line" -lt "$alpha_line" ] || err "status.sh: did not follow data/plan.md order"
+echo "$out_ordered" | grep -q '^- demo | .* | STALE:' || err "status.sh: stale source not flagged"
 
 scan_links() {
   find . -name '*.md' -not -path './data/*' -not -path './.git/*' | while read -r f; do

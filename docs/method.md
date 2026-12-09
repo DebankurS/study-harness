@@ -8,7 +8,7 @@ LearnHarness separates three jobs that most study tools blur together:
 
 | Job | LearnHarness | Here |
 |---|---|---|
-| Find what the learner holds | Probe: bracket each strand with a floor and a ceiling | `/quiz` in practice mode is the probe. Every miss is a coordinate, and the ledger is the bracket. |
+| Find what the learner holds | Probe: bracket each strand with a floor and a ceiling | `/probe` (brackets each strand with floor and ceiling, no teaching) |
 | Install understanding | Teach: one reasoning step at a time, predict, then teach, then check | `/drill` |
 | Make knowledge available under test conditions | Practice: retrieve from inactive memory, interleave, fresh surfaces, honest verdicts | `/quiz` |
 
@@ -48,8 +48,11 @@ A track differs from open-ended tutoring in one way: the goal is fixed up front,
 
 ## 4. Where each rule lives
 
-| Rule | Skill |
+| Rule | Where |
 |---|---|
+| Bracketing probe, floor and ceiling, no teaching | `/probe` |
 | Syllabus-weighted selection, full vs practice, honest verdicts, hint ladder, fresh-surface retests | `/quiz` |
-| Bracketing probe, minimal tree, predict-teach-check, generators, closing retest | `/drill` |
-| Context budget, read order, write-back | `AGENTS.md` |
+| Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
+| Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
+| Context budget, turn format, read order, write-back | `AGENTS.md` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input) | `docs/rules/` |

@@ -1,3 +1,6 @@
 # Your progress lives in data/ and is never committed
 data/
+AGENTS.local.md
+CLAUDE.local.md
+.claude/settings.local.json
 .DS_Store

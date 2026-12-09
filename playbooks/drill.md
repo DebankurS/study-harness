@@ -7,7 +7,9 @@ This is the **teaching doctrine**, scoped to one concept (or a tight cluster). T
 Drill can also be used **proactively** for a `deep`-tagged objective the learner has never seen (status `unseen`). Skip repair framing: probe briefly, then teach the minimal tree to the goal. Passing questions alone never make such a row `solid`. It needs a generator in `notes.md`.
 
 ## 1. Load context
-- `state.md`, `guidelines.md`.
+- Freshness quick check first, per `docs/rules/freshness.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
+- `state.md`, optional `data/profile.md`, `guidelines.md`.
 - Ledger row(s) for the target, the syllabus line for it, and the matching `notes.md` area section (existing generators are what you build from).
 - Do not load other areas.
 
@@ -30,7 +32,7 @@ Per step, in this rhythm: **predict → teach → check → repair-or-continue.*
 3. **Check, every step.** One scenario question that *applies* the step (a new case, a prediction, an extension), answerable by reasoning from what was just covered. Not a recitation. Build it so a miss names the wrong model. Ask for answer + confidence %, and welcome thinking aloud.
 4. **A miss means the step didn't land.** Diagnose, repair and re-check *before* building anything on it. Never build on an unchecked step. Never rush a repair into one big paragraph.
 - Choose Socratic (let them attempt the discovery) when they can plausibly reason their way there, expository when it is beyond cold reasoning or they are low on energy.
-- **Keep it engaging: every turn ends with a question for the learner.** Never deliver two turns of pure explanation in a row. When a step needs explaining, keep the explanation short, then ask the learner to apply it or predict the next consequence. Default to Socratic: pose the motivating problem first, let the learner attempt it (thinking aloud is welcome), then resolve it. Go expository only when the topic is beyond cold reasoning.
+- **Keep it engaging: every turn ends with a question for the learner** (follow the turn-format rule in `AGENTS.md`: finish all tool calls first). Never deliver two turns of pure explanation in a row. When a step needs explaining, keep the explanation short, then ask the learner to apply it or predict the next consequence. Default to Socratic: pose the motivating problem first, let the learner attempt it (thinking aloud is welcome), then resolve it. Go expository only when the topic is beyond cold reasoning.
 - Be brief. Anything that doesn't install understanding is overhead.
 - Verify any fact you aren't certain of against an authoritative source *before* teaching it. If it can't be resolved, say so plainly and mark it unverified in the note.
 
@@ -39,7 +41,7 @@ Per step, in this rhythm: **predict → teach → check → repair-or-continue.*
 When the steps are in place, ask them to show the **collapse**: which loose facts on this objective now follow from the base fact(s)? Then write the **generators** into the `notes.md` area section: the few base facts, plus what follows from each. Each is 1–3 lines. Replace and merge existing entries rather than appending (the file must stay small). Add the objective IDs each one explains.
 
 ## 6. Retest on fresh surfaces
-(First, as a warm-up in step 2, re-ask up to 2 eligible `bank.md` items for this objective verbatim, per AGENTS.md "Question bank". The retest below stays fresh variants.) (practice, not teaching)
+(First, as a warm-up in step 2, re-ask up to 2 eligible `bank.md` items for this objective verbatim, per `docs/rules/question-bank.md`. The retest below stays fresh variants.) (practice, not teaching)
 Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz` craft (solve and shortcut-hunt first, never announce the target, believable distractors, key committed to `.session/key.md`). Use **fresh scenarios**, mix in one near-twin confusable from the ledger, and interleave with one earlier item from the same area so retrieval is real. Hold to the same hint ladder (one rung per request) and the same honest verdicts.
 
 ## 7. Write back (after each concluded step, so /clear is always safe)
@@ -49,7 +51,7 @@ Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz`
 - **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session).
 - **log.md**: append one entry of at most 4 lines.
 - Delete `data/<track>/.session/`.
-- End with the current readiness verdict from `state.md` (recompute it per AGENTS.md "Readiness" if the ledger changed it).
+- End with the current readiness verdict from `state.md` (recompute it per `docs/rules/readiness.md` if the ledger changed it).
 - Tell the learner what was repaired, what is still shaky, and the next action. Keep it short.
 
 ## Prohibitions

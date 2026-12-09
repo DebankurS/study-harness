@@ -5,7 +5,9 @@ Arguments: `$ARGUMENTS` → `<track> [scope] [mode] [N]`. Defaults: scope `mixed
 This is the **practice doctrine**: it makes held knowledge come to mind under test conditions, and it measures. It is not a teaching session. Misconceptions get a surgical nudge. Anything bigger goes to the drill queue.
 
 ## 1. Load context (and nothing more)
-- `data/<track>/state.md`, then `guidelines.md`.
+- Freshness quick check first, per `docs/rules/freshness.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
+- `data/<track>/state.md`, optional `data/profile.md`, then `guidelines.md`.
 - Scope slice only: `grep`/`sed` the syllabus rows and ledger rows for the chosen area (all areas for `mixed`: read the ledger table, skip notes).
 - `tail -n 30 data/<track>/log.md` only if the next action refers to a prior session.
 - If the ledger is empty of evidence (all `unseen`), suggest `/probe <track>` first (a full map, no teaching) and proceed only if the learner wants to. Otherwise this is a **baseline probe**: sample across areas by weight, entering near the hard end of each area, and let misses walk you down.
@@ -18,7 +20,7 @@ Standing question: *what is the cheapest question that most strengthens, or most
   - Recall: a varied cue in a short scenario.
   - Discrimination: a near-twin pair where one feature decides, using a confusable from the ledger or "Known traps".
   - Composition: a multi-step scenario with distractor detail, the way the real assessment is written, if there is one.
-- **Bank repeats (practice mode only):** before the fresh questions, re-ask up to 3 eligible items from `bank.md` for the in-scope rows, verbatim (rules in AGENTS.md "Question bank"). They count within N. Never in full mode.
+- **Bank repeats (practice mode only):** before the fresh questions, re-ask up to 3 eligible items from `bank.md` for the in-scope rows, verbatim (rules in `docs/rules/question-bank.md`). They count within N. Never in full mode.
 - **Interleave.** Never run same-target blocks. Switching targets is what makes retrieval real.
 - **Difficulty** per target from its last outcome: clean success, one notch up; needed hints, hold; miss, one notch down.
 - Match the style the track will really be assessed in, from `guidelines.md` (scenario length, qualifiers, question types). If it has no external assessment, favour scenario and application questions.
@@ -32,7 +34,7 @@ Standing question: *what is the cheapest question that most strengthens, or most
 
 ## 4. Delivery
 
-**Practice mode** (default): one question per turn.
+**Practice mode** (default): one question per turn, in the turn format from `AGENTS.md` (all tool calls first, then one message: verdict, then the full question, nothing after the last option).
 - Present the stem and options. Ask for the **answer + confidence %** (e.g. `B 70`). Thinking aloud is welcome and is read as evidence.
 - On a miss or a hint request, use the **hint ladder, one rung per request**, diagnosing the first broken link from the learner's reasoning:
   R0 attention redirect → R1 pattern re-description → R2 candidate class → R3 name the concept → R4 outline the move → R5 worked step.
@@ -55,16 +57,16 @@ Per question record: correct?, confidence, miss type (`cue` nothing came · `dis
 - **Right + low confidence** (<=50) is fragile. Re-test it later on a fresh surface.
 - Never soften a wrong verdict. Never inflate a right one. Calibration is a product of honest feedback.
 - Only `struct` misses need belief repair. The rest are practice information.
-- Do not teach beyond one surgical line. If a miss needs real teaching, say "drill this" and queue it. For `deep`-tagged rows (see AGENTS.md, "Deep-understanding topics"), don't just queue: offer `/drill <track> <id>` immediately after the question concludes.
+- Do not teach beyond one surgical line. If a miss needs real teaching, say "drill this" and queue it. For `deep`-tagged rows (see `docs/rules/deep-topics.md`), don't just queue: offer `/drill <track> <id>` immediately after the question concludes.
 
 ## 6. Close with retests
 Before ending a practice session, retest every miss, hint-heavy item and surrendered question **on a fresh surface** (new scenario, same concept, never the original wording). Nothing that failed leaves the session unretested. In full mode, retest only the structural misses.
 
 ## 7. Write back
-- **bank.md**: add each question from this session that was a miss, right at <=50% confidence, needed R2+ hints, or was surrendered. For re-asked items, update `asked`, `streak` and `Status` per AGENTS.md. Full mode writes nothing to the bank. (also after each block, so /clear is always safe)
+- **bank.md**: add each question from this session that was a miss, right at <=50% confidence, needed R2+ hints, or was surrendered. For re-asked items, update `asked`, `streak` and `Status` per `docs/rules/question-bank.md`. Full mode writes nothing to the bank. (also after each block, so /clear is always safe)
 - **ledger.md**: edit the rows touched. Update `status`, `layers` (only layers genuinely demonstrated this session), `cal`, `miss`, `last` (today), and the one-line misconception/confusable. Promote to `solid` only with R+D+C shown, calibration `ok`, and a passed fresh-surface retest. Queue misconceptions as `drill`.
 - **state.md**: rewrite it (under 40 lines). Recompute readiness per area, refresh the drill queue (max 5, struct and over-confident misses first), set one concrete next action.
 - **log.md**: append one entry of at most 4 lines.
 - Delete `data/<track>/.session/`.
-- Recompute the **readiness verdict** (AGENTS.md "Readiness") from `assessments.md` and the ledger, write it to `state.md`, and print it as the last line of your reply.
+- Recompute the **readiness verdict** (`docs/rules/readiness.md`) from `assessments.md` and the ledger, write it to `state.md`, and print it as the last line of your reply.
 - Tell the learner the score, the 2–3 most important findings and the next action. Keep it short.
