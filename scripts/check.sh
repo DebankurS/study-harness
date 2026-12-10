@@ -49,6 +49,9 @@ done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
 grep -q '^| `docs/rules/interview.md`' AGENTS.md || err "AGENTS.md on-demand rules table has no docs/rules/interview.md"
 grep -q '^## Intake' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Intake' section"
+for h in 'Tiering' 'Yield filter'; do
+  grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
+done
 grep -q 'docs/rules/interview.md' playbooks/track-new.md || err "playbooks/track-new.md does not point at docs/rules/interview.md"
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
