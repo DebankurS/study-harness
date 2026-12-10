@@ -58,6 +58,13 @@ grep -q '^## Depth ladder' docs/rules/interview.md 2>/dev/null || err "interview
 grep -q 'docs/rules/interview.md' playbooks/quiz.md || err "playbooks/quiz.md does not point at docs/rules/interview.md"
 grep -q 'docs/rules/interview.md' playbooks/drill.md || err "playbooks/drill.md does not point at docs/rules/interview.md"
 grep -q '^## Mock round' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Mock round' section"
+for p in status refresh; do
+  grep -q 'docs/rules/interview.md' "playbooks/$p.md" || err "playbooks/$p.md does not point at docs/rules/interview.md"
+done
+grep -q 'docs/rules/interview.md' docs/rules/readiness.md || err "docs/rules/readiness.md does not point at docs/rules/interview.md"
+for h in 'Modes' 'Done'; do
+  grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
+done
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"

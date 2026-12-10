@@ -4,6 +4,8 @@ Argument: `$ARGUMENTS` → `[track]`. With no track, give the **cross-track view
 
 **Read-only. Do not write or edit anything.** Rules: `docs/rules/readiness.md`, `docs/rules/freshness.md`.
 
+If a track's `guidelines.md` says `Kind: interview`, read `docs/rules/interview.md`: show its talkability map, risks to frame and Done progress line (or `Done` / `Closed — not done`) in place of the readiness verdict, and skip the source-staleness flag.
+
 ## Cross-track view (no argument)
 
 For each folder in `data/` (skip `shared` and `_profile`), in the order given by `data/plan.md` if present (then any remaining tracks alphabetically):

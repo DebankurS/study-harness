@@ -20,14 +20,14 @@ Run by `/track-new <slug> <jd>` in place of its step 3 (settle the goal). The re
    - Optionally, your resume (a file, PDF or pasted text). See Resume claims below.
 
    This is the only time a date is asked for. It is the interview-track exception to the ASAP rule in `AGENTS.md`. Never ask again; if the learner later volunteers a change, record it.
-5. **Record the answers in `guidelines.md`:** set `- Kind: interview`, fill `Interview time:`, `Prep hours:` and `Context from the learner:` in its Interview section. Set `state.md`'s target date to the interview time instead of `ASAP`.
+5. **Record the answers in `guidelines.md`:** set `- Kind: interview`, fill `Interview time:`, `Prep hours:` and `Context from the learner:` in its Interview section, and pick `Mode:` per Modes. Set `state.md`'s target date to the interview time instead of `ASAP`, and seed its verdict line with the Done progress line (see Done).
 6. **Source line.** In `syllabus.md` set `- Source: JD snapshot (jd.md); objectives self-derived (unverified)`, put the JD's origin under `Reference:` and its retrieval date under `Retrieved or derived:` and `Checked:`. Leave `Page:` empty: the freshness quick check then skips the web fetch. Facts used later in questions are still verified against authoritative sources.
 
 `scripts/status.sh` never flags a `Kind: interview` track `STALE`: the frozen snapshot is the source, so there is nothing upstream to go stale.
 
 ## JD judgement defaults
 
-Starting values for the JD judgement sections below. Tune them here; the sections refer to them by name and never restate the numbers.
+Starting values for the sections below (JD judgement, mock rounds and modes). Tune them here; the sections refer to them by name and never restate the numbers.
 
 | Name | Default | Used by |
 |---|---|---|
@@ -38,6 +38,10 @@ Starting values for the JD judgement sections below. Tune them here; the section
 | Syllabus budget | about 4 objectives per prep hour | Syllabus budget |
 | Mock block size | about 4–6 questions | Mock round |
 | Follow-up cap | at most 2 per question | Mock round, Drill repair |
+| Cram cut-off | interview within about 24h, or under about 3 prep hours | Modes |
+| Steady cut-off | interview a week or more away (and prep hours at or above the Cram cut-off) | Modes |
+| Cram sprint count | 1–2 sprints | Modes |
+| Cram mock length | about 45–60 min per mock round | Modes |
 
 ## Company research
 
@@ -202,3 +206,66 @@ On an interview track, `/drill` repairs one gap or overclaim from the drill queu
 - **Warm-up:** up to 2 bank items for the objective, asked open as stored.
 - **Retest** (replaces the multiple-choice retest): 2–3 fresh open questions in the mock style, each with at most the follow-up cap of follow-ups climbing to the bar. Verdicts are allowed here, after each question concludes: this is practice, not a mock.
 - **Write back:** the level shown goes in `layers`; clear `OVERCLAIM` only when the bar is shown on a fresh question. A repaired row still needs a later mock at its bar before it counts as held there.
+
+## Modes
+
+The mode sets the order of sessions for the time left. Every mode **starts from the current ledger baseline**: picking, switching or restarting a mode never resets the ledger, the bank or the mock rows; it only changes what comes next.
+
+**Pick** the mode from the interview time and prep hours, using the cut-offs in the defaults table: **Cram** if either Cram cut-off is met, **Steady** if the Steady cut-off is met, else **Sprint** (a few days). Write it to `Mode:` in `guidelines.md` and **announce it** in one line with the reason ("Cram: interview in 20h"). Pick it at the end of `/track-new`, and again at the start of any session where the time left now falls in a shorter mode, or the learner has volunteered a new interview time or prep hours.
+
+**Switch** whenever the learner asks: record the new mode, announce it, and continue from the baseline.
+
+- **Cram:** the Cram sprint count of sprints. Each sprint is a mock round (`/quiz`) of about the Cram mock length, then a debrief that patches **only core gaps** (a short `/drill` on the top core gap or overclaim) and practises the wording of the risks to frame. No broad gap scan unless the ledger is still all `unseen` and the learner wants one: the first mock is the measurement.
+- **Sprint:** a short gap scan (`/probe`) first, then cycles of mock round → targeted `/drill` on that round's gaps → next mock round. Each later round picks the previous round's below-bar objectives first, on fresh questions, before anything else by weight × gap.
+- **Steady:** the normal `/probe` → `/drill` → `/quiz` loop, with every interview rule above on top (gap scan, mock rounds, open-question retests).
+
+Set `state.md`'s next action from the mode.
+
+## Talkability map
+
+The interview-track view of where the learner stands, built from the ledger and the mock rows in `assessments.md`. Each objective is:
+
+- **solid:** shown at its bar in a mock round, and the ledger still holds it there;
+- **shaky:** at its bar only outside a mock (gap scan or drill), or one level below its bar;
+- **gap:** `unseen`, a `gap` note, or two or more levels below its bar.
+
+An area is **gap** if any core objective in it is a gap, **solid** if every objective in it is solid, else **shaky**. The map lists each area with its mark and, beside it, the objectives that are gaps or carry `OVERCLAIM`. Below the map, list the **risks to frame** from `notes.md`, each marked framed or not yet.
+
+On interview tracks the map replaces `state.md`'s Readiness (by area) table (Area, Tier weight, Mark, Gaps and overclaims), and `/status` shows it with the risks to frame and the Done progress line, in place of the full-assessment verdict and its blockers.
+
+## Done
+
+On interview tracks the Done rules replace the READY / CLOSE / NOT READY verdict of `docs/rules/readiness.md`. **Done** is set only when all three hold:
+
+1. every core objective has reached its bar in a mock round (a mock row in `assessments.md` shows it at or above bar) and the ledger still holds it there;
+2. no adjacent objective is a gap on the talkability map;
+3. every risk to frame has honest wording the learner has said once (marked `framed YYYY-MM-DD` at the end of its line in `notes.md`).
+
+Done is computed from those records only. **There is no manual override:** if the learner asks to be marked done, show what is still missing instead. If a later mock drops a core objective below its bar before the interview, Done goes back to the progress line.
+
+**Verdict line.** Keep the `## Readiness verdict` heading in `state.md`; the line below it is one of:
+
+- the progress line: `Done: <core at bar in a mock>/<core total> core · <n> adjacent gaps · <framed>/<total> risks framed · interview in <time left>`, for example `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h` (time left in hours under 48h, else in days);
+- `Done`, once all three criteria hold;
+- `Closed — not done: <remaining gaps>`, once the interview time has passed without Done, for example `Closed — not done: 3/12 core below bar (2.1, 4.2, R.1) · 1 risk not framed`.
+
+Recompute and write it at the end of every `/probe`, `/quiz`, `/drill` and `/refresh` on an interview track, and print it as the last line of the reply wherever a standard track prints its readiness verdict. `/status` recomputes it without writing. Once closed, the track stays closed: set the next action to `none: interview passed; delete data/<track>/ when finished` and recommend no more sessions. A track that reached Done keeps `Done`.
+
+## Refresh (/refresh)
+
+On an interview track, `/refresh` **never touches the JD snapshot**: `jd.md` is not re-fetched, diffed or rewritten, even if the posting has changed or gone (steps 2 to 5 are skipped, and the syllabus changes only through the learner). It still runs step 6 on the **fact sources** behind questions, notes and bank keys: re-verify Open flags and stale `Verified:` dates against authoritative sources, then write back per step 7 (`Checked:` set to today) and recompute the verdict line per Done.
+
+## Out of scope
+
+Say plainly that these are out of scope when the learner asks for them, and point them elsewhere; never improvise them:
+
+- behavioural or STAR rounds, DSA and live coding, take-home assignments;
+- teaching or inventing lived experience (those items are risks to frame only);
+- library syntax, API signatures, config trivia and narrowly targeted tooling questions (a risk accepted on purpose; see Yield filter);
+- several interview rounds for the same role: one JD is one track;
+- a pre-interview brief document (`notes.md` and the risks to frame cover it);
+- a post-interview debrief;
+- resume editing advice;
+- salary, negotiation, or company research beyond engineering signal;
+- a manual override for Done;
+- an archive or lifecycle step after the interview: delete the track folder.

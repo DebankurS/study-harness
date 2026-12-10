@@ -1,5 +1,7 @@
 # Readiness: when to tell the learner they are done
 
+Interview tracks (`Kind: interview` in `guidelines.md`) use the talkability map and the Done / Closed rules in `docs/rules/interview.md` instead of this verdict.
+
 A full assessment is always the track's full length (`Full assessment length:` in `guidelines.md`). `assessments.md` records each one. After every `/quiz`, `/drill` and `/status`, state a verdict:
 
 - **READY** only if all hold: at least 5 full-length assessments done; the last 3 each score >= 80%; the average of the last 3 in every area is >= 70%; no `drill`-status row with a `struct` miss in an area weighing 15% or more; at least one assessment in the last 14 days; calibration is sound (high-confidence misses are under 15% of misses in the last 2). If the track has an external exam to book, call it **READY TO BOOK**.
