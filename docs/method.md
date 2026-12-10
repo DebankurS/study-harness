@@ -14,6 +14,8 @@ LearnHarness separates three jobs that most study tools blur together:
 
 A track differs from open-ended tutoring in one way: the goal is fixed up front, in the syllabus. `/track-new` settles it once, from an authoritative source or with the learner, so later sessions never re-interview them. The "goal" step collapses into reading `syllabus.md`, and the minimal tree is the dependency path from what the ledger shows to the objectives the syllabus weights.
 
+An **interview track** (`Kind: interview` in `guidelines.md`) is the same loop aimed at one interview. Its source is a job description, frozen to a snapshot at intake so the target can't move, plus the learner's own context (recruiter notes, team, format). It has a real deadline, so intake asks once for the interview time and prep hours, the only exception to "never ask for a date". All interview behaviour lives in `docs/rules/interview.md`.
+
 ## 2. The principles, as applied
 
 **Understanding is a graph, and the click comes from generators.** A track is full of loose facts such as limits, defaults and names. Memorised, they rot. The target is a few base facts from which many answers follow, for example "a security group is stateful, so return traffic is implicit". `notes.md` stores these generators, not flash-fact lists.
@@ -55,4 +57,4 @@ A track differs from open-ended tutoring in one way: the goal is fixed up front,
 | Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, interview) | `docs/rules/` |

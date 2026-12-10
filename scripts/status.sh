@@ -1,7 +1,8 @@
 #!/bin/sh
 # Prints each track's readiness verdict and next action in data/plan.md order
 # when present (then remaining tracks alphabetically), and marks a track STALE
-# when its syllabus source hasn't been confirmed current recently. Read-only.
+# when its syllabus source hasn't been confirmed current recently (never for
+# `Kind: interview` tracks, whose source is a frozen JD snapshot). Read-only.
 # Reads the line below "## Readiness verdict" and "## Next action" in each state.md.
 cd "$(dirname "$0")/.." || exit 0
 STALE_DAYS=30
@@ -22,7 +23,11 @@ print_track() {
   ck=$(grep -m1 '^- Checked:' "$b" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
   [ -n "$ck" ] || ck=$(grep -m1 '^- Retrieved or derived:' "$b" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
   tag=""
-  if [ -n "$ck" ] && a=$(age_days "$ck") && [ "$a" -gt "$STALE_DAYS" ]; then
+  # Interview tracks anchor on a frozen JD snapshot, so they are never STALE.
+  if grep -qE '^- Kind:[[:space:]]*interview' "$d/guidelines.md" 2>/dev/null; then
+    ck=""
+  fi
+  if [ -n "$ck" ]&& a=$(age_days "$ck") && [ "$a" -gt "$STALE_DAYS" ]; then
     tag=" | STALE: source last checked $ck ($a days)"
     stale=1
   fi

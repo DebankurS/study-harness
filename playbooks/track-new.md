@@ -4,6 +4,8 @@ Argument: `$ARGUMENTS`. The first token is the track slug (lowercase, hyphens, e
 
 A **track** is one learning goal. This playbook sets up its files and its syllabus, and nothing else. It never writes study content or questions.
 
+If the source is a job description (or the track is `Kind: interview`), read `docs/rules/interview.md` and follow it alongside these steps.
+
 ## Steps
 
 1. **Refuse to overwrite.** If `data/<slug>/` exists, stop and say so. Offer `/status` instead.

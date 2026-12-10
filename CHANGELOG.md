@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interview tracks
+- **Interview-track intake:** `/track-new <slug> <jd>` with a job description (file, PDF, link or pasted text) creates a `Kind: interview` track. A thin or failed link fetch falls back to the real posting or a paste/PDF, never a partial JD. The JD is frozen to `data/<slug>/jd.md`, the learner's context is recorded, and the interview time and prep hours are asked once (the one exception to "never ask for a date"). Rules live in the new on-demand `docs/rules/interview.md`.
+- `templates/track/guidelines.md` gains a `Kind:` line (default `standard`) and interview-only fields; `scripts/status.sh` never flags `Kind: interview` tracks `STALE`.
+
 ### Best practices and skill-ordered planning
 - **Skill-ordered study plan & learner profile:** optional `data/plan.md` (`templates/plan.md`) orders tracks by the skills to study (foundations and shared concepts first), and `data/profile.md` (`templates/profile.md`) captures held and deep-understanding topics. `scripts/status.sh` and `/status` display tracks in plan order.
 - **Progressive disclosure (`docs/rules/`):** moved `deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, and `voice-input.md` into `docs/rules/`, keeping `AGENTS.md` lean and loaded on demand by playbooks.

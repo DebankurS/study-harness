@@ -46,6 +46,11 @@ done
 for r in deep-topics question-bank freshness readiness voice-input; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
+[ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
+grep -q '^| `docs/rules/interview.md`' AGENTS.md || err "AGENTS.md on-demand rules table has no docs/rules/interview.md"
+grep -q '^## Intake' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Intake' section"
+grep -q 'docs/rules/interview.md' playbooks/track-new.md || err "playbooks/track-new.md does not point at docs/rules/interview.md"
+grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
 
@@ -73,6 +78,14 @@ demo_line=$(echo "$out_ordered" | awk '/^- demo \|/{print NR; exit}')
 alpha_line=$(echo "$out_ordered" | awk '/^- alpha \|/{print NR; exit}')
 [ -n "$demo_line" ] && [ -n "$alpha_line" ] && [ "$demo_line" -lt "$alpha_line" ] || err "status.sh: did not follow data/plan.md order"
 echo "$out_ordered" | grep -q '^- demo | .* | STALE:' || err "status.sh: stale source not flagged"
+cp -R templates/track "$tmp/data/job"
+sed 's/^- Kind: standard.*/- Kind: interview/' templates/track/guidelines.md > "$tmp/data/job/guidelines.md"
+sed 's/{{YYYY-MM-DD}}/2020-01-01/' templates/track/syllabus.md > "$tmp/data/job/syllabus.md"
+awk '/^## Readiness verdict/{print; getline; print "Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h"; next} {print}' templates/track/state.md > "$tmp/data/job/state.md"
+out_job=$(sh "$tmp/scripts/status.sh")
+echo "$out_job" | grep -q '^- job | Done: 9/12 core' || err "status.sh: interview track not listed with its progress line"
+echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
+echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
 
 scan_links() {
   find . -name '*.md' -not -path './data/*' -not -path './.git/*' | while read -r f; do
