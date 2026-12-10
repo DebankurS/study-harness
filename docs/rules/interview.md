@@ -36,6 +36,8 @@ Starting values for the JD judgement sections below. Tune them here; the section
 | Noise weight | 0 (left out) | Tiering |
 | Research source cap | about 3 primary sources | Company research |
 | Syllabus budget | about 4 objectives per prep hour | Syllabus budget |
+| Mock block size | about 4–6 questions | Mock round |
+| Follow-up cap | at most 2 per question | Mock round, Drill repair |
 
 ## Company research
 
@@ -160,3 +162,43 @@ On an interview track, `/probe` is a **fast multiple-choice gap scan**, not a sl
 - **Resume claims are probed as claims:** pitch the first question at the claim's bar, not below it, so an overclaim shows straight away.
 - **Record** in the ledger as in a normal probe, but with ladder levels in `layers`, the bar and any `OVERCLAIM` flag in the last cell, and a `gap` note where the learner showed nothing. The probe's other rules (no teaching, verdict only, misses to the bank, checkpoints) still apply.
 - **Conclude** with the map grouped as gaps, overclaims and held, and put the top gaps and overclaims in the drill queue, core items first.
+
+## Mock round (/quiz)
+
+On an interview track, `/quiz` is a **mock interview round**, whatever scope or mode is given (say so once if the learner asked for `full` or a count). It replaces `/quiz`'s steps 2 to 6; its freshness check, context loading and write-back discipline still apply.
+
+**Persona.** Play the interviewer for this role at the seniority the JD implies, in the format the learner's context describes (for example a system-design round or a technical deep dive). Stay in role for the whole block: no teaching, no hints, no praise or correction.
+
+**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Risks to frame are not asked as questions.
+
+**Each question** is open, the way an interviewer asks it: a short scenario or prompt with no options ("You're seeing consumer lag climb on one partition only. Walk me through it."). Pitch it at the objective's bar, and ask resume claims as claims ("You mention running X in production. How did you ..."). Anchor tools may set the scene, never be tested for API, syntax or configuration. Verify every fact the strong answer depends on before asking. Write the key to `data/<track>/.session/key.md` first: objective ID, bar, what a strong answer includes at each ladder level, and the likely overclaim tells.
+
+**Follow-ups are the depth-ladder test.** After each answer, ask at most the follow-up cap of follow-ups, each one rung up the ladder from what the answer showed ("What happens when that node dies mid-write?", "When would you not use it?"). Stop early once the bar is shown or the answer has clearly topped out. A follow-up is a new probe, never a hint.
+
+**No verdicts mid-block.** The turn format's verdict slot stays empty for the whole block: each turn is just the next question or follow-up. Do not say `Correct.` or `Incorrect.`, and do not signal it any other way. Ask for no confidence %; read hedging, self-correction and bluffing in the answer as calibration evidence instead. Answers may be spoken or rough: read them per `docs/rules/voice-input.md`. Record each answer and the level it reached in `.session/answers.md` as it arrives.
+
+**Debrief** after the block, in one message, per question:
+
+- the objective, its bar and the **level reached** (`L0`–`L4`);
+- **what a strong answer would have included**, in 2–4 lines, at the bar;
+- the **overclaims shown**: places the answer claimed more than it could support, or a level below the bar on a resume claim or senior JD item.
+
+Then the overall picture in one line (questions at or above bar), and the top gaps and overclaims to drill. For each new overclaim, offer the choice from Depth ladder (shore it up or soften the wording).
+
+**Record.** After the debrief, before anything else:
+
+- **`assessments.md`:** append one row per mock round. `#` is `M` plus the mock number (`M1`, `M2`, ...), `Qs` the question count, `score %` the share of questions at or above bar, `weakest area (%)` the area with the lowest share, `conf. calibration` overclaims and bluffs seen, and `notes` begins `mock:` followed by each objective covered with its level and bar (`mock: 2.1 L3/L4, 4.2 L2/L2, R.1 L1/L4 OVERCLAIM`).
+- **ledger:** `layers` takes the highest level reached (raise only on what this round showed; a lower showing on a row recorded higher lowers it and notes the fade), and the bar and `OVERCLAIM` flag lead the last cell, per Depth ladder.
+- **bank:** every question below its bar, or bluffed, goes to `bank.md` with its stem, the follow-ups asked, the strong-answer key and the objective IDs (no options; open items are re-asked only as `/drill` warm-ups, never in a mock).
+- **state.md:** the top gaps and overclaims into the drill queue, core first; next action `/drill`.
+
+A mock round is a measurement: no retests in the same session. Run another block only if the learner asks.
+
+## Drill repair (/drill)
+
+On an interview track, `/drill` repairs one gap or overclaim from the drill queue with the normal teaching doctrine, then **retests it with open questions** instead of multiple choice:
+
+- **Target:** the bar from the ledger, not just the level that broke. For an overclaim the learner chose to soften, skip teaching: practise the honest wording once and add it to Risks to frame.
+- **Warm-up:** up to 2 bank items for the objective, asked open as stored.
+- **Retest** (replaces the multiple-choice retest): 2–3 fresh open questions in the mock style, each with at most the follow-up cap of follow-ups climbing to the bar. Verdicts are allowed here, after each question concludes: this is practice, not a mock.
+- **Write back:** the level shown goes in `layers`; clear `OVERCLAIM` only when the bar is shown on a fresh question. A repaired row still needs a later mock at its bar before it counts as held there.

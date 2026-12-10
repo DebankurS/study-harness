@@ -18,6 +18,8 @@ An **interview track** (`Kind: interview` in `guidelines.md`) is the same loop a
 
 On an interview track the resume is a set of claims, never evidence: a claim starts `unseen` like any objective, because knowledge fades and years don't prove depth. Depth is measured on one ladder (1 define, 2 explain how it works, 3 trade-offs, 4 failure modes, scale and operations) recorded in the ledger's `layers` column, against a bar set by the claim's wording. Falling short of the bar is an overclaim risk, met by repair or honest framing, never by editing the resume. Items only lived experience can cover are risks to frame, not things to study.
 
+Practice on an interview track is a **mock interview round**: open questions in the interviewer's voice, with at most two follow-ups each acting as the depth-ladder test, and no verdicts until the debrief, so the round feels like the real thing. The debrief turns it into repair work: per question, the level reached, what a strong answer includes and the overclaims shown, with misses to the bank. Each round is one row in `assessments.md`, so later judgements rest on recorded mock evidence; like full assessments, mock rounds never reuse bank items. `/drill` repairs to the bar and retests with open questions.
+
 ## 2. The principles, as applied
 
 **Understanding is a graph, and the click comes from generators.** A track is full of loose facts such as limits, defaults and names. Memorised, they rot. The target is a few base facts from which many answers follow, for example "a security group is stateful, so return traffic is implicit". `notes.md` stores these generators, not flash-fact lists.
