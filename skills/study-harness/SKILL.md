@@ -19,8 +19,8 @@ All progress lives in `data/` inside that checkout, so every later session must 
 Read `AGENTS.md` and follow it. It is the source of truth. In short:
 
 1. **Start every session** with `sh scripts/status.sh` and follow its reminder (tracks appear in `data/plan.md` skill order when present; stale sources are flagged).
-2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track: load `docs/rules/interview.md` (JD snapshot, added context, interview time and prep hours asked once; JD items tiered core/adjacent/noise, yield-filtered to conceptual content, tool lists collapsed, syllabus capped by prep hours, one approval gate).
-3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching.
+2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track: load `docs/rules/interview.md` (JD snapshot, added context, interview time and prep hours asked once; JD items tiered core/adjacent/noise, yield-filtered to conceptual content, tool lists collapsed, syllabus capped by prep hours, one approval gate; optional resume treated as claims to verify on a depth ladder, with overclaim risks flagged).
+3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching. On interview tracks it is a fast multiple-choice gap scan across core items and resume claims.
 4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills.
 5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz` and `/drill` also run a quick freshness check automatically on anchored sources.
 6. **Readiness:** full-length assessments with `playbooks/quiz.md` in full mode, and `playbooks/status.md` at any time.

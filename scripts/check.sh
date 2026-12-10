@@ -53,6 +53,8 @@ for h in 'Tiering' 'Yield filter'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
 grep -q 'docs/rules/interview.md' playbooks/track-new.md || err "playbooks/track-new.md does not point at docs/rules/interview.md"
+grep -q 'docs/rules/interview.md' playbooks/probe.md || err "playbooks/probe.md does not point at docs/rules/interview.md"
+grep -q '^## Depth ladder' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Depth ladder' section"
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
