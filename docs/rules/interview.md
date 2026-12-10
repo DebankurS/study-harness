@@ -1,6 +1,8 @@
 # Interview tracks: prepare for one interview from a job description
 
-An interview track is an ordinary track whose source is a job description (JD). `guidelines.md` marks it `- Kind: interview`. Every playbook that sees that line loads this file. Standard tracks never read it.
+An interview track is an ordinary track whose source is a job description (JD). `guidelines.md` marks it `- Kind: interview`. Every playbook that sees that line reads the sections of this file it names. Standard tracks never read it.
+
+**Read by section, never whole.** Each pointer names its `## ` headings. Slice each one out, for example `sed -n '/^## Mock round/,/^## /p' docs/rules/interview.md`. Read `## JD judgement defaults` with any section that uses a default by name.
 
 Everything below stays under the gitignored `data/<track>/`: the JD snapshot, the learner's context and any later interview material. Never copy it into tracked files, and never put the learner's personal details in web requests.
 
@@ -9,7 +11,7 @@ Everything below stays under the gitignored `data/<track>/`: the JD snapshot, th
 Run by `/track-new <slug> <jd>` in place of its step 3 (settle the goal). The rest of `/track-new` runs as usual, with the changes named here.
 
 1. **Accept any JD format.** A text or Markdown file, a PDF, a link, or text pasted into the chat. Read it whole.
-2. **Never build from a partial JD.** A link fetch can fail or come back thin: a login wall, a JavaScript-rendered job board that returns only a page shell, a listing cut off before the requirements. Treat a fetch as thin when it lacks the role's responsibilities or its requirements. Then:
+2. **Never build from a partial JD.** A link fetch can fail or come back thin: a login wall, a JavaScript-rendered job board that returns only a page shell, a listing cut off before the requirements. Treat a fetch as thin when it lacks the role's responsibilities or its requirements. A summary or paraphrase is thin too, even a complete-looking one: a search snippet, an aggregator's rewrite, or a fetch tool that returns its own summary. The snapshot must be the posting's own text. Then:
    - look for the real posting once (the company's own careers page, or the job board's direct posting URL), and use it if it holds the full text;
    - otherwise stop and ask the learner to paste the text or provide a PDF. Do not continue until a full JD is in hand.
 3. **Freeze the snapshot.** Write the full JD text, unedited, to `data/<slug>/jd.md`, headed by its origin (file name, URL, or `pasted`) and the retrieval date. This file is the track's source from now on. It never changes, even if the posting is edited or taken down.
@@ -20,14 +22,14 @@ Run by `/track-new <slug> <jd>` in place of its step 3 (settle the goal). The re
    - Optionally, your resume (a file, PDF or pasted text). See Resume claims below.
 
    This is the only time a date is asked for. It is the interview-track exception to the ASAP rule in `AGENTS.md`. Never ask again; if the learner later volunteers a change, record it.
-5. **Record the answers in `guidelines.md`:** set `- Kind: interview`, fill `Interview time:`, `Prep hours:` and `Context from the learner:` in its Interview section, and pick `Mode:` per Modes. Set `state.md`'s target date to the interview time instead of `ASAP`, and seed its verdict line with the Done progress line (see Done).
+5. **Record the answers in `guidelines.md`:** set `- Kind: interview`, fill `Interview time:`, `Prep hours:` and `Context from the learner:` in its Interview section, and pick `Mode:` per Modes. In `state.md`, set the target date to the interview time instead of `ASAP`. Seed the verdict line with the Done progress line (see Done). Set the next action from the mode (see Modes), not `/probe`. These override `/track-new` step 7.
 6. **Source line.** In `syllabus.md` set `- Source: JD snapshot (jd.md); objectives self-derived (unverified)`, put the JD's origin under `Reference:` and its retrieval date under `Retrieved or derived:` and `Checked:`. Leave `Page:` empty: the freshness quick check then skips the web fetch. Facts used later in questions are still verified against authoritative sources.
 
 `scripts/status.sh` never flags a `Kind: interview` track `STALE`: the frozen snapshot is the source, so there is nothing upstream to go stale.
 
 ## JD judgement defaults
 
-Starting values for the sections below (JD judgement, mock rounds and modes). Tune them here; the sections refer to them by name and never restate the numbers.
+Starting values for the sections below (JD judgement, gap scan, mock rounds, drill repair and modes). Tune them here. The sections refer to them by name and never restate the numbers.
 
 | Name | Default | Used by |
 |---|---|---|
@@ -36,8 +38,13 @@ Starting values for the sections below (JD judgement, mock rounds and modes). Tu
 | Noise weight | 0 (left out) | Tiering |
 | Research source cap | about 3 primary sources | Company research |
 | Syllabus budget | about 4 objectives per prep hour | Syllabus budget |
+| Gap-scan question cap | at most 2 per objective | Gap scan |
+| Multiple-choice ceiling | L2: a multiple-choice answer never records above it | Gap scan |
 | Mock block size | about 4–6 questions | Mock round |
 | Follow-up cap | at most 2 per question | Mock round, Drill repair |
+| Strong-answer length | 2–4 lines | Mock round |
+| Drill warm-up | up to 2 bank items | Drill repair |
+| Drill retest | 2–3 fresh open questions | Drill repair |
 | Cram cut-off | interview within about 24h, or under about 3 prep hours | Modes |
 | Steady cut-off | interview a week or more away (and prep hours at or above the Cram cut-off) | Modes |
 | Cram sprint count | 1–2 sprints | Modes |
@@ -115,12 +122,13 @@ A resume is optional. If the learner gives one (a file, a PDF or pasted text) at
 A resume is a sales document, so treat every line as a **claim to verify, never as evidence**. Knowledge fades after the work is done, and years of experience do not prove depth. A claimed skill starts `unseen` like any other objective and is never skipped, inferred or marked `holding` because the resume names it.
 
 - **Keep only claims an interviewer would ask about for this role.** A claim is relevant when it overlaps the JD's skill clusters or the learner's context. Leave out the rest (unrelated stacks, old roles, hobbies) without listing them.
-- **Make them an area.** The relevant claims become a `Resume claims` area in `syllabus.md`, one objective per claim, written as what an interviewer would test ("explain how the Kafka consumer-group rebalancing you ran in production works, and when it goes wrong"), not as the resume's wording. If a claim duplicates a JD objective, keep the JD objective and note the claim on it instead of adding a row.
-- **Weight by exposure.** Order and weight the claims by how likely an interviewer is to dig into them: headline claims, recent roles, quantified results and anything the JD also asks for first; passing mentions last.
+- **Make them an area.** The relevant claims become a `Resume claims` area in `syllabus.md`, one objective per claim, written as what an interviewer would test ("explain how the Kafka consumer-group rebalancing you ran in production works, and when it goes wrong"), not as the resume's wording. If a claim duplicates a JD objective, keep the JD objective and note the claim on it (`claim: <resume line>` in its key-concepts line) instead of adding a row.
+- **Tier them like any other item.** A claim that touches the role's core concepts is **core**. Any other relevant claim is **adjacent**. Each takes its tier weight, counts toward the Done totals, and uses up the syllabus budget like any JD objective. Claims that don't fit the budget go to "Cut for time" at the gate.
+- **Order by exposure within a tier.** Headline claims, recent roles, quantified results and anything the JD also asks for come first. Passing mentions come last.
 - **Set each claim's bar** from how it is worded (see the depth ladder).
 - **Judge depth on the quality of the answers, never on years listed.** Probing looks for two things: knowledge that has faded since the work was done, and claims bigger than the depth the learner can show.
 
-**No resume:** there is no `Resume claims` area and no claim bars. Every JD objective takes the bar its JD wording implies, and everything else (probing, the overclaim flag on JD items, risks to frame) works from probing alone.
+**No resume:** there is no `Resume claims` area and no claim bars. Every JD objective takes the bar its JD wording implies. Overclaims can then come only from claims the learner states themselves (see Depth ladder).
 
 ## Depth ladder
 
@@ -143,10 +151,14 @@ When unsure between two bars, take the higher one for resume claims (an intervie
 
 **Ledger.** On interview tracks the `layers` column holds the highest ladder level demonstrated, written `L0` to `L4` (`L0`: not even a definition shown). The required bar and any flag go at the start of the last cell, for example `bar L4 · OVERCLAIM · F: ... C: ...`. No other column changes.
 
-**Overclaim risk.** An objective whose demonstrated level stops below its bar is flagged `OVERCLAIM` in the ledger. The flag clears only when a later session demonstrates the bar. For each flagged item, offer the learner the choice:
+**Overclaim risk.** `OVERCLAIM` applies only to a row backed by a claim. A claim is a resume line (a `Resume claims` row, or a JD row with a `claim:` note), or a claim the learner made themselves (in their context, or in an answer). A claim-backed row whose demonstrated level stops below its bar is flagged `OVERCLAIM` in the ledger. A JD-only row below its bar is never an overclaim: it is a gap or shaky on the talkability map.
+
+Every overclaim joins the risks to frame (see Risks to frame). For each one, offer the learner the choice:
 
 - **shore it up** with `/drill`, if the prep time allows; or
 - **soften how they talk about it:** give honest wording that matches what they can show ("I used it day to day; the cluster operations were owned by another team"), and have them say it once.
+
+The flag clears only when a later session demonstrates the bar on a fresh question.
 
 Never suggest editing the resume. It has already been sent; the advice is only about how to talk about it.
 
@@ -154,7 +166,11 @@ Never suggest editing the resume. It has already been sent; the advice is only a
 
 Some JD items only lived experience can cover: "5+ years running X in production", "has scaled a team from 3 to 15", "shipped a product used by millions". They cannot be studied into existence, so never teach or test them as objectives and never invent experience for the learner.
 
-List them instead as **risks to frame** in `notes.md` under a `## Risks to frame` heading, one line each: the JD line, the honest gap, and the wording the learner will use (adjacent experience that is real, and what they would do to close the gap). Overclaims the learner chose to soften join the same list. A risk counts as framed once the learner has said its wording aloud (or typed it) once in a session.
+List them instead as **risks to frame** in `notes.md` under a `## Risks to frame` heading. Write one line each: the JD line, the honest gap, and the wording the learner will use (adjacent experience that is real, and what they would do to close the gap).
+
+Every `OVERCLAIM` joins the same list when it is flagged, with the claim, the level shown and the bar. Its honest wording is added when the learner chooses to soften it.
+
+A risk counts as framed once the learner has said its wording aloud (or typed it) once in a session. Mark it `framed YYYY-MM-DD` at the end of its line. An overclaim whose flag later clears counts as framed too: mark it `framed YYYY-MM-DD (cleared)`.
 
 ## Gap scan (/probe)
 
@@ -162,9 +178,10 @@ On an interview track, `/probe` is a **fast multiple-choice gap scan**, not a sl
 
 - **Scope:** the core JD items and the `Resume claims` area, highest weight first. Adjacent items only if time is left. Risks to frame are never probed.
 - **Start from the current baseline.** Read the ledger first and skip rows that already show their bar. A re-run resumes where the ledger stands; it never starts over.
-- **One question per objective where possible**, pitched at its bar. Correct and confident: record that level and move on. Wrong, hesitant or "I don't know": ask one question a level lower to find the level actually held, then move on. Never more than two questions per objective.
-- **Resume claims are probed as claims:** pitch the first question at the claim's bar, not below it, so an overclaim shows straight away.
-- **Record** in the ledger as in a normal probe, but with ladder levels in `layers`, the bar and any `OVERCLAIM` flag in the last cell, and a `gap` note where the learner showed nothing. The probe's other rules (no teaching, verdict only, misses to the bank, checkpoints) still apply.
+- **Depth is capped.** A multiple-choice answer shows recognition, not depth. It never records a level above the multiple-choice ceiling. Higher levels are shown only by open answers, in a mock round or a drill retest.
+- **One question per objective where possible**, pitched at its bar or the multiple-choice ceiling, whichever is lower. Correct and confident: record that level and move on. Wrong, hesitant or "I don't know": ask one question a level lower to find the level actually held, then move on. Stay within the gap-scan question cap.
+- **Resume claims are probed as claims:** frame the question in the claim's own terms ("You ran X in production. Which of these ..."), so a miss shows the overclaim straight away.
+- **Record** in the ledger as in a normal probe, but with ladder levels in `layers`, the bar in the last cell, and a `gap` note where the learner showed nothing. Flag `OVERCLAIM` only on a claim-backed row that missed. A correct answer capped below a higher bar is not an overclaim: the bar is still to be shown in a mock. The probe's other rules (no teaching, verdict only, misses to the bank, checkpoints) still apply.
 - **Conclude** with the map grouped as gaps, overclaims and held, and put the top gaps and overclaims in the drill queue, core items first.
 
 ## Mock round (/quiz)
@@ -173,25 +190,35 @@ On an interview track, `/quiz` is a **mock interview round**, whatever scope or 
 
 **Persona.** Play the interviewer for this role at the seniority the JD implies, in the format the learner's context describes (for example a system-design round or a technical deep dive). Stay in role for the whole block: no teaching, no hints, no praise or correction.
 
-**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Risks to frame are not asked as questions.
+**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Use a fresh scenario for each question. Never reuse a scenario that the gap scan, a debrief or a drill has already asked or explained, or the answer becomes recall. Risks to frame are not asked as questions.
 
 **Each question** is open, the way an interviewer asks it: a short scenario or prompt with no options ("You're seeing consumer lag climb on one partition only. Walk me through it."). Pitch it at the objective's bar, and ask resume claims as claims ("You mention running X in production. How did you ..."). Anchor tools may set the scene, never be tested for API, syntax or configuration. Verify every fact the strong answer depends on before asking. Write the key to `data/<track>/.session/key.md` first: objective ID, bar, what a strong answer includes at each ladder level, and the likely overclaim tells.
 
 **Follow-ups are the depth-ladder test.** After each answer, ask at most the follow-up cap of follow-ups, each one rung up the ladder from what the answer showed ("What happens when that node dies mid-write?", "When would you not use it?"). Stop early once the bar is shown or the answer has clearly topped out. A follow-up is a new probe, never a hint.
 
-**No verdicts mid-block.** The turn format's verdict slot stays empty for the whole block: each turn is just the next question or follow-up. Do not say `Correct.` or `Incorrect.`, and do not signal it any other way. Ask for no confidence %; read hedging, self-correction and bluffing in the answer as calibration evidence instead. Answers may be spoken or rough: read them per `docs/rules/voice-input.md`. Record each answer and the level it reached in `.session/answers.md` as it arrives.
+**No verdicts mid-block.** The turn format's verdict slot stays empty for the whole block: each turn is just the next question or follow-up. Do not say `Correct.` or `Incorrect.`, and do not signal it any other way.
+
+**No confidence %.** A real interviewer doesn't ask for one, so a mock doesn't either. Read hedging, self-correction and bluffing in the answer as the calibration evidence instead.
+
+Answers may be spoken or rough: read them per `docs/rules/voice-input.md`. Record each answer and the level it reached in `.session/answers.md` as it arrives.
 
 **Debrief** after the block, in one message, per question:
 
 - the objective, its bar and the **level reached** (`L0`–`L4`);
-- **what a strong answer would have included**, in 2–4 lines, at the bar;
-- the **overclaims shown**: places the answer claimed more than it could support, or a level below the bar on a resume claim or senior JD item.
+- **what a strong answer would have included**, at the bar, within the strong-answer length;
+- the **overclaims shown**: places the answer claimed more than it could support, or a level below the bar on a claim-backed row.
 
-Then the overall picture in one line (questions at or above bar), and the top gaps and overclaims to drill. For each new overclaim, offer the choice from Depth ladder (shore it up or soften the wording).
+Then the overall picture in one line (questions at or above bar), and the top gaps and overclaims to drill. Add each new overclaim to the risks to frame, and offer the choice from Depth ladder (shore it up or soften the wording).
 
 **Record.** After the debrief, before anything else:
 
-- **`assessments.md`:** append one row per mock round. `#` is `M` plus the mock number (`M1`, `M2`, ...), `Qs` the question count, `score %` the share of questions at or above bar, `weakest area (%)` the area with the lowest share, `conf. calibration` overclaims and bluffs seen, and `notes` begins `mock:` followed by each objective covered with its level and bar (`mock: 2.1 L3/L4, 4.2 L2/L2, R.1 L1/L4 OVERCLAIM`).
+- **`assessments.md`:** append one row per mock round. Fill its columns like this:
+  - `#`: `M` plus the mock number (`M1`, `M2`, ...).
+  - `Qs`: the question count.
+  - `score %`: the share of questions at or above bar.
+  - `weakest area (%)`: the area with the lowest share.
+  - `conf. calibration`: the overclaims and bluffs seen.
+  - `notes`: `mock:`, then each objective covered with its level and bar (`mock: 2.1 L3/L4, 4.2 L2/L2, R.1 L1/L4 OVERCLAIM`).
 - **ledger:** `layers` takes the highest level reached (raise only on what this round showed; a lower showing on a row recorded higher lowers it and notes the fade), and the bar and `OVERCLAIM` flag lead the last cell, per Depth ladder.
 - **bank:** every question below its bar, or bluffed, goes to `bank.md` with its stem, the follow-ups asked, the strong-answer key and the objective IDs (no options; open items are re-asked only as `/drill` warm-ups, never in a mock).
 - **state.md:** the top gaps and overclaims into the drill queue, core first; next action `/drill`.
@@ -203,15 +230,17 @@ A mock round is a measurement: no retests in the same session. Run another block
 On an interview track, `/drill` repairs one gap or overclaim from the drill queue with the normal teaching doctrine, then **retests it with open questions** instead of multiple choice:
 
 - **Target:** the bar from the ledger, not just the level that broke. For an overclaim the learner chose to soften, skip teaching: practise the honest wording once and add it to Risks to frame.
-- **Warm-up:** up to 2 bank items for the objective, asked open as stored.
-- **Retest** (replaces the multiple-choice retest): 2–3 fresh open questions in the mock style, each with at most the follow-up cap of follow-ups climbing to the bar. Verdicts are allowed here, after each question concludes: this is practice, not a mock.
+- **Warm-up:** the drill warm-up count of bank items for the objective, asked open as stored. In Cram, an item banked earlier the same day is eligible. This relaxes the earlier-date rule in `docs/rules/question-bank.md`. An item is still never re-asked in the session that banked it.
+- **Retest** (replaces the multiple-choice retest): the drill retest count of fresh open questions in the mock style, each with at most the follow-up cap of follow-ups climbing to the bar. Verdicts are allowed here, after each question concludes: this is practice, not a mock.
 - **Write back:** the level shown goes in `layers`; clear `OVERCLAIM` only when the bar is shown on a fresh question. A repaired row still needs a later mock at its bar before it counts as held there.
 
 ## Modes
 
 The mode sets the order of sessions for the time left. Every mode **starts from the current ledger baseline**: picking, switching or restarting a mode never resets the ledger, the bank or the mock rows; it only changes what comes next.
 
-**Pick** the mode from the interview time and prep hours, using the cut-offs in the defaults table: **Cram** if either Cram cut-off is met, **Steady** if the Steady cut-off is met, else **Sprint** (a few days). Write it to `Mode:` in `guidelines.md` and **announce it** in one line with the reason ("Cram: interview in 20h"). Pick it at the end of `/track-new`, and again at the start of any session where the time left now falls in a shorter mode, or the learner has volunteered a new interview time or prep hours.
+**Pick** the mode from the interview time and prep hours, using the cut-offs in the defaults table: **Cram** if either Cram cut-off is met, **Steady** if the Steady cut-off is met, else **Sprint** (a few days). Write it to `Mode:` in `guidelines.md` and **announce it** in one line with the reason ("Cram: interview in 20h").
+
+Pick it at the end of `/track-new`. Pick it again at the start of a later session in two cases: the time left now falls in a shorter mode, or the learner has volunteered a new interview time or prep hours. A re-pick is never silent: announce the new mode and its reason before anything else in the session.
 
 **Switch** whenever the learner asks: record the new mode, announce it, and continue from the baseline.
 
@@ -231,7 +260,7 @@ The interview-track view of where the learner stands, built from the ledger and 
 
 An area is **gap** if any core objective in it is a gap, **solid** if every objective in it is solid, else **shaky**. The map lists each area with its mark and, beside it, the objectives that are gaps or carry `OVERCLAIM`. Below the map, list the **risks to frame** from `notes.md`, each marked framed or not yet.
 
-On interview tracks the map replaces `state.md`'s Readiness (by area) table (Area, Tier weight, Mark, Gaps and overclaims), and `/status` shows it with the risks to frame and the Done progress line, in place of the full-assessment verdict and its blockers.
+On interview tracks the map takes the place of `state.md`'s Readiness (by area) table. Its columns are Area, Tier weight, Mark, and Gaps and overclaims. `/status` shows the map with the risks to frame and the verdict line, in place of the full-assessment verdict and its blockers.
 
 ## Done
 
@@ -239,17 +268,21 @@ On interview tracks the Done rules replace the READY / CLOSE / NOT READY verdict
 
 1. every core objective has reached its bar in a mock round (a mock row in `assessments.md` shows it at or above bar) and the ledger still holds it there;
 2. no adjacent objective is a gap on the talkability map;
-3. every risk to frame has honest wording the learner has said once (marked `framed YYYY-MM-DD` at the end of its line in `notes.md`).
+3. every risk to frame is framed, overclaims included (marked `framed YYYY-MM-DD` at the end of its line in `notes.md`; see Risks to frame).
 
 Done is computed from those records only. **There is no manual override:** if the learner asks to be marked done, show what is still missing instead. If a later mock drops a core objective below its bar before the interview, Done goes back to the progress line.
 
 **Verdict line.** Keep the `## Readiness verdict` heading in `state.md`; the line below it is one of:
 
-- the progress line: `Done: <core at bar in a mock>/<core total> core · <n> adjacent gaps · <framed>/<total> risks framed · interview in <time left>`, for example `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h` (time left in hours under 48h, else in days);
+- the progress line: `Done: <core at bar in a mock>/<core total> core · <n> adjacent gaps · <framed>/<total> risks framed · interview in <time left> (<interview time>)`, for example `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)`. Time left is in hours under 48h, else in days. The absolute interview time is always there, so the line can't mislead once that time has passed;
 - `Done`, once all three criteria hold;
 - `Closed — not done: <remaining gaps>`, once the interview time has passed without Done, for example `Closed — not done: 3/12 core below bar (2.1, 4.2, R.1) · 1 risk not framed`.
 
-Recompute and write it at the end of every `/probe`, `/quiz`, `/drill` and `/refresh` on an interview track, and print it as the last line of the reply wherever a standard track prints its readiness verdict. `/status` recomputes it without writing. Once closed, the track stays closed: set the next action to `none: interview passed; delete data/<track>/ when finished` and recommend no more sessions. A track that reached Done keeps `Done`.
+**When to write it.** Recompute and write it at the end of every `/probe`, `/quiz`, `/drill` and `/refresh` on an interview track. Print it as the last line of the reply wherever a standard track prints its readiness verdict.
+
+**Closing.** The first writing command run after the interview time writes `Closed — not done` before anything else, unless the track is already `Done`. It also sets the next action to `none: interview passed; delete data/<track>/ when finished` and recommends no more sessions. Once closed, the track stays closed. A track that reached Done keeps `Done`.
+
+**`/status` never writes.** It recomputes the line. If the interview time has passed and the track isn't `Done`, it shows `Closed — not done`, even though `state.md` still holds the progress line.
 
 ## Refresh (/refresh)
 

@@ -48,23 +48,19 @@ for r in deep-topics question-bank freshness readiness voice-input; do
 done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
 grep -q '^| `docs/rules/interview.md`' AGENTS.md || err "AGENTS.md on-demand rules table has no docs/rules/interview.md"
-grep -q '^## Intake' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Intake' section"
-for h in 'Tiering' 'Yield filter'; do
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
-grep -q 'docs/rules/interview.md' playbooks/track-new.md || err "playbooks/track-new.md does not point at docs/rules/interview.md"
-grep -q 'docs/rules/interview.md' playbooks/probe.md || err "playbooks/probe.md does not point at docs/rules/interview.md"
-grep -q '^## Depth ladder' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Depth ladder' section"
-grep -q 'docs/rules/interview.md' playbooks/quiz.md || err "playbooks/quiz.md does not point at docs/rules/interview.md"
-grep -q 'docs/rules/interview.md' playbooks/drill.md || err "playbooks/drill.md does not point at docs/rules/interview.md"
-grep -q '^## Mock round' docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## Mock round' section"
-for p in status refresh; do
-  grep -q 'docs/rules/interview.md' "playbooks/$p.md" || err "playbooks/$p.md does not point at docs/rules/interview.md"
+for p in playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md; do
+  ptr=$(grep 'docs/rules/interview.md' "$p")
+  [ -n "$ptr" ] || { err "$p does not point at docs/rules/interview.md"; continue; }
+  secs=$(echo "$ptr" | grep -o '`## [^`]*`' | tr -d '`')
+  [ -n "$secs" ] || err "$p points at docs/rules/interview.md without naming the sections to read"
+  echo "$secs" | while read -r h; do
+    [ -z "$h" ] || grep -qxF "$h" docs/rules/interview.md || echo "FAIL: $p names '$h', which docs/rules/interview.md does not have"
+  done | grep . && fail=1
 done
-grep -q 'docs/rules/interview.md' docs/rules/readiness.md || err "docs/rules/readiness.md does not point at docs/rules/interview.md"
-for h in 'Modes' 'Done'; do
-  grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
-done
+grep -q '^## Interview' templates/track/guidelines.md && { grep -q 'delete its `## Interview` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Interview section on standard tracks"; }
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
@@ -96,9 +92,9 @@ echo "$out_ordered" | grep -q '^- demo | .* | STALE:' || err "status.sh: stale s
 cp -R templates/track "$tmp/data/job"
 sed 's/^- Kind: standard.*/- Kind: interview/' templates/track/guidelines.md > "$tmp/data/job/guidelines.md"
 sed 's/{{YYYY-MM-DD}}/2020-01-01/' templates/track/syllabus.md > "$tmp/data/job/syllabus.md"
-awk '/^## Readiness verdict/{print; getline; print "Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h"; next} {print}' templates/track/state.md > "$tmp/data/job/state.md"
+awk '/^## Readiness verdict/{print; getline; print "Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)"; next} {print}' templates/track/state.md > "$tmp/data/job/state.md"
 out_job=$(sh "$tmp/scripts/status.sh")
-echo "$out_job" | grep -q '^- job | Done: 9/12 core' || err "status.sh: interview track not listed with its progress line"
+echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
 

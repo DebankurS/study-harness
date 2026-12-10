@@ -34,8 +34,10 @@ data/<track>/
   ledger.md       One table row per syllabus ID: status, demonstrated layer, calibration, misconceptions, confusables.
   notes.md        The learner's distilled "generators" (few base facts that explain many), sectioned by area.
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
-  assessments.md  One row per full-length assessment. Source of the readiness verdict. Small; read whole.
+  assessments.md  One row per full-length assessment (or mock round, on interview tracks). Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
+  jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
+  resume.md       Interview tracks only, optional. The resume, kept as claims to verify.
 data/profile.md           Optional learner profile (background, held topics, deep topics) from templates/profile.md.
 data/plan.md              Optional skill-ordered sequence of tracks from templates/plan.md (display and recommendation order).
 data/shared/concepts.md   Generators for deep-understanding topics, learned once and reused across tracks.

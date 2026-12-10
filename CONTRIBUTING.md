@@ -10,14 +10,14 @@ There is nothing to install. The harness is Markdown plus two POSIX shell script
 make check
 ```
 
-`make check` checks shell syntax (and runs ShellCheck if it's installed), checks that every playbook has a Claude Code wrapper and a row in the `AGENTS.md` command table, checks that the templates and `docs/rules/` files exist and keep the headings `scripts/status.sh` reads, smoke-tests `status.sh` (including `data/plan.md` ordering and `STALE` source detection) on a throwaway track, and checks relative links in every Markdown file. CI runs the same thing.
+`make check` checks shell syntax (and runs ShellCheck if it's installed), checks that every playbook has a Claude Code wrapper and a row in the `AGENTS.md` command table, checks that the templates and `docs/rules/` files exist and keep the headings `scripts/status.sh` reads, checks that the interview rule keeps its key sections and that every pointer to it names sections it really has, smoke-tests `status.sh` (including `data/plan.md` ordering, `STALE` source detection, and an interview track's verdict line, which is never `STALE`) on a throwaway track, and checks relative links in every Markdown file. CI runs the same thing.
 
 To try a change for real, open your agent in the repo and run the command you changed against a scratch track (`/track-new scratch`). Delete `data/scratch/` when you're done.
 
 ## How the pieces fit
 
 - **`AGENTS.md`** holds the always-needed rules every session follows. Keep it short. Personal local overrides belong in `AGENTS.local.md` (gitignored).
-- **`docs/rules/`** holds on-demand rules (`deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, `voice-input.md`) loaded only by the playbooks that need them.
+- **`docs/rules/`** holds on-demand rules (`deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, `voice-input.md`, `interview.md`) loaded only by the playbooks that need them. `interview.md` is long, so playbooks name the `## ` sections to read and slice them by heading.
 - **`playbooks/<name>.md`** is the full procedure for one command, written for any agent.
 - **`.claude/skills/<name>/SKILL.md`** is a thin Claude Code wrapper that says "follow `playbooks/<name>.md`". Logic never goes here. `.agents/skills` symlinks here for other skill-aware agents inside a checkout.
 - **`skills/study-harness/`** is the installable skill (`npx skills add DebankurS/study-harness --skill study-harness`). It only points at the checkout. The `--skill` flag matters: without it the CLI also offers the `.claude/skills/` wrappers, which are useless outside a checkout.

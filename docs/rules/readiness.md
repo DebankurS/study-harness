@@ -1,6 +1,6 @@
 # Readiness: when to tell the learner they are done
 
-Interview tracks (`Kind: interview` in `guidelines.md`) use the talkability map and the Done / Closed rules in `docs/rules/interview.md` instead of this verdict.
+Interview tracks (`Kind: interview` in `guidelines.md`) use the `## Talkability map` and `## Done` sections of `docs/rules/interview.md` instead of this verdict.
 
 A full assessment is always the track's full length (`Full assessment length:` in `guidelines.md`). `assessments.md` records each one. After every `/quiz`, `/drill` and `/status`, state a verdict:
 

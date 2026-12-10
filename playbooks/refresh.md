@@ -4,7 +4,7 @@ Argument: `$ARGUMENTS` → `<track>`. This writes. It sets up state only: no que
 
 A track is **stale** when the `Checked:` date in `syllabus.md` (or `Retrieved or derived:` if there is no `Checked:` line) is more than 30 days old. `scripts/status.sh` holds that threshold. The per-session quick check is in `docs/rules/freshness.md`.
 
-If `guidelines.md` says `Kind: interview`, read `docs/rules/interview.md`: leave the JD snapshot alone and re-check only the fact sources.
+If `guidelines.md` says `Kind: interview`, read the `## Refresh (/refresh)` and `## Done` sections of `docs/rules/interview.md`, sliced by heading. Leave the JD snapshot alone and re-check only the fact sources.
 
 ## Steps
 

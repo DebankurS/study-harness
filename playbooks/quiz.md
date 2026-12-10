@@ -6,7 +6,7 @@ This is the **practice doctrine**: it makes held knowledge come to mind under te
 
 ## 1. Load context (and nothing more)
 - Freshness quick check first, per `docs/rules/freshness.md`.
-- If `guidelines.md` says `Kind: interview`, read `docs/rules/interview.md`: the quiz becomes its mock interview round (open questions, no verdicts mid-block, debrief, one row in `assessments.md`).
+- If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Mock round (/quiz)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. The quiz becomes a mock interview round (open questions, no verdicts mid-block, debrief, one row in `assessments.md`).
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `data/<track>/state.md`, optional `data/profile.md`, then `guidelines.md`.
 - Scope slice only: `grep`/`sed` the syllabus rows and ledger rows for the chosen area (all areas for `mixed`: read the ledger table, skip notes).

@@ -19,9 +19,9 @@ All progress lives in `data/` inside that checkout, so every later session must 
 Read `AGENTS.md` and follow it. It is the source of truth. In short:
 
 1. **Start every session** with `sh scripts/status.sh` and follow its reminder (tracks appear in `data/plan.md` skill order when present; stale sources are flagged).
-2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track: load `docs/rules/interview.md` (JD snapshot, added context, interview time and prep hours asked once; JD items tiered core/adjacent/noise, yield-filtered to conceptual content, tool lists collapsed, syllabus capped by prep hours, one approval gate; optional resume treated as claims to verify on a depth ladder, with overclaim risks flagged).
-3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching. On interview tracks it is a fast multiple-choice gap scan across core items and resume claims.
-4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills. On interview tracks `/quiz` is a mock interview round (open questions, at most 2 follow-ups, no verdicts until the debrief, one row in `assessments.md`) and `/drill` retests with open questions. A mode (Cram / Sprint / Steady) is picked from the time left, announced and switchable, always from the ledger baseline.
+2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track, which every playbook handles through `docs/rules/interview.md`.
+3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching.
+4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills.
 5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz` and `/drill` also run a quick freshness check automatically on anchored sources.
 6. **Readiness:** full-length assessments with `playbooks/quiz.md` in full mode, and `playbooks/status.md` at any time.
 
@@ -33,5 +33,5 @@ In Claude Code these are slash commands. Elsewhere, open the playbook and follow
 - **One question at a time.** Finish all tool work before posing a question (`AGENTS.md` turn format). The learner answers with an option and a confidence %, e.g. `B 70` (dictated speech is fine; see `docs/rules/voice-input.md`). Never announce what a question targets.
 - **Honest verdicts.** Never soften a miss. A miss at high confidence is a misconception and goes to the drill queue.
 - **Verify facts** against an authoritative source before they go into a question, key, hint or note.
-- **Never ask for a target date.** The default is ASAP. Only interview tracks ask, once, for the interview time.
-- **End every `/quiz`, `/drill` and `/status` reply with the readiness verdict.** On interview tracks that is the Done progress line (`Done: 9/12 core · ...`), `Done` (earned only in mocks, never set by hand) or `Closed — not done`, with a talkability map in `/status`.
+- **Never ask for a target date.** The default is ASAP. Interview tracks are the one exception (`docs/rules/interview.md`).
+- **End every `/quiz`, `/drill` and `/status` reply with the readiness verdict.** Interview tracks use their own verdict line instead.
