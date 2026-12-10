@@ -70,7 +70,7 @@ git clone https://github.com/DebankurS/study-harness.git && cd study-harness
 
 Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
 
-1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`.
+1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`. Preparing for a job interview? Pass the job description instead (a file, PDF, link or pasted text): `/track-new acme-backend jd.pdf` makes an **interview track**. It saves a frozen snapshot of the JD, records what the recruiter told you, and asks once for the interview time and your prep hours. It then filters the JD: every item is tiered core, adjacent or noise (ignoring the JD's own "required" labels), syntax and API trivia are dropped, tool lists collapse into the concepts they share, and the syllabus is capped at about 4 objectives per prep hour. You approve it once, with "Filtered out" and "Cut for time" lists showing why each item was left out (see [`docs/rules/interview.md`](docs/rules/interview.md)). An optional resume is treated as claims to verify, not evidence: each relevant claim is measured on a **depth ladder** (define, how it works, trade-offs, failure modes and scale), and a claim below the depth its wording implies is flagged as an overclaim risk, with advice on how to talk about it honestly. On an interview track `/probe` is a fast multiple-choice gap scan, `/quiz` is a **mock interview round** (the agent plays the interviewer, asks 4–6 open questions with at most 2 follow-ups each, gives no verdicts until a debrief of the level reached, what a strong answer includes and any overclaims), and `/drill` repairs a gap or overclaim and retests it with open questions. A **mode** is picked from the time left and announced (Cram: interview within about 24h or under about 3 prep hours, one or two mock-and-patch sprints; Sprint: a few days, scan then mock → drills → mock; Steady: a week or more, the normal loop); you can switch any time, and every mode starts from your current ledger. `/status` shows a **talkability map** (each area solid, shaky or gap) and your risks to frame, and the verdict line reads like `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)`. **Done** is earned only in mocks (every core objective at its bar, no adjacent gaps, every risk framed once) and can't be set by hand; if the interview passes first, the track shows `Closed — not done` with what was left.
 2. **Map what you know, once:** `/probe rust-basics`.
 3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills.
 4. **Stay current & check readiness:** `/probe`, `/drill` and `/quiz` quick-check anchored sources automatically and run `/refresh <track>` if they changed. Use `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
@@ -140,7 +140,7 @@ Then just ask. For example:
 
 | Command | Playbook | What it does |
 |---|---|---|
-| `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. |
+| `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. A job description makes an interview track. |
 | `/probe <track> [area]` | [`probe.md`](playbooks/probe.md) | One question at a time. Finds the floor and ceiling of each objective. No teaching. Run once per track. |
 | `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
@@ -173,7 +173,7 @@ Settings live in `AGENTS.md`, `docs/rules/`, or gitignored `AGENTS.local.md` (pl
 - **Learner profile & held topics:** use `data/profile.md` (from [`templates/profile.md`](templates/profile.md)) to record your background, topics you already hold (probe-and-move-on), and deep-understanding topics.
 - **Deep-understanding topics:** list the topic areas you want taught until they feel obviously true, not just passed, in `AGENTS.md` or `data/profile.md`. Matching rows get a `deep` tag and share generators in `data/shared/concepts.md`.
 - **Readiness:** the thresholds for "ready" in [`docs/rules/readiness.md`](docs/rules/readiness.md) are defaults. Edit them or override in `AGENTS.local.md`.
-- **Target date:** defaults to `ASAP` (the shortest realistic path). Change it if you want date-based pacing.
+- **Target date:** defaults to `ASAP` (the shortest realistic path). Change it if you want date-based pacing. Interview tracks are the exception: they ask once for the interview time.
 
 ## Project layout
 
@@ -194,7 +194,7 @@ templates/shared/          blank shared-concepts file
 templates/profile.md       blank learner profile template
 templates/plan.md          blank skill-ordered study plan template
 docs/method.md             the principles behind the playbooks
-docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input)
+docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input, interview)
 data/                      your tracks (created on first use, never committed)
   profile.md               optional learner profile (background, held topics, deep topics)
   plan.md                  optional skill-ordered track sequence
@@ -205,8 +205,10 @@ data/                      your tracks (created on first use, never committed)
     ledger.md              one row per objective: status, floor/ceiling, calibration, misconception
     notes.md               your generators: a few base facts that explain many answers
     bank.md                missed and shaky questions, re-asked in later sessions
-    assessments.md         one row per full-length assessment
+    assessments.md         one row per full-length assessment (or mock round, on interview tracks)
     log.md                 append-only session log
+    jd.md                  interview tracks only: frozen snapshot of the job description
+    resume.md              interview tracks only, optional: the resume, kept as claims to verify
   shared/concepts.md       concepts learned once, reused by every track
 ```
 

@@ -14,6 +14,16 @@ LearnHarness separates three jobs that most study tools blur together:
 
 A track differs from open-ended tutoring in one way: the goal is fixed up front, in the syllabus. `/track-new` settles it once, from an authoritative source or with the learner, so later sessions never re-interview them. The "goal" step collapses into reading `syllabus.md`, and the minimal tree is the dependency path from what the ledger shows to the objectives the syllabus weights.
 
+An **interview track** (`Kind: interview` in `guidelines.md`) is the same loop aimed at one interview. Its source is a job description, frozen to a snapshot at intake so the target can't move. The learner's own context (recruiter notes, team, format) sits beside it. The deadline is real, so intake asks once for the interview time and prep hours. That is the only exception to "never ask for a date".
+
+Most JDs are kitchen sinks, so the core of intake is judgement. Every item is tiered core, adjacent or noise on its fit with the role, never on the JD's own "required" labels. A yield filter keeps only what an interviewer asks about conceptually. Tool lists collapse into the concepts they share, with one anchor tool as vocabulary. Prep time caps the syllabus. One approval gate shows what was filtered out and what was cut for time, and the learner's corrections win. All interview behaviour lives in `docs/rules/interview.md`.
+
+A resume is a set of claims, never evidence. Knowledge fades, and years don't prove depth, so a claim starts `unseen` like any objective. Claims are tiered and budgeted like JD items. Depth is measured on one ladder: define, explain how it works, weigh trade-offs, handle failure modes and scale. The ledger's `layers` column records it against a bar set by the wording. Multiple choice can only show the lower rungs; the upper ones need open answers. A claim that falls short of its bar is an overclaim. It is met by repair or by honest framing, never by editing the resume. Items only lived experience can cover are risks to frame, not things to study.
+
+Practice is a **mock interview round**. The agent asks open questions in the interviewer's voice, on fresh scenarios. Follow-ups climb the depth ladder. No verdicts come until the debrief, so the round feels like the real thing. The debrief turns it into repair work: per question, the level reached, what a strong answer includes, and the overclaims shown. Misses go to the bank. Each round is one row in `assessments.md`, so later judgements rest on recorded mock evidence. Like full assessments, mock rounds never reuse bank items. `/drill` repairs to the bar and retests with open questions.
+
+The plan follows the deadline. A **mode** (Cram, Sprint or Steady) is picked from the time left and prep hours. It is announced and can be switched. Every mode starts from the ledger, so switching never throws progress away. Readiness is as honest as on standard tracks, but measured differently. A **talkability map** marks each area solid, shaky or gap. **Done** is set only from recorded mock evidence: every core objective at its bar in a mock, no adjacent gap, every risk framed once. There is no manual override. The verdict line always shows the interview time. If that time passes first, the track says `Closed — not done` and keeps the remaining gaps on record. `/refresh` leaves the JD snapshot alone and re-checks only the fact sources.
+
 ## 2. The principles, as applied
 
 **Understanding is a graph, and the click comes from generators.** A track is full of loose facts such as limits, defaults and names. Memorised, they rot. The target is a few base facts from which many answers follow, for example "a security group is stateful, so return traffic is implicit". `notes.md` stores these generators, not flash-fact lists.
@@ -55,4 +65,4 @@ A track differs from open-ended tutoring in one way: the goal is fixed up front,
 | Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, interview) | `docs/rules/` |

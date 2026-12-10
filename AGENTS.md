@@ -14,7 +14,7 @@ At the start of a session run `sh scripts/status.sh` and follow its reminder.
 
 | Command | Playbook | Purpose |
 |---|---|---|
-| `/track-new <track> [source]` | `playbooks/track-new.md` | Create `data/<track>/` from `templates/track/` and build the syllabus from a source, or from the learner's goal when there is none |
+| `/track-new <track> [source]` | `playbooks/track-new.md` | Create `data/<track>/` from `templates/track/` and build the syllabus from a source (a job description makes an interview track), or from the learner's goal when there is none |
 | `/probe <track> [area]` | `playbooks/probe.md` | One-time map of what you already know: bracket each objective with a floor and a ceiling, no teaching |
 | `/quiz <track> [area\|mixed] [full\|practice] [N]` | `playbooks/quiz.md` | Questions graded honestly, results written to the ledger |
 | `/drill <track> [concept-id]` | `playbooks/drill.md` | Repair and harden weak concepts: probe, teach one step at a time, then retest on fresh surfaces |
@@ -34,8 +34,10 @@ data/<track>/
   ledger.md       One table row per syllabus ID: status, demonstrated layer, calibration, misconceptions, confusables.
   notes.md        The learner's distilled "generators" (few base facts that explain many), sectioned by area.
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
-  assessments.md  One row per full-length assessment. Source of the readiness verdict. Small; read whole.
+  assessments.md  One row per full-length assessment (or mock round, on interview tracks). Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
+  jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
+  resume.md       Interview tracks only, optional. The resume, kept as claims to verify.
 data/profile.md           Optional learner profile (background, held topics, deep topics) from templates/profile.md.
 data/plan.md              Optional skill-ordered sequence of tracks from templates/plan.md (display and recommendation order).
 data/shared/concepts.md   Generators for deep-understanding topics, learned once and reused across tracks.
@@ -72,6 +74,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | `docs/rules/freshness.md` | Starting `/probe`, `/quiz` or `/drill` (quick source check), or a track marked `STALE` |
 | `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/status`) |
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
+| `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
 | `docs/method.md` | Changing a playbook or the method itself |
 
 ## Deep-understanding topics
@@ -82,7 +85,7 @@ List here (or in `data/profile.md`) the topic areas you want taught to the "feel
 
 ## Target date: ASAP by default
 
-Every track's target date is `ASAP` unless the learner volunteers a date. Never ask for one. ASAP means: pace for the shortest realistic path to the goal. Rank targets by weight times gap, favour assessment blocks and the highest-weight weak objectives over breadth, and move on to the next track as soon as the current track's areas are `holding` or better with calibrated confidence. Say when a track looks ready.
+Every track's target date is `ASAP` unless the learner volunteers a date. Never ask for one. The one exception: for a `Kind: interview` track, `/track-new` asks once for the interview time and prep hours (`docs/rules/interview.md`). ASAP means: pace for the shortest realistic path to the goal. Rank targets by weight times gap, favour assessment blocks and the highest-weight weak objectives over breadth, and move on to the next track as soon as the current track's areas are `holding` or better with calibrated confidence. Say when a track looks ready.
 
 ## Truthfulness
 

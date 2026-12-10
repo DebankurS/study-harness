@@ -46,6 +46,22 @@ done
 for r in deep-topics question-bank freshness readiness voice-input; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
+[ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
+grep -q '^| `docs/rules/interview.md`' AGENTS.md || err "AGENTS.md on-demand rules table has no docs/rules/interview.md"
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
+  grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
+done
+for p in playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md; do
+  ptr=$(grep 'docs/rules/interview.md' "$p")
+  [ -n "$ptr" ] || { err "$p does not point at docs/rules/interview.md"; continue; }
+  secs=$(echo "$ptr" | grep -o '`## [^`]*`' | tr -d '`')
+  [ -n "$secs" ] || err "$p points at docs/rules/interview.md without naming the sections to read"
+  echo "$secs" | while read -r h; do
+    [ -z "$h" ] || grep -qxF "$h" docs/rules/interview.md || echo "FAIL: $p names '$h', which docs/rules/interview.md does not have"
+  done | grep . && fail=1
+done
+grep -q '^## Interview' templates/track/guidelines.md && { grep -q 'delete its `## Interview` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Interview section on standard tracks"; }
+grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
 
@@ -73,6 +89,14 @@ demo_line=$(echo "$out_ordered" | awk '/^- demo \|/{print NR; exit}')
 alpha_line=$(echo "$out_ordered" | awk '/^- alpha \|/{print NR; exit}')
 [ -n "$demo_line" ] && [ -n "$alpha_line" ] && [ "$demo_line" -lt "$alpha_line" ] || err "status.sh: did not follow data/plan.md order"
 echo "$out_ordered" | grep -q '^- demo | .* | STALE:' || err "status.sh: stale source not flagged"
+cp -R templates/track "$tmp/data/job"
+sed 's/^- Kind: standard.*/- Kind: interview/' templates/track/guidelines.md > "$tmp/data/job/guidelines.md"
+sed 's/{{YYYY-MM-DD}}/2020-01-01/' templates/track/syllabus.md > "$tmp/data/job/syllabus.md"
+awk '/^## Readiness verdict/{print; getline; print "Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)"; next} {print}' templates/track/state.md > "$tmp/data/job/state.md"
+out_job=$(sh "$tmp/scripts/status.sh")
+echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
+echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
+echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
 
 scan_links() {
   find . -name '*.md' -not -path './data/*' -not -path './.git/*' | while read -r f; do

@@ -22,6 +22,9 @@ print_track() {
   ck=$(grep -m1 '^- Checked:' "$b" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
   [ -n "$ck" ] || ck=$(grep -m1 '^- Retrieved or derived:' "$b" 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -1)
   tag=""
+  if grep -qE '^- Kind:[[:space:]]*interview' "$d/guidelines.md" 2>/dev/null; then
+    ck=""
+  fi
   if [ -n "$ck" ] && a=$(age_days "$ck") && [ "$a" -gt "$STALE_DAYS" ]; then
     tag=" | STALE: source last checked $ck ($a days)"
     stale=1
