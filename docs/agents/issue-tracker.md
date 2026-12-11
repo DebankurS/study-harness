@@ -20,7 +20,7 @@ File issues only into the user's own repo. Never file into `mattpocock/skills` (
 
 ## Writing specs and tickets
 
-When a spec is split into several build tickets, user-facing docs are updated **once, in the last build ticket** of the spec. That means `README.md`, `docs/method.md`, `CHANGELOG.md` and `CONTRIBUTING.md`. Earlier tickets change only playbooks, rules, templates, scripts and `scripts/check.sh`. This keeps parallel tickets from conflicting over the same paragraphs.
+When a spec is split into several build tickets, user-facing docs are updated **once, in the last build ticket** of the spec. That means `README.md`, `docs/method.md`, `CHANGELOG.md` and `CONTRIBUTING.md`. Earlier tickets change only playbooks, rules, templates, scripts and `scripts/check.sh`. This keeps parallel tickets from conflicting over the same paragraphs. The exception is a listing row that `scripts/check.sh` enforces (a `docs/rules/` file in CONTRIBUTING's "How the pieces fit", a command row in the `AGENTS.md` and `README.md` tables): it goes in the ticket that adds the file, and only prose docs wait for the last ticket.
 
 - Write the docs work as its own acceptance criterion in the last ticket, and leave it out of the others.
 - `skills/study-harness/SKILL.md` gets a pointer to the checkout, never a feature summary (see `CONTRIBUTING.md`, "How the pieces fit").

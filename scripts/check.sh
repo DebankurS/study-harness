@@ -69,15 +69,22 @@ done
 for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
-for p in playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md; do
-  ptr=$(grep 'docs/rules/interview.md' "$p")
-  [ -n "$ptr" ] || { err "$p does not point at docs/rules/interview.md"; continue; }
-  secs=$(echo "$ptr" | grep -o '`## [^`]*`' | tr -d '`')
-  [ -n "$secs" ] || err "$p points at docs/rules/interview.md without naming the sections to read"
-  echo "$secs" | while read -r h; do
-    [ -z "$h" ] || grep -qxF "$h" docs/rules/interview.md || echo "FAIL: $p names '$h', which docs/rules/interview.md does not have"
-  done | grep . && fail=1
-done
+check_rule_pointers() {
+  rule=$1
+  shift
+  for p in playbooks/*.md docs/rules/*.md; do
+    [ "$p" = "$rule" ] && continue
+    grep "$rule" "$p" | grep -o '`## [^`]*`' | tr -d '`' | while IFS= read -r h; do
+      grep -qxF "$h" "$rule" 2>/dev/null || echo "FAIL: $p names '$h', which $rule does not have"
+    done | grep . && fail=1
+  done
+  for p in "$@"; do
+    ptr=$(grep "$rule" "$p")
+    [ -n "$ptr" ] || { err "$p does not point at $rule"; continue; }
+    echo "$ptr" | grep -q '`## ' || err "$p points at $rule without naming the sections to read"
+  done
+}
+check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
 book_sections='Ingest and index
 Book syllabus
 Tiering
@@ -93,12 +100,7 @@ echo "$book_sections" | while IFS= read -r h; do
   grep -qxF "## $h" docs/rules/book.md 2>/dev/null || echo "FAIL: book rule lost its '## $h' section"
 done | grep . && fail=1
 grep 'docs/rules/book.md' playbooks/source-add.md 2>/dev/null | grep -qF '`## Attaching a source`' || err "playbooks/source-add.md does not point at the '## Attaching a source' section of docs/rules/book.md"
-for p in playbooks/*.md docs/rules/*.md; do
-  [ "$p" = docs/rules/book.md ] && continue
-  grep 'docs/rules/book.md' "$p" | grep -o '`## [^`]*`' | tr -d '`' | while IFS= read -r h; do
-    grep -qxF "$h" docs/rules/book.md 2>/dev/null || echo "FAIL: $p names '$h', which docs/rules/book.md does not have"
-  done | grep . && fail=1
-done
+check_rule_pointers docs/rules/book.md docs/rules/freshness.md
 ptr=$(grep 'docs/rules/book.md' playbooks/track-new.md)
 for h in 'Ingest and index' 'Book syllabus' 'Tiering' 'Difficulty' 'Prerequisites'; do
   echo "$ptr" | grep -qF "\`## $h\`" || err "playbooks/track-new.md does not point at docs/rules/book.md naming '## $h'"
@@ -293,6 +295,20 @@ touch "$tmp/data/four/sources/a/stale" "$tmp/data/four/sources/b/keep"
 ingest four "$fx/a.md" >/dev/null || err "ingest.sh: re-ingesting an existing source at the limit failed"
 [ -f "$tmp/data/four/sources/a/stale" ] && err "ingest.sh: re-ingest did not replace the source's outputs"
 [ -f "$tmp/data/four/sources/b/keep" ] || err "ingest.sh: re-ingest touched another source"
+cp "$fx/systems-book.md" "$fx/twin.md"
+cp "$fx/systems-book.md" "$fx/twin.markdown"
+ingest twins "$fx/twin.md" >/dev/null || err "ingest.sh: twin.md refused"
+o=$(ingest twins "$fx/twin.markdown") || err "ingest.sh: twin.markdown refused beside twin.md: $o"
+[ -f "$tmp/data/twins/sources/twin/original.md" ] || err "ingest.sh: twin.markdown replaced twin.md's source"
+grep -q '^- File: twin.markdown$' "$tmp/data/twins/sources/twin-markdown/report.md" 2>/dev/null || err "ingest.sh: twin.markdown did not get its own source twin-markdown"
+touch "$tmp/data/twins/sources/twin/keep" "$tmp/data/twins/sources/twin-markdown/stale"
+ingest twins "$fx/twin.markdown" >/dev/null || err "ingest.sh: re-ingesting twin.markdown failed"
+[ -f "$tmp/data/twins/sources/twin-markdown/stale" ] && err "ingest.sh: re-ingesting twin.markdown did not replace its own source"
+[ -f "$tmp/data/twins/sources/twin/keep" ] || err "ingest.sh: re-ingesting twin.markdown touched twin.md's source"
+[ "$(find "$tmp/data/twins/sources" -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')" = 2 ] || err "ingest.sh: twin re-ingest did not leave exactly 2 sources"
+cp "$fx/systems-book.md" "$fx/a.markdown"
+ingest four "$fx/a.markdown" >/dev/null && err "ingest.sh: a same-stem fourth source was accepted"
+[ -d "$tmp/data/four/sources/a-markdown" ] && err "ingest.sh: a refused same-stem fourth source left files behind"
 
 sh -n .githooks/pre-commit || err "shell syntax: .githooks/pre-commit"
 [ -x .githooks/pre-commit ] || err ".githooks/pre-commit is not executable"

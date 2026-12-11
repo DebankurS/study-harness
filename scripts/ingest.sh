@@ -38,6 +38,19 @@ case "$fmt" in
 esac
 
 sdir="data/$track/sources"
+lname=$(echo "$name" | tr '[:upper:]' '[:lower:]')
+holds_other() {
+  [ -d "$sdir/$1" ] || return 1
+  had=$(sed -n 's/^- File: //p' "$sdir/$1/report.md" 2>/dev/null | head -1 | tr '[:upper:]' '[:lower:]')
+  [ -n "$had" ] && [ "$had" != "$lname" ]
+}
+taken=""
+if holds_other "$slug"; then
+  taken=$slug
+  other=$had
+  slug="$slug-$(echo "${ext:-$fmt}" | sed 's/[^a-z0-9]//g')"
+  holds_other "$slug" && die "$sdir/$slug already holds another file. Rename $name and ingest it again."
+fi
 if [ ! -d "$sdir/$slug" ]; then
   n=0
   for d in "$sdir"/*/; do
@@ -196,6 +209,7 @@ mv "$work" "$sdir/$slug" || exit 1
 trap - EXIT
 out="$sdir/$slug"
 echo "Ingested $name as $out ($fmt)."
+[ -n "$taken" ] && echo "- $sdir/$taken holds another file ($other), so this one is the separate source $slug."
 echo "- text: $out/text.md"
 echo "- report: $out/report.md"
 if [ -f "$out/index.md" ]; then

@@ -8,14 +8,14 @@ The book's text, its index and anything quoted from it stay under `data/`. Never
 
 ## Ingest and index
 
-**Ingest.** Run `sh scripts/ingest.sh <track> <file>`. It takes a PDF, EPUB, HTML or Markdown file and writes `data/<track>/sources/<book>/`, where `<book>` is the file name in lowercase with dashes:
+**Ingest.** Run `sh scripts/ingest.sh <track> <file>`. It takes a PDF, EPUB, HTML or Markdown file and writes `data/<track>/sources/<book>/`, where `<book>` is the file name without its extension, in lowercase with dashes. When that slug already holds a different file (the same book as `systems.pdf` and `systems.epub`), the new file gets its own source, `<stem>-<ext>` (`systems-epub`), so both formats coexist. The script prints the slug it used:
 
 - `original.<ext>`: a copy of the file.
 - `text.md`: the text. A PDF gets one `=== p.N ===` line before each page, where N is the PDF's page number (not the number printed on the page). EPUB and HTML are converted to Markdown with headings. Markdown is copied as is.
 - `report.md`: what to trust. For a PDF, one row per page with its character count and status: `text`, `ocr` (read by OCR, so check names and numbers), `skipped` (image-only and no OCR tools: the page is missing) or `empty`. Pages with U+FFFD or unmapped ligature characters (ﬁ, ﬂ) are flagged: their text is garbled.
 - `index.md`: for EPUB, HTML and Markdown, a draft built from the headings.
 
-If `pdftotext` or `pandoc` is missing, the script stops with an install hint. Image-only pages are read by OCR when `pdftoppm` and `tesseract` are installed; otherwise they are skipped, listed, and an install hint is printed. Re-running on the same file replaces that book's outputs and leaves the other books alone. A fourth book is refused.
+If `pdftotext` or `pandoc` is missing, the script stops with an install hint. Image-only pages are read by OCR when `pdftoppm` and `tesseract` are installed; otherwise they are skipped, listed, and an install hint is printed. Re-running on the same file replaces only that file's source and leaves the other books alone. A fourth source is refused; a second format of the same book is a source of its own and counts toward the 3.
 
 After ingest, tell the learner what the report found: page count, OCR'd and skipped pages, and garbled pages. A chapter with skipped or garbled pages is taught from other sources until the learner fixes it.
 
@@ -55,7 +55,7 @@ Run by `/track-new <slug> <book-file>` in place of its steps 3 and 4 and their a
    - **Target:** every core objective `holding` or better, every core + hard objective `solid`, every adjacent objective `holding`. Skipped items never count.
    - **Full assessment length:** 30 to 40 questions over core and adjacent objectives by weight, always including every core + hard objective.
    - **How it is assessed:** "scenario and application questions" built on the book's own problems.
-   - **Study resources:** the book, with a note on the reading-companion flow: read a chapter, then run `/quiz <track> <chapter's area>` on it.
+   - **Study resources:** the book, with a note on the reading-companion flow: read a chapter, then run `/quiz <track> <area>` for the area holding that chapter.
 
 Then continue with `/track-new` step 5's remaining fields and step 6 onward as usual.
 
@@ -87,7 +87,7 @@ Run by `/source-add <track> <file>`. It attaches a book to an existing track of 
 
 **Never change the syllabus.** Attaching adds no objective, removes none and changes no weight, area or ID. The ledger, bank and assessments stay as they are. Book content with no matching objective is reported to the learner, not added. If they want it in the syllabus, that is a separate change they ask for.
 
-**At most 3 sources.** A track holds at most 3 books under `data/<track>/sources/`. Re-attaching a book already there (same `<book>` slug) replaces it and doesn't count as a new one. A fourth is refused before ingest.
+**At most 3 sources.** A track holds at most 3 books under `data/<track>/sources/`. Re-attaching the same file replaces its source and doesn't count as a new one. A fourth is refused, and nothing is written.
 
 **Source order.** `syllabus.md` lists the attached books on one header line, in the order they were attached: `- Books: <book-1>, <book-2>`. The first is the primary source. Later books are other angles, offered when the first explanation didn't land.
 
@@ -107,7 +107,7 @@ Chapters and sections that no objective cites are the book's unmatched content. 
 Applies to `/probe` and `/drill` on a `Kind: book` track or one with `data/<track>/sources/`. Tiers, `hard` and `needs:` exist only on `Kind: book` syllabi; on other tracks, skip the parts that use them.
 
 **Probe.**
-- **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong or "I don't know", don't probe its dependents this session: leave each `unseen` and write `blocked by <id>` in its note. A blocked row is not a miss and sets no `miss`, `cal` or `last`.
+- **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong or "I don't know", don't probe its dependents this session: set each one's status to `unseen (blocked by <id>)`. A blocked row is not a miss and sets no `miss`, `cal` or `last`. It goes back to plain `unseen` once its foundation is `holding` or better.
 - **Core + hard rows go to the deepest layer.** Escalate until the strand breaks or the learner shows Composition on a scenario built from the book's own problem. Never stop a core + hard strand at Recall.
 
 **Drill.**
@@ -127,7 +127,7 @@ Applies to every question and key on a `Kind: book` track or one with `data/<tra
 - **Keys cite pages.** Each key in `.session/key.md`, and each reveal shown to the learner, ends with `<book> p. N` (or `§ <section>`) for the fact that decides it. Take the page from the slice you read, not from memory. Questions built from general knowledge, not the book, carry no citation.
 - **PDF code is never graded on whitespace.** Code extracted from a PDF loses indentation and line breaks. Show such a listing with "check against p. N", and grade only what whitespace can't change (names, order, logic). When the track has the same book as EPUB, take code from the EPUB text instead.
 - **Excerpts.** `notes.md` and `bank.md` may quote only short excerpts (a sentence or a definition), always with a page citation. Never copy a passage, a listing or a table.
-- **Reading-companion flow.** A learner reading chapter by chapter reads chapter N, then runs `/quiz <track> <area>` with that chapter's area. It is an ordinary practice quiz scoped to the area. Don't ask about later chapters, and say which objectives the chapter covered that the quiz didn't reach.
+- **Reading-companion flow.** A learner reading chapter by chapter reads a chapter, then runs `/quiz <track> <area>` for the area holding that chapter (areas can be parts, not single chapters). It is an ordinary practice quiz scoped to the area. Don't ask about later chapters, and say which objectives the chapter covered that the quiz didn't reach.
 
 ## Flagged facts
 
