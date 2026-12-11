@@ -18,6 +18,14 @@ Infer the repo from `git remote -v`; `gh` does this automatically when run insid
 
 File issues only into the user's own repo. Never file into `mattpocock/skills` (the repo these skills come from) unless the user owns it. In a fork, `gh` can default to the upstream parent, so before the first `gh issue create` of a session, check the target with `gh repo view --json nameWithOwner` and confirm it with the user if it is not their repo.
 
+## Writing specs and tickets
+
+When a spec is split into several build tickets, user-facing docs are updated **once, in the last build ticket** of the spec. That means `README.md`, `docs/method.md`, `CHANGELOG.md` and `CONTRIBUTING.md`. Earlier tickets change only playbooks, rules, templates, scripts and `scripts/check.sh`. This keeps parallel tickets from conflicting over the same paragraphs.
+
+- Write the docs work as its own acceptance criterion in the last ticket, and leave it out of the others.
+- `skills/study-harness/SKILL.md` gets a pointer to the checkout, never a feature summary (see `CONTRIBUTING.md`, "How the pieces fit").
+- A spec delivered in one ticket updates its docs in that ticket.
+
 ## Pull requests as a triage surface
 
 **PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_

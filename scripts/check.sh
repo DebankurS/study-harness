@@ -47,7 +47,24 @@ for r in deep-topics question-bank freshness readiness voice-input; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
-grep -q '^| `docs/rules/interview.md`' AGENTS.md || err "AGENTS.md on-demand rules table has no docs/rules/interview.md"
+rule_max_lines=60
+for r in docs/rules/*.md; do
+  n=$(basename "$r")
+  grep -q "^| \`$r\`" AGENTS.md || err "AGENTS.md on-demand rules table has no $r"
+  grep '^- \*\*`docs/rules/`\*\*' CONTRIBUTING.md | grep -q "\`$n\`" || err "CONTRIBUTING.md 'How the pieces fit' does not list $n"
+  lines=$(wc -l < "$r" | tr -d ' ')
+  [ "$lines" -gt "$rule_max_lines" ] || continue
+  readers=$(grep -l "$r" playbooks/*.md docs/rules/*.md | grep -vxF "$r")
+  whole=$(echo "$readers" | while read -r p; do
+    [ -n "$p" ] && grep "$r" "$p" | grep -v '`## ' | grep -q . && echo "$p"
+  done)
+  if [ -z "$readers" ] || [ -n "$whole" ]; then
+    echo "WARN: $r is $lines lines (over $rule_max_lines) and is read whole (${whole:+by }$(echo "${whole:-no pointer names its sections}" | tr '\n' ' ' | sed 's/ $//')) - weigh the context budget, or name the \`## \` sections to read in each pointer"
+  fi
+done
+for s in scripts/*.sh; do
+  awk 'NR > 1 && /^[[:space:]]*#/ { printf "%s:%d: %s\n", FILENAME, NR, $0 }' "$s" | grep . && err "$s carries comments (CONTRIBUTING: scripts carry no comments)"
+done
 for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
@@ -77,7 +94,6 @@ out=$(sh "$tmp/scripts/status.sh")
 echo "$out" | grep -q '^- demo | NOT READY' || err "status.sh: demo track not listed with its verdict"
 echo "$out" | grep -q '^- shared' && err "status.sh: listed data/shared as a track"
 cat <<'EOF' > "$tmp/data/plan.md"
-# Study plan
 | Order | Track | Skills to study | Builds on | Notes |
 |---|---|---|---|---|
 | 1 | `demo` | basics | — | first |

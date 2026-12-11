@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Guardrails
+- `make check` now fails when a `docs/rules/` file is missing from the `AGENTS.md` on-demand rules table or from `CONTRIBUTING.md`, and when a script carries a comment (the existing ones are removed). It warns, without failing, when a rule file over 60 lines is read whole by a playbook; naming the `## ` sections to read silences it.
+- `docs/agents/issue-tracker.md` says how to write specs and tickets: user-facing docs are updated once, in the last build ticket, and the installable skill gets a pointer, never a feature summary.
+
 ### Interview tracks
 - **Interview-track intake:** `/track-new <slug> <jd>` with a job description (file, PDF, link or pasted text) creates a `Kind: interview` track. A thin or failed link fetch falls back to the real posting or a paste/PDF, never a partial JD. The JD is frozen to `data/<slug>/jd.md`, the learner's context is recorded, and the interview time and prep hours are asked once (the one exception to "never ask for a date"). Rules live in the new on-demand `docs/rules/interview.md`.
 - `templates/track/guidelines.md` gains a `Kind:` line (default `standard`) and interview-only fields; `scripts/status.sh` never flags `Kind: interview` tracks `STALE`.
