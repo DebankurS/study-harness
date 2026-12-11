@@ -75,6 +75,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/status`) |
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
 | `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
+| `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, or reading a track's book through its `index.md` (by `## ` section) |
 | `docs/method.md` | Changing a playbook or the method itself |
 
 ## Deep-understanding topics
