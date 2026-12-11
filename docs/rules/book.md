@@ -40,3 +40,24 @@ Read a slice with `sed -n '4301,4580p' data/<track>/sources/<book>/text.md`. Fin
 4. Write `index.md` in the format above, with printed pages in Pages.
 
 If the book has no usable contents (a scan with skipped contents pages), build the index from chapter titles found with `grep` instead, and say so to the learner.
+
+## Attaching a source
+
+Run by `/source-add <track> <file>`. It attaches a book to an existing track of any kind (standard, interview or book) and maps the book onto the objectives already there.
+
+**Never change the syllabus.** Attaching adds no objective, removes none and changes no weight, area or ID. The ledger, bank and assessments stay as they are. Book content with no matching objective is reported to the learner, not added. If they want it in the syllabus, that is a separate change they ask for.
+
+**At most 3 sources.** A track holds at most 3 books under `data/<track>/sources/`. Re-attaching a book already there (same `<book>` slug) replaces it and doesn't count as a new one. A fourth is refused before ingest.
+
+**Source order.** `syllabus.md` lists the attached books on one header line, in the order they were attached: `- Books: <book-1>, <book-2>`. The first is the primary source. Later books are other angles, offered when the first explanation didn't land.
+
+**Mapping.** Work from `index.md`, one area at a time. For each objective in the area:
+
+1. Find the chapter and section rows whose titles match the objective's concepts. When the titles are ambiguous, read only the first lines of the candidate slice to decide.
+2. Take the narrowest range that teaches the objective, usually one section, at most one chapter. Use the printed pages from `index.md`; for a book with no page numbers (`-`), use the section title.
+3. Append it to the objective's key-concepts line in `syllabus.md`: `src: <book> pp. X-Y` (or `src: <book> § <section title>`). An objective cites at most 3 sources, separated by `; `, in the order of the `- Books:` line, so the primary book comes first. Re-attaching a book replaces its own citations only.
+4. No good match: leave the line alone. A loose match is worse than none, because drill and answer keys will cite it.
+
+Chapters and sections that no objective cites are the book's unmatched content. Front and back matter (preface, appendices of setup steps, index) don't count.
+
+**Interview tracks.** Attaching a book loosens nothing. Objectives keep their tiers, and `## Yield filter` in `docs/rules/interview.md` still decides what gets tested: a book page full of API signatures or flags is cited for reading, never turned into questions.
