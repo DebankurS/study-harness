@@ -6,6 +6,7 @@ Two levels. The quick check runs every study session; `/refresh` does the full u
 
 Run it once per session, before the first question. Skip it if `syllabus.md` already shows `Checked:` as today.
 
+- **If `guidelines.md` says `Kind: book`:** skip the fetch, even when `Page:` has a URL, and never run `/refresh` from here. A printed book doesn't change, so it is never re-fetched; `/refresh` on a book track re-checks only the facts listed under `## Flagged facts` (read `## Flagged facts` in `docs/rules/book.md`, sliced by heading). Rely on the 30-day STALE backstop to revisit them.
 - **If `Source:` is `self-derived` (or `Page:` and `Reference:` have no URL):** skip the web fetch and continue. Rely on the 30-day STALE backstop to revisit it with `/refresh <track>`.
 - **If an authoritative URL exists (`Page:` line in `syllabus.md`, else the URL in `Reference:`):**
   1. Fetch the official landing page or source URL.
@@ -19,4 +20,4 @@ The quick check doesn't re-verify individual facts. That is `/refresh`'s job, an
 
 ## Backstop
 
-`scripts/status.sh` marks a track `STALE` when `Checked:` (else `Retrieved or derived:`) is over 30 days old. That catches tracks not studied recently. The next study session clears an anchored track through the quick check, or `/refresh <track>` checks it now.
+`scripts/status.sh` marks a track `STALE` when `Checked:` (else `Retrieved or derived:`) is over 30 days old. That catches tracks not studied recently. The next study session clears an anchored track through the quick check, or `/refresh <track>` checks it now. A `Kind: book` track is cleared only by `/refresh <track>`, which re-checks its flagged facts.

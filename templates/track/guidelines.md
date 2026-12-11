@@ -29,3 +29,4 @@
 
 ## Study resources the learner uses
 - {{docs, books, courses, repos — pointers only, no content}}
+<!-- Book tracks: note the reading-companion flow: read a chapter, then run /quiz <track> <area> for the area holding that chapter. -->

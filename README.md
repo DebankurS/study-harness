@@ -86,7 +86,7 @@ Already have a track? `/source-add <track> <file>` attaches a book (up to 3 per 
 
 With a book attached, `/drill` teaches from the cited pages along the author's reasoning (problem, naive approach, why it breaks, resolution), ends with "read pp. X–Y for the full version", and offers a second book as another angle when the first explanation didn't land. Answer keys cite pages. Code from a PDF is never graded on whitespace. Facts that depend on versions are checked against current docs, and any disagreement is flagged in `syllabus.md` ("book says X (year), docs now say Y"); `/refresh` re-checks only those flags. A book track is done when every core objective is holding, every core + hard objective is solid, and every adjacent objective is holding. The book's text never leaves `data/`.
 
-**Reading companion.** Prefer to read the book yourself? Read chapter N, then run `/quiz <track> <N>` (the chapter's area) to test it straight away. Rules: [`docs/rules/book.md`](docs/rules/book.md).
+**Reading companion.** Prefer to read the book yourself? Read a chapter, then run `/quiz <track> <area>` for the area holding that chapter to test it straight away. Rules: [`docs/rules/book.md`](docs/rules/book.md).
 
 ### Answering questions
 

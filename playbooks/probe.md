@@ -7,7 +7,7 @@ This is the **prober doctrine**: your whole job is a precise map of what the lea
 ## 1. Load context
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Gap scan (/probe)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. The probe becomes a fast multiple-choice gap scan across core items and resume claims.
-- If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Probe foundations before what `needs:` them, skip dependents of a missed foundation as `blocked by <id>`, and take core + hard rows to the deepest layer.
+- If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Probe foundations before what `needs:` them, mark dependents of a missed foundation `unseen (blocked by <id>)`, and take core + hard rows to the deepest layer.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md` (what is held, what is thin, deep topics), `guidelines.md`, and the syllabus and ledger rows for the chosen area (grep the slice).
 - `data/shared/concepts.md` section for any `deep`-tagged rows in scope.
