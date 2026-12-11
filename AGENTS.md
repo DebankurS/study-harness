@@ -15,6 +15,7 @@ At the start of a session run `sh scripts/status.sh` and follow its reminder.
 | Command | Playbook | Purpose |
 |---|---|---|
 | `/track-new <track> [source]` | `playbooks/track-new.md` | Create `data/<track>/` from `templates/track/` and build the syllabus from a source (a job description makes an interview track), or from the learner's goal when there is none |
+| `/source-add <track> <file>` | `playbooks/source-add.md` | Attach a book (PDF, EPUB, HTML or Markdown, up to 3 per track) to an existing track and map its pages onto the objectives, without changing the syllabus |
 | `/probe <track> [area]` | `playbooks/probe.md` | One-time map of what you already know: bracket each objective with a floor and a ceiling, no teaching |
 | `/quiz <track> [area\|mixed] [full\|practice] [N]` | `playbooks/quiz.md` | Questions graded honestly, results written to the ledger |
 | `/drill <track> [concept-id]` | `playbooks/drill.md` | Repair and harden weak concepts: probe, teach one step at a time, then retest on fresh surfaces |
@@ -75,7 +76,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/status`) |
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
 | `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
-| `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, or reading a track's book through its `index.md` (by `## ` section) |
+| `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, attaching one with `/source-add`, or reading a track's book through its `index.md` (by `## ` section) |
 | `docs/method.md` | Changing a playbook or the method itself |
 
 ## Deep-understanding topics
