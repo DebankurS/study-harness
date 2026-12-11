@@ -1,6 +1,6 @@
 # Book sources: study from a book kept beside the track
 
-A **book** is a source kept under `data/<track>/sources/<book>/`, which is gitignored. A track holds at most 3. Sessions never read a book whole: they read its `index.md`, then only the line ranges they need.
+A **book** is a source kept under `data/<track>/sources/<book>/`, which is gitignored. A track holds at most 3. A `Kind: book` track (in `guidelines.md`) also takes its syllabus from one book: `/track-new <slug> <book-file>`. Sessions never read a book whole: they read its `index.md`, then only the line ranges they need.
 
 **Read by section, never whole.** Each pointer names its `## ` headings. Slice each one out, for example `sed -n '/^## Ingest and index/,/^## /p' docs/rules/book.md`.
 
@@ -40,3 +40,43 @@ Read a slice with `sed -n '4301,4580p' data/<track>/sources/<book>/text.md`. Fin
 4. Write `index.md` in the format above, with printed pages in Pages.
 
 If the book has no usable contents (a scan with skipped contents pages), build the index from chapter titles found with `grep` instead, and say so to the learner.
+
+## Book syllabus
+
+Run by `/track-new <slug> <book-file>` in place of its steps 3 and 4 and their approval gate, after the ingest and the index are done. The track is `Kind: book`: its syllabus comes from the book, ranked by value and difficulty, and shaped by the author's reasoning.
+
+1. **Read by chapter.** Work from `index.md`. Read one chapter's line ranges at a time, never the whole `text.md`. Skim for the ideas each chapter builds, the problems it poses and how it resolves them.
+2. **Areas and objectives.** Chapters become areas (parts, when chapters are too small to stand alone). Objectives are testable ideas ("can explain why X breaks under Y", "can choose between A and B for a case"), with stable IDs `<area>.<n>`. Keep only what Tiering ranks `core` or `adjacent`.
+3. **Key-concepts line.** Each objective's line carries, in this order: its tier (`core` or `adj`), `hard` if Difficulty applies, `needs: <id>[, <id>]` per Prerequisites, `src: <book> pp. X-Y` (printed pages from `index.md`; the section name when pages are unknown), then the author's reasoning in short form: problem → tension → resolution. For example: `- 4.2 Can explain why write-through caches cost write latency — core · hard · needs: 4.1 · src: systems-book pp. 86-91 · stale reads after writes → writing twice is slow → write-through keeps the cache correct and pays on every write`.
+4. **Skipped (low value).** List noise under `## Skipped (low value)` at the end of `syllabus.md`, one line per item with its chapter and pages and a few words on why. It gets no ledger rows.
+5. **Source fields.** `Source:` names the book, its edition and its year. `Reference:` gives the path `data/<track>/sources/<book>/`. `Page:` is the publisher's page for the book if known, else delete it. `Retrieved or derived:` and `Checked:` are today.
+6. **Approval gate.** Before writing `syllabus.md` or seeding the ledger, show in one message: the areas with weights, their objectives with tier, `hard` and `needs:` tags, and the skipped list with its reasons. The learner can move skipped items up, demote or cut objectives, drop whole chapters, and add or remove `hard` and `needs:`. Their corrections always win. Skip the gate only if the learner has already approved the draft or asked not to be asked.
+7. **Guidelines.** Set `- Kind: book` and delete the `## Interview` section.
+   - **Target:** every core objective `holding` or better, every core + hard objective `solid`, every adjacent objective `holding`. Skipped items never count.
+   - **Full assessment length:** 30 to 40 questions over core and adjacent objectives by weight, always including every core + hard objective.
+   - **How it is assessed:** "scenario and application questions" built on the book's own problems.
+   - **Study resources:** the book, with a note on the reading-companion flow: read a chapter, then run `/quiz <track> <chapter's area>` on it.
+
+Then continue with `/track-new` step 5's remaining fields and step 6 onward as usual.
+
+## Tiering
+
+Reuses the interview tier names and weight mechanics: core ×3, adjacent ×1, noise left out. Put every idea a chapter teaches in exactly one tier:
+
+| Tier | Signals |
+|---|---|
+| **core** | A generator: it explains many other ideas, later chapters reuse it, or it carries over beyond this book |
+| **adjacent** | Supports a core idea: an example, a refinement, a special case worth knowing |
+| **noise** | History, anecdotes, one product's API or flags, exact numbers, setup walkthroughs |
+
+Keep a noise item only when the author's argument depends on it, and then as part of the objective it supports, not as its own row. Judge by the ideas, never by page count: a long chapter of walkthroughs can hold one core idea, and a two-page section can hold the book's main one.
+
+**Weights.** An objective's weight is its tier weight, times 1.5 when it is `hard`. An area's weight is its objectives' weights summed, as a share of the total over all areas, rounded to whole percent.
+
+## Difficulty
+
+Tag an objective `hard` when the book treats it as subtle (it warns about it, spends a worked example on a wrong first attempt, or returns to it later to correct a simpler version), or when it is commonly misunderstood by practitioners. Don't tag something hard just because it is long or full of detail. Core + hard objectives are the ones a learner most needs to reason with, so the Target holds them to `solid`, and every full assessment includes them.
+
+## Prerequisites
+
+Give a core objective `needs: <id>` when it can't be understood without an earlier objective, usually one the author builds on directly. List only direct prerequisites, at most 3, and only ones in the syllabus (never a skipped item). Adjacent objectives don't carry `needs:`. A `needs:` chain never loops, and it points backwards in the book unless the author forward-references on purpose.
