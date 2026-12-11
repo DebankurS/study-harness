@@ -114,6 +114,44 @@ echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
 
+sh -n .githooks/pre-commit || err "shell syntax: .githooks/pre-commit"
+[ -x .githooks/pre-commit ] || err ".githooks/pre-commit is not executable"
+grep -q 'scripts/privacy.sh' .githooks/pre-commit || err ".githooks/pre-commit does not run scripts/privacy.sh"
+grep -qxF '.privacy-patterns' .gitignore || err ".gitignore does not exclude .privacy-patterns"
+if command -v git >/dev/null 2>&1 && git rev-parse --git-dir >/dev/null 2>&1; then
+  pg_out=$(sh scripts/privacy.sh) || err "privacy guard:
+$pg_out"
+  root=$(pwd)
+  pg="$tmp/pg"
+  pg_new() {
+    rm -rf "$pg" && mkdir "$pg" && git -C "$pg" init -q && printf 'ok\n' > "$pg/README.md" && git -C "$pg" add README.md
+  }
+  pg_run() { (cd "$pg" && sh "$root/scripts/privacy.sh") >/dev/null 2>&1; }
+  pg_new
+  pg_run || err "privacy.sh: clean index flagged"
+  mkdir "$pg/data" && printf 'x\n' > "$pg/data/state.md" && git -C "$pg" add -f data/state.md
+  pg_run && err "privacy.sh: force-added data/ file not caught"
+  pg_new
+  printf 'x\n' > "$pg/book.PDF" && git -C "$pg" add book.PDF
+  pg_run && err "privacy.sh: tracked book file not caught"
+  pg_new
+  printf 'mail %s\n' "learner""@""inbox.zz" > "$pg/a.md" && git -C "$pg" add a.md
+  pg_run && err "privacy.sh: email address not caught"
+  pg_new
+  printf 'see %s\n' "someone""@""example.com" > "$pg/a.md" && git -C "$pg" add a.md
+  pg_run || err "privacy.sh: allowlisted email flagged"
+  pg_new
+  printf '# names\nAcme Widgets\n' > "$pg/.privacy-patterns"
+  printf 'I work at acme widgets\n' > "$pg/a.md" && git -C "$pg" add a.md
+  pg_run && err "privacy.sh: .privacy-patterns entry not caught"
+  git -C "$pg" rm -q --cached a.md
+  pg_run || err "privacy.sh: untracked .privacy-patterns flagged on a clean index"
+  git -C "$pg" add -f .privacy-patterns
+  pg_run && err "privacy.sh: tracked .privacy-patterns not caught"
+else
+  echo "skip: git not available, privacy guard not run"
+fi
+
 scan_links() {
   find . -name '*.md' -not -path './data/*' -not -path './.git/*' | while read -r f; do
     d=$(dirname "$f")
