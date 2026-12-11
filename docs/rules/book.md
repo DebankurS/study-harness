@@ -49,7 +49,7 @@ Run by `/track-new <slug> <book-file>` in place of its steps 3 and 4 and their a
 2. **Areas and objectives.** Chapters become areas (parts, when chapters are too small to stand alone). Objectives are testable ideas ("can explain why X breaks under Y", "can choose between A and B for a case"), with stable IDs `<area>.<n>`. Keep only what Tiering ranks `core` or `adjacent`.
 3. **Key-concepts line.** Each objective's line carries, in this order: its tier (`core` or `adj`), `hard` if Difficulty applies, `needs: <id>[, <id>]` per Prerequisites, `src: <book> pp. X-Y` (printed pages from `index.md`; the section name when pages are unknown), then the author's reasoning in short form: problem → tension → resolution. For example: `- 4.2 Can explain why write-through caches cost write latency — core · hard · needs: 4.1 · src: systems-book pp. 86-91 · stale reads after writes → writing twice is slow → write-through keeps the cache correct and pays on every write`.
 4. **Skipped (low value).** List noise under `## Skipped (low value)` at the end of `syllabus.md`, one line per item with its chapter and pages and a few words on why. It gets no ledger rows.
-5. **Source fields.** `Source:` names the book, its edition and its year. `Reference:` gives the path `data/<track>/sources/<book>/`. `Page:` is the publisher's page for the book if known, else delete it. `Retrieved or derived:` and `Checked:` are today.
+5. **Source fields.** `Source:` names the book, its edition and its year. `Reference:` gives the path `data/<track>/sources/<book>/`. `Page:` is the publisher's page for the book if known, else delete it. `Retrieved or derived:` and `Checked:` are today. Add the line `- Books: <book>`: this book is the primary source, and later books join it as `## Attaching a source` describes.
 6. **Approval gate.** Before writing `syllabus.md` or seeding the ledger, show in one message: the areas with weights, their objectives with tier, `hard` and `needs:` tags, and the skipped list with its reasons. The learner can move skipped items up, demote or cut objectives, drop whole chapters, and add or remove `hard` and `needs:`. Their corrections always win. Skip the gate only if the learner has already approved the draft or asked not to be asked.
 7. **Guidelines.** Set `- Kind: book` and delete the `## Interview` section.
    - **Target:** every core objective `holding` or better, every core + hard objective `solid`, every adjacent objective `holding`. Skipped items never count.
@@ -80,3 +80,24 @@ Tag an objective `hard` when the book treats it as subtle (it warns about it, sp
 ## Prerequisites
 
 Give a core objective `needs: <id>` when it can't be understood without an earlier objective, usually one the author builds on directly. List only direct prerequisites, at most 3, and only ones in the syllabus (never a skipped item). Adjacent objectives don't carry `needs:`. A `needs:` chain never loops, and it points backwards in the book unless the author forward-references on purpose.
+
+## Attaching a source
+
+Run by `/source-add <track> <file>`. It attaches a book to an existing track of any kind (standard, interview or book) and maps the book onto the objectives already there.
+
+**Never change the syllabus.** Attaching adds no objective, removes none and changes no weight, area or ID. The ledger, bank and assessments stay as they are. Book content with no matching objective is reported to the learner, not added. If they want it in the syllabus, that is a separate change they ask for.
+
+**At most 3 sources.** A track holds at most 3 books under `data/<track>/sources/`. Re-attaching a book already there (same `<book>` slug) replaces it and doesn't count as a new one. A fourth is refused before ingest.
+
+**Source order.** `syllabus.md` lists the attached books on one header line, in the order they were attached: `- Books: <book-1>, <book-2>`. The first is the primary source. Later books are other angles, offered when the first explanation didn't land.
+
+**Mapping.** Work from `index.md`, one area at a time. For each objective in the area:
+
+1. Find the chapter and section rows whose titles match the objective's concepts. When the titles are ambiguous, read only the first lines of the candidate slice to decide.
+2. Take the narrowest range that teaches the objective, usually one section, at most one chapter. Use the printed pages from `index.md`; for a book with no page numbers (`-`), use the section title.
+3. Append it to the objective's key-concepts line in `syllabus.md`: `src: <book> pp. X-Y` (or `src: <book> § <section title>`). An objective cites at most 3 sources, separated by `; `, in the order of the `- Books:` line, so the primary book comes first. Re-attaching a book replaces its own citations only.
+4. No good match: leave the line alone. A loose match is worse than none, because drill and answer keys will cite it.
+
+Chapters and sections that no objective cites are the book's unmatched content. Front and back matter (preface, appendices of setup steps, index) don't count.
+
+**Interview tracks.** Attaching a book loosens nothing. Objectives keep their tiers, and `## Yield filter` in `docs/rules/interview.md` still decides what gets tested: a book page full of API signatures or flags is cited for reading, never turned into questions.

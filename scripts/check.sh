@@ -81,11 +81,13 @@ book_sections='Ingest and index
 Book syllabus
 Tiering
 Difficulty
-Prerequisites'
+Prerequisites
+Attaching a source'
 [ -f docs/rules/book.md ] || err "missing docs/rules/book.md"
 echo "$book_sections" | while IFS= read -r h; do
   grep -qxF "## $h" docs/rules/book.md 2>/dev/null || echo "FAIL: book rule lost its '## $h' section"
 done | grep . && fail=1
+grep 'docs/rules/book.md' playbooks/source-add.md 2>/dev/null | grep -qF '`## Attaching a source`' || err "playbooks/source-add.md does not point at the '## Attaching a source' section of docs/rules/book.md"
 for p in playbooks/*.md docs/rules/*.md; do
   [ "$p" = docs/rules/book.md ] && continue
   grep 'docs/rules/book.md' "$p" | grep -o '`## [^`]*`' | tr -d '`' | while IFS= read -r h; do
