@@ -9,6 +9,7 @@ Drill can also be used **proactively** for a `deep`-tagged objective the learner
 ## 1. Load context
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Drill repair (/drill)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. Repair the gap or overclaim to its bar, then retest with open questions.
+- If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Drill a `needs:` foundation first, teach from the cited lines along the author's reasoning, and end with the pages to read.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md`, `guidelines.md`.
 - Ledger row(s) for the target, the syllabus line for it, and the matching `notes.md` area section (existing generators are what you build from).

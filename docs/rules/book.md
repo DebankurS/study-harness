@@ -101,3 +101,50 @@ Run by `/source-add <track> <file>`. It attaches a book to an existing track of 
 Chapters and sections that no objective cites are the book's unmatched content. Front and back matter (preface, appendices of setup steps, index) don't count.
 
 **Interview tracks.** Attaching a book loosens nothing. Objectives keep their tiers, and `## Yield filter` in `docs/rules/interview.md` still decides what gets tested: a book page full of API signatures or flags is cited for reading, never turned into questions.
+
+## Teaching from a book
+
+Applies to `/probe` and `/drill` on a `Kind: book` track or one with `data/<track>/sources/`. Tiers, `hard` and `needs:` exist only on `Kind: book` syllabi; on other tracks, skip the parts that use them.
+
+**Probe.**
+- **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong or "I don't know", don't probe its dependents this session: leave each `unseen` and write `blocked by <id>` in its note. A blocked row is not a miss and sets no `miss`, `cal` or `last`.
+- **Core + hard rows go to the deepest layer.** Escalate until the strand breaks or the learner shows Composition on a scenario built from the book's own problem. Never stop a core + hard strand at Recall.
+
+**Drill.**
+1. **Prerequisites first.** When the top gap has a `needs:` foundation that isn't `holding` or `solid`, drill the foundation first and say why in one line.
+2. **Read only the cited slice.** Take the objective's first `src:` citation, find its rows in `index.md` and read only those line ranges (`sed -n 'A,Bp'`). Never read a whole chapter for one objective.
+3. **Teach along the author's reasoning:** the problem, the naive approach, why it breaks, the resolution. The syllabus line holds it in short form; the slice holds the detail. Each part becomes one or more predict → teach → check steps, so the learner meets the problem before the fix.
+4. **Another angle.** If a step still misses after one repair and another book cites the objective (the next `src:` in `- Books:` order), offer it: "the other book explains this through <its framing>; want that version?". On yes, read its slice and teach from it.
+5. **Close with the pages.** End each repaired objective with `read <book> pp. X-Y for the full version` (`§ <section>` when the book has no page numbers).
+6. **More retest surfaces for core + hard.** The closing retest uses 3–4 fresh scenarios instead of 2–3, at least one at the Composition layer.
+
+Never paste the book to the learner. Teach in your own words; quote a sentence only when its exact wording is the point.
+
+## Grading and citations
+
+Applies to every question and key on a `Kind: book` track or one with `data/<track>/sources/`.
+
+- **Keys cite pages.** Each key in `.session/key.md`, and each reveal shown to the learner, ends with `<book> p. N` (or `§ <section>`) for the fact that decides it. Take the page from the slice you read, not from memory. Questions built from general knowledge, not the book, carry no citation.
+- **PDF code is never graded on whitespace.** Code extracted from a PDF loses indentation and line breaks. Show such a listing with "check against p. N", and grade only what whitespace can't change (names, order, logic). When the track has the same book as EPUB, take code from the EPUB text instead.
+- **Excerpts.** `notes.md` and `bank.md` may quote only short excerpts (a sentence or a definition), always with a page citation. Never copy a passage, a listing or a table.
+- **Reading-companion flow.** A learner reading chapter by chapter reads chapter N, then runs `/quiz <track> <area>` with that chapter's area. It is an ordinary practice quiz scoped to the area. Don't ask about later chapters, and say which objectives the chapter covered that the quiz didn't reach.
+
+## Flagged facts
+
+Books date; docs move on. Before a version-sensitive fact (an API, a default, a limit, a flag, a version number) goes into a question, key, hint or note, check it against current official docs.
+
+- **They agree:** use it, citing the book.
+- **They disagree:** record it once in `syllabus.md` under `## Flagged facts`, one line per fact: `- <id> · <book> p. N says <X> (<year>) · <doc URL> now says <Y> · checked YYYY-MM-DD`. Keys follow the current docs. Tell the learner the first time it comes up: "book says X (year), docs now say Y". Never silently override the book or quietly grade against it.
+- **No official docs exist:** keep the book's version, mark it unverified in the key, and say so.
+
+**Refresh.** On a `Kind: book` track, `/refresh` re-checks only the lines under `## Flagged facts`: fetch each URL. Unchanged: update its `checked` date. Docs changed again: update the line and fix the fact where it lives (keys in `bank.md`, generators in `notes.md`). Docs now agree with the book: delete the line. Then set `Checked:` to today. Never re-fetch, re-ingest or diff the book itself: a printed edition doesn't change. A new edition is a new book: `/source-add` it, or start a new track. On a track that only has attached books, `/refresh` runs its usual steps and also re-checks `## Flagged facts`.
+
+## Book readiness
+
+Applies only to `Kind: book` tracks, in place of the default verdict in `docs/rules/readiness.md`. A track that only has attached books keeps the default verdict.
+
+- **Target met:** every core objective `holding` or `solid`, every core + hard objective `solid`, every adjacent objective `holding` or `solid`. Skipped items never count. Name the first gap when it isn't met.
+- **`solid` for core + hard** needs everything `solid` always needs, plus passes on at least 2 fresh surfaces in later sessions, at least one at the Composition layer.
+- **Full assessment:** 30 to 40 questions over core and adjacent objectives by area weight, always including every core + hard objective. Never on skipped items.
+- **Verdict:** the default READY, CLOSE and NOT READY rules, with the target as one more READY criterion. READY needs the target met and the default criteria on full assessments. When the target is the blocker, name the objective.
+- **Drill queue order:** core + hard first, then core, then adjacent. Within a tier, misconceptions first, then by area weight. A row blocked by a prerequisite queues its foundation instead.

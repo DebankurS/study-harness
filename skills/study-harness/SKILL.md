@@ -19,7 +19,7 @@ All progress lives in `data/` inside that checkout, so every later session must 
 Read `AGENTS.md` and follow it. It is the source of truth. In short:
 
 1. **Start every session** with `sh scripts/status.sh` and follow its reminder (tracks appear in `data/plan.md` skill order when present; stale sources are flagged).
-2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track, which every playbook handles through `docs/rules/interview.md`.
+2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track, which every playbook handles through `docs/rules/interview.md`. A book file makes a `Kind: book` track, and `playbooks/source-add.md` (`/source-add <track> <file>`) attaches a book to any track; both are handled through `docs/rules/book.md`.
 3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching.
 4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills.
 5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz` and `/drill` also run a quick freshness check automatically on anchored sources.
