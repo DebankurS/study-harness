@@ -78,6 +78,10 @@ for p in playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/d
   done | grep . && fail=1
 done
 book_sections='Ingest and index
+Book syllabus
+Tiering
+Difficulty
+Prerequisites
 Attaching a source'
 [ -f docs/rules/book.md ] || err "missing docs/rules/book.md"
 echo "$book_sections" | while IFS= read -r h; do
@@ -90,8 +94,19 @@ for p in playbooks/*.md docs/rules/*.md; do
     grep -qxF "$h" docs/rules/book.md 2>/dev/null || echo "FAIL: $p names '$h', which docs/rules/book.md does not have"
   done | grep . && fail=1
 done
+ptr=$(grep 'docs/rules/book.md' playbooks/track-new.md)
+for h in 'Ingest and index' 'Book syllabus' 'Tiering' 'Difficulty' 'Prerequisites'; do
+  echo "$ptr" | grep -qF "\`## $h\`" || err "playbooks/track-new.md does not point at docs/rules/book.md naming '## $h'"
+done
+echo "$ptr" | grep -q 'Kind: book' || err "playbooks/track-new.md does not hand Kind: book tracks to docs/rules/book.md"
+echo "$ptr" | grep -q 'scripts/ingest.sh' || err "playbooks/track-new.md does not run scripts/ingest.sh before building a book syllabus"
 grep -q '^## Interview' templates/track/guidelines.md && { grep -q 'delete its `## Interview` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Interview section on standard tracks"; }
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
+grep '^- Kind: standard' templates/track/guidelines.md | grep -q 'book' || err "guidelines template's 'Kind:' line does not list book"
+grep -q '## Skipped (low value)' templates/track/syllabus.md || err "syllabus template does not document '## Skipped (low value)'"
+for t in core adj hard 'needs:' 'src:'; do
+  grep -qF "\`$t" templates/track/syllabus.md || err "syllabus template does not document the '$t' key-concepts tag"
+done
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
 grep -q '^## Next action$' templates/track/state.md || err "state template lost '## Next action'"
 

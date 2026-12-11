@@ -14,3 +14,11 @@
 
 ## Area 2 — {{name}} (weight: {{NN}}%)
 - 2.1 ...
+
+<!-- Book tracks (Kind: book) only, per docs/rules/book.md: each key-concepts line starts with tags in this order:
+     `core` or `adj` (tier) · `hard` (subtle or commonly misunderstood) · `needs: <id>` (core only: direct prerequisites) · `src: <book> pp. X-Y`,
+     then the author's reasoning: problem → tension → resolution.
+     The file ends with this section, one line per skipped noise item; it gets no ledger rows:
+     ## Skipped (low value)
+     - Ch. {{N}} pp. {{X-Y}}: {{item}} — {{why it is noise}}
+-->

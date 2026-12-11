@@ -2,7 +2,7 @@
 <!-- Small. Read at the start of every session. -->
 
 ## Target and assessment facts
-- Kind: standard   (standard | interview. `interview` tracks load docs/rules/interview.md and fill the interview fields below)
+- Kind: standard   (standard | interview | book. `interview` tracks load docs/rules/interview.md and fill the interview fields below; `book` tracks take their syllabus from a book per docs/rules/book.md)
 - Target: {{what "done" means: a pass mark, a demonstration criterion, or none}}
 - Full assessment length: {{N questions, M minutes}}   (the real test's length, or 20-60 questions covering every area by weight)
 - Question types: {{multiple choice, multiple response, ordering, scenario, hands-on ...}}
