@@ -18,7 +18,7 @@ To try a change for real, open your agent in the repo and run the command you ch
 ## How the pieces fit
 
 - **`AGENTS.md`** holds the always-needed rules every session follows. Keep it short. Personal local overrides belong in `AGENTS.local.md` (gitignored).
-- **`docs/rules/`** holds on-demand rules (`deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, `voice-input.md`, `interview.md`) loaded only by the playbooks that need them. `interview.md` is long, so playbooks name the `## ` sections to read and slice them by heading.
+- **`docs/rules/`** holds on-demand rules (`deep-topics.md`, `question-bank.md`, `freshness.md`, `readiness.md`, `voice-input.md`, `interview.md`, `book.md`) loaded only by the playbooks that need them. `interview.md` and `book.md` are read by section: playbooks name the `## ` sections to read and slice them by heading.
 - **`playbooks/<name>.md`** is the full procedure for one command, written for any agent.
 - **`.claude/skills/<name>/SKILL.md`** is a thin Claude Code wrapper that says "follow `playbooks/<name>.md`". Logic never goes here. `.agents/skills` symlinks here for other skill-aware agents inside a checkout.
 - **`skills/study-harness/`** is the installable skill (`npx skills add DebankurS/study-harness --skill study-harness`). It only points at the checkout. The `--skill` flag matters: without it the CLI also offers the `.claude/skills/` wrappers, which are useless outside a checkout.

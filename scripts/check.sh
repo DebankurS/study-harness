@@ -77,6 +77,17 @@ for p in playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/d
     [ -z "$h" ] || grep -qxF "$h" docs/rules/interview.md || echo "FAIL: $p names '$h', which docs/rules/interview.md does not have"
   done | grep . && fail=1
 done
+book_sections='Ingest and index'
+[ -f docs/rules/book.md ] || err "missing docs/rules/book.md"
+echo "$book_sections" | while IFS= read -r h; do
+  grep -qxF "## $h" docs/rules/book.md 2>/dev/null || echo "FAIL: book rule lost its '## $h' section"
+done | grep . && fail=1
+for p in playbooks/*.md docs/rules/*.md; do
+  [ "$p" = docs/rules/book.md ] && continue
+  grep 'docs/rules/book.md' "$p" | grep -o '`## [^`]*`' | tr -d '`' | while IFS= read -r h; do
+    grep -qxF "$h" docs/rules/book.md 2>/dev/null || echo "FAIL: $p names '$h', which docs/rules/book.md does not have"
+  done | grep . && fail=1
+done
 grep -q '^## Interview' templates/track/guidelines.md && { grep -q 'delete its `## Interview` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Interview section on standard tracks"; }
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep -q '^## Readiness verdict$' templates/track/state.md || err "state template lost '## Readiness verdict'"
@@ -113,6 +124,137 @@ out_job=$(sh "$tmp/scripts/status.sh")
 echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
+
+ingest() { sh "$tmp/scripts/ingest.sh" "$@" 2>&1; }
+src="$tmp/data/bk/sources"
+fx="$tmp/fx"
+mkdir -p "$fx"
+printf '%s\n' '# Chapter One: Foundations' '' 'Every system starts small.' '' '## Why naive fails' '' 'One server cannot hold every request.' '' '```sh' '# not a heading' '```' '' '## Better design' '' 'Split the load.' '' '# Chapter Two: Scaling' '' 'Growth changes the design.' '' '## Partitioning' '' 'Split the data by key.' > "$fx/systems-book.md"
+index_ok() {
+  i="$1/index.md"
+  t="$1/text.md"
+  [ -f "$i" ] && [ -f "$t" ] || { echo "no index.md or text.md in $1"; return; }
+  grep -q 'not a heading' "$i" && echo "$i indexed a line inside a code fence"
+  rows=$(grep -cE '^\| [^-|]' "$i" | tr -d ' ')
+  [ "$rows" = 6 ] || echo "$i has $rows rows, expected a header and 5 headings"
+  grep -E '^\| [^-|]' "$i" | sed 1d | while IFS='|' read -r _ ch se _ ln _; do
+    h=$(echo "${se:-$ch}" | sed 's/^ *//; s/ *$//')
+    a=$(echo "$ln" | tr -d ' ' | cut -d- -f1)
+    b=$(echo "$ln" | tr -d ' ' | cut -d- -f2)
+    sed -n "${a}p" "$t" | grep -qE "^#+ .*$h" || echo "$i: '$h' starts at line $a, which is not its heading"
+    [ "$b" -ge "$a" ] 2>/dev/null || echo "$i: '$h' has a bad range '$ln'"
+  done
+  c1=$(grep -E '^\| Chapter One: Foundations \| +\|' "$i" | awk -F'|' '{print $5}' | tr -d ' ' | cut -d- -f2)
+  sed -n "$((c1 + 1))p" "$t" | grep -q '^# Chapter Two' || echo "$i: Chapter One does not end right before Chapter Two"
+}
+out_md=$(ingest bk "$fx/systems-book.md") || err "ingest.sh: Markdown ingest failed: $out_md"
+for f in original.md text.md report.md index.md; do
+  [ -f "$src/systems-book/$f" ] || err "ingest.sh: Markdown ingest wrote no $f"
+done
+cmp -s "$fx/systems-book.md" "$src/systems-book/text.md" || err "ingest.sh: Markdown text.md is not the book as is"
+bad=$(index_ok "$src/systems-book")
+[ -z "$bad" ] || err "ingest.sh: Markdown index: $bad"
+if command -v pandoc >/dev/null 2>&1; then
+  for f in epub html; do
+    pandoc "$fx/systems-book.md" -s --metadata title=Systems -o "$fx/systems-$f.$f" 2>/dev/null || { err "pandoc could not build the $f fixture"; continue; }
+    o=$(ingest bk "$fx/systems-$f.$f") || err "ingest.sh: $f ingest failed: $o"
+    [ -f "$src/systems-$f/original.$f" ] && [ -f "$src/systems-$f/report.md" ] || err "ingest.sh: $f ingest wrote no original.$f or report.md"
+    bad=$(index_ok "$src/systems-$f")
+    [ -z "$bad" ] || err "ingest.sh: $f index: $bad"
+  done
+else
+  echo "skip: pandoc not installed, EPUB and HTML ingest not tested"
+fi
+pdf_obj() {
+  wc -c < "$pdf_f" | tr -d ' ' >> "$pdf_f.off"
+  printf '%s 0 obj\n%s\nendobj\n' "$1" "$2" >> "$pdf_f"
+}
+pdf_make() {
+  pdf_f=$1
+  shift
+  printf '%%PDF-1.4\n' > "$pdf_f"
+  : > "$pdf_f.off"
+  kids=""
+  k=0
+  for _ in "$@"; do kids="$kids $((4 + 2 * k)) 0 R"; k=$((k + 1)); done
+  pdf_obj 1 '<< /Type /Catalog /Pages 2 0 R >>'
+  pdf_obj 2 "<< /Type /Pages /Kids [$kids ] /Count $# >>"
+  pdf_obj 3 '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'
+  k=0
+  for s in "$@"; do
+    pdf_obj $((4 + 2 * k)) "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents $((5 + 2 * k)) 0 R >>"
+    pdf_obj $((5 + 2 * k)) "<< /Length $(printf '%s' "$s" | wc -c | tr -d ' ') >>
+stream
+$s
+endstream"
+    k=$((k + 1))
+  done
+  x=$(wc -c < "$pdf_f" | tr -d ' ')
+  printf 'xref\n0 %d\n0000000000 65535 f \n' $((4 + 2 * $#)) >> "$pdf_f"
+  while read -r o; do printf '%010d 00000 n \n' "$o" >> "$pdf_f"; done < "$pdf_f.off"
+  printf 'trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n' $((4 + 2 * $#)) "$x" >> "$pdf_f"
+  rm -f "$pdf_f.off"
+}
+pdf_make "$fx/scan-book.pdf" \
+  'BT /F1 18 Tf 72 700 Td (Contents: Chapter One, page 2) Tj ET' \
+  'BT /F1 18 Tf 72 700 Td (Chapter One explains the naive design) Tj ET' \
+  '12 w 100 600 m 100 700 l S 100 600 m 150 600 l S 180 600 m 180 700 l S 210 700 m 270 700 l S 240 700 m 240 600 l S 300 600 m 300 700 l 350 700 l S 300 650 m 340 650 l S 300 600 m 350 600 l S' \
+  'BT /F1 18 Tf 72 700 Td (Chapter One ends with partitioning) Tj ET'
+fakebin() {
+  rm -rf "${tmp:?}/bin" && mkdir "$tmp/bin"
+  for t in awk basename cat cp dd dirname grep mkdir mv rm sed tr wc pandoc pdftotext pdftoppm tesseract; do
+    case " $* " in *" $t "*) continue ;; esac
+    p=$(command -v "$t") && ln -s "$p" "$tmp/bin/$t"
+  done
+}
+sh_bin=$(command -v sh)
+pdf_ok() {
+  t="$src/scan-book/text.md"
+  [ "$(grep -c '^=== p\.[0-9]* ===$' "$t" 2>/dev/null)" = 4 ] || echo "text.md does not have one page marker per page"
+  [ "$(grep '^=== p\.' "$t" 2>/dev/null | tr -d '=p. ' | tr '\n' ' ')" = "1 2 3 4 " ] || echo "page markers are not p.1 to p.4 in order"
+  sed -n '/^=== p\.4 ===$/,$p' "$t" 2>/dev/null | grep -q 'ends with partitioning' || echo "page 4 text is missing after the image-only page"
+  grep -q '^| 2 | [0-9]* | text |' "$src/scan-book/report.md" 2>/dev/null || echo "report.md does not list page 2 as text"
+}
+if command -v pdftotext >/dev/null 2>&1; then
+  o=$(ingest bk2 "$fx/scan-book.pdf") || err "ingest.sh: PDF ingest failed: $o"
+  src="$tmp/data/bk2/sources"
+  bad=$(pdf_ok)
+  [ -z "$bad" ] || err "ingest.sh: PDF: $bad"
+  [ -f "$src/scan-book/original.pdf" ] || err "ingest.sh: PDF ingest wrote no original.pdf"
+  [ -f "$src/scan-book/index.md" ] && err "ingest.sh: PDF ingest guessed an index"
+  echo "$o" | grep -q '^- p\.1: lines 1-' || err "ingest.sh: PDF ingest did not print the first pages' line ranges"
+  if command -v pdftoppm >/dev/null 2>&1 && command -v tesseract >/dev/null 2>&1; then
+    grep -q '^| 3 | [0-9]* | ocr |' "$src/scan-book/report.md" || err "ingest.sh: image-only page not reported as ocr"
+    sed -n '/^=== p\.3 ===$/,/^=== p\.4 ===$/p' "$src/scan-book/text.md" | grep -q 'LITE' || err "ingest.sh: OCR text of the image-only page missing"
+  else
+    echo "skip: pdftoppm or tesseract not installed, OCR not tested"
+  fi
+  fakebin pdftoppm tesseract
+  o=$(PATH="$tmp/bin" "$sh_bin" "$tmp/scripts/ingest.sh" bk2 "$fx/scan-book.pdf" 2>&1) || err "ingest.sh: PDF ingest without OCR tools failed: $o"
+  bad=$(pdf_ok)
+  [ -z "$bad" ] || err "ingest.sh: PDF without OCR tools: $bad"
+  grep -q '^| 3 | [0-9]* | skipped |' "$src/scan-book/report.md" || err "ingest.sh: image-only page not reported as skipped without OCR tools"
+  echo "$o" | grep -q 'install .*tesseract' || err "ingest.sh: no install hint for OCR tools"
+  src="$tmp/data/bk/sources"
+else
+  echo "skip: pdftotext not installed, PDF ingest not tested"
+fi
+fakebin pdftotext
+o=$(PATH="$tmp/bin" "$sh_bin" "$tmp/scripts/ingest.sh" nopdf "$fx/scan-book.pdf" 2>&1) && err "ingest.sh: PDF ingest without pdftotext did not fail"
+echo "$o" | grep -q 'pdftotext not found.*install' || err "ingest.sh: no install hint when pdftotext is missing: $o"
+[ -d "$tmp/data/nopdf/sources/scan-book" ] && err "ingest.sh: wrote a source without pdftotext"
+fakebin pandoc
+printf '<html><body><h1>One</h1><p>x</p></body></html>\n' > "$fx/page.html"
+o=$(PATH="$tmp/bin" "$sh_bin" "$tmp/scripts/ingest.sh" nopdf "$fx/page.html" 2>&1) && err "ingest.sh: HTML ingest without pandoc did not fail"
+echo "$o" | grep -q 'pandoc not found.*install' || err "ingest.sh: no install hint when pandoc is missing: $o"
+for b in a b c d; do cp "$fx/systems-book.md" "$fx/$b.md"; done
+for b in a b c; do ingest four "$fx/$b.md" >/dev/null || err "ingest.sh: source $b refused below the limit"; done
+o=$(ingest four "$fx/d.md") && err "ingest.sh: a fourth source was accepted"
+[ -d "$tmp/data/four/sources/d" ] && err "ingest.sh: a refused fourth source left files behind"
+touch "$tmp/data/four/sources/a/stale" "$tmp/data/four/sources/b/keep"
+ingest four "$fx/a.md" >/dev/null || err "ingest.sh: re-ingesting an existing source at the limit failed"
+[ -f "$tmp/data/four/sources/a/stale" ] && err "ingest.sh: re-ingest did not replace the source's outputs"
+[ -f "$tmp/data/four/sources/b/keep" ] || err "ingest.sh: re-ingest touched another source"
 
 sh -n .githooks/pre-commit || err "shell syntax: .githooks/pre-commit"
 [ -x .githooks/pre-commit ] || err ".githooks/pre-commit is not executable"
