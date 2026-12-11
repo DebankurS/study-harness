@@ -189,6 +189,9 @@ skills/study-harness/      installable skill for `npx skills add`
 .claude-plugin/            Claude Code plugin and marketplace manifests
 scripts/status.sh          prints each track's verdict and next action (ordered by data/plan.md), flags STALE sources
 scripts/check.sh           repo checks, run by `make check` and CI
+scripts/privacy.sh         privacy guard: fails if learner data, books or personal details are tracked
+.githooks/pre-commit       runs the privacy guard before each commit (opt in with `make hooks`)
+.privacy-patterns          your private strings for the guard to block, one per line (gitignored)
 templates/track/           blank track files, copied by /track-new
 templates/shared/          blank shared-concepts file
 templates/profile.md       blank learner profile template
@@ -213,6 +216,8 @@ data/                      your tracks (created on first use, never committed)
 ```
 
 Your progress is plain Markdown in `data/`. It's excluded by `.gitignore`, so pulling updates to the harness never touches it. Back it up however you like.
+
+**Keeping personal details out of GitHub.** `make check` and CI run `scripts/privacy.sh`. It fails if git tracks anything under `data/`, a local override file, or a book (`.pdf`, `.epub`, `.mobi`, `.azw*`), or if a tracked file holds an email address outside a small allowlist (`example.com`, `.invalid`, `.test`, GitHub and Anthropic noreply addresses). To block your own strings too, such as your name or employer, list them one per line in `.privacy-patterns` at the repo root. That file is gitignored and never printed. Run `make hooks` once to run the same guard before every commit.
 
 ## Troubleshooting
 

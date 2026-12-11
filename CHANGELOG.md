@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Guardrails
+- **Privacy guard:** `scripts/privacy.sh` scans the git index and fails if it holds anything under `data/`, `AGENTS.local.md`/`CLAUDE.local.md`, `.claude/settings.local.json`, `.env*`, `.privacy-patterns` or a book file (`.pdf`, `.epub`, `.mobi`, `.azw*`), an email address outside a small allowlist, or a string from the learner's gitignored `.privacy-patterns`. It prints `file:line` only, never the matched text. `make check` and CI run it and smoke-test it; `make hooks` installs it as a pre-commit hook.
 - `make check` now fails when a `docs/rules/` file is missing from the `AGENTS.md` on-demand rules table or from `CONTRIBUTING.md`, and when a script carries a comment (the existing ones are removed). It warns, without failing, when a rule file over 60 lines is read whole by a playbook; naming the `## ` sections to read silences it.
 - `docs/agents/issue-tracker.md` says how to write specs and tickets: user-facing docs are updated once, in the last build ticket, and the installable skill gets a pointer, never a feature summary.
 

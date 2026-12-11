@@ -4,13 +4,14 @@ Thanks for your interest! Bug reports, teaching and testing ideas, and support f
 
 ## Development setup
 
-There is nothing to install. The harness is Markdown plus two POSIX shell scripts.
+There is nothing to install. The harness is Markdown plus a few POSIX shell scripts.
 
 ```bash
 make check
+make hooks   # once: run the privacy guard before every commit
 ```
 
-`make check` checks shell syntax (and runs ShellCheck if it's installed), checks that every playbook has a Claude Code wrapper and a row in the `AGENTS.md` command table, checks that the templates and `docs/rules/` files exist and keep the headings `scripts/status.sh` reads, checks that every `docs/rules/` file is listed in the `AGENTS.md` on-demand rules table and under "How the pieces fit" below, warns (without failing) when a rule file over 60 lines is read whole, fails if a script carries a comment, checks that the interview rule keeps its key sections and that every pointer to it names sections it really has, smoke-tests `status.sh` (including `data/plan.md` ordering, `STALE` source detection, and an interview track's verdict line, which is never `STALE`) on a throwaway track, and checks relative links in every Markdown file. CI runs the same thing.
+`make check` checks shell syntax (and runs ShellCheck if it's installed), checks that every playbook has a Claude Code wrapper and a row in the `AGENTS.md` command table, checks that the templates and `docs/rules/` files exist and keep the headings `scripts/status.sh` reads, checks that every `docs/rules/` file is listed in the `AGENTS.md` on-demand rules table and under "How the pieces fit" below, warns (without failing) when a rule file over 60 lines is read whole, fails if a script carries a comment, checks that the interview rule keeps its key sections and that every pointer to it names sections it really has, smoke-tests `status.sh` (including `data/plan.md` ordering, `STALE` source detection, and an interview track's verdict line, which is never `STALE`) on a throwaway track, runs the privacy guard (`scripts/privacy.sh`) on the repo and smoke-tests it in a throwaway git repo (a force-added `data/` file, a book file, a stray email address and a `.privacy-patterns` entry must each fail), and checks relative links in every Markdown file. CI runs the same thing.
 
 To try a change for real, open your agent in the repo and run the command you changed against a scratch track (`/track-new scratch`). Delete `data/scratch/` when you're done.
 
@@ -30,7 +31,7 @@ To try a change for real, open your agent in the repo and run the command you ch
 - **Files are the only memory.** Anything a later session needs must be written to `data/<track>/` at a checkpoint.
 - **Facts are verified.** Example questions and keys in docs must be correct. Cite a source if there's any doubt.
 - **Plain writing.** Short sentences, one idea each. Scripts carry no comments; explain the why in commit messages and docs.
-- **Never commit `data/`.** It's personal progress. `.gitignore` already excludes it.
+- **Never commit `data/` or personal details.** `data/` is personal progress, and `.gitignore` already excludes it. `scripts/privacy.sh` (run by `make check`, CI and the `make hooks` pre-commit hook) also fails on force-added learner data, local override files, books, email addresses outside its allowlist, and any string in your gitignored `.privacy-patterns`. Never put personal strings in a tracked file, not even in a test or an allowlist.
 
 ## Adding a command
 
