@@ -1,8 +1,4 @@
 #!/bin/sh
-# Prints each track's readiness verdict and next action in data/plan.md order
-# when present (then remaining tracks alphabetically), and marks a track STALE
-# when its syllabus source hasn't been confirmed current recently. Read-only.
-# Reads the line below "## Readiness verdict" and "## Next action" in each state.md.
 cd "$(dirname "$0")/.." || exit 0
 STALE_DAYS=30
 
