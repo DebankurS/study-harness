@@ -2,6 +2,8 @@
 
 Interview tracks (`Kind: interview` in `guidelines.md`) use the `## Talkability map` and `## Done` sections of `docs/rules/interview.md` instead of this verdict.
 
+Book tracks: if `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read the `## Book readiness` section of `docs/rules/book.md`, sliced by heading. On `Kind: book` tracks it adds the book target and sets the full-assessment mix; a track that only has attached books keeps this verdict.
+
 A full assessment is always the track's full length (`Full assessment length:` in `guidelines.md`). `assessments.md` records each one. After every `/quiz`, `/drill` and `/status`, state a verdict:
 
 - **READY** only if all hold: at least 5 full-length assessments done; the last 3 each score >= 80%; the average of the last 3 in every area is >= 70%; no `drill`-status row with a `struct` miss in an area weighing 15% or more; at least one assessment in the last 14 days; calibration is sound (high-confidence misses are under 15% of misses in the last 2). If the track has an external exam to book, call it **READY TO BOOK**.

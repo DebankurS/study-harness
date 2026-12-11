@@ -24,6 +24,10 @@ Practice is a **mock interview round**. The agent asks open questions in the int
 
 The plan follows the deadline. A **mode** (Cram, Sprint or Steady) is picked from the time left and prep hours. It is announced and can be switched. Every mode starts from the ledger, so switching never throws progress away. Readiness is as honest as on standard tracks, but measured differently. A **talkability map** marks each area solid, shaky or gap. **Done** is set only from recorded mock evidence: every core objective at its bar in a mock, no adjacent gap, every risk framed once. There is no manual override. The verdict line always shows the interview time. If that time passes first, the track says `Closed — not done` and keeps the remaining gaps on record. `/refresh` leaves the JD snapshot alone and re-checks only the fact sources.
 
+A **book** can be a source kept beside the track, not read once and lost. `scripts/ingest.sh` turns it into page-marked text and an index under `data/<track>/sources/`, and sessions read only the slices they need. A book can start a track (`Kind: book`), or `/source-add` can attach it to any track, up to 3 per track, citing pages on existing objectives without changing the syllabus.
+
+A book track ranks objectives by value and difficulty, never by page count. The value tiers are the interview ones (core, adjacent, noise), and noise is listed but never tested. `hard` marks what the book treats as subtle or what practitioners often get wrong. `needs:` records direct prerequisites, so the probe doesn't test what sits on a missed foundation, and the drill teaches the foundation first. The method doesn't change: probe, drill and quiz run as before. What changes is the ground they stand on. The drill teaches along the author's reasoning (the problem, the naive approach, why it breaks, the resolution) from the cited pages, and points to them for the full version. Keys cite pages. A book dates, so a version-sensitive fact is checked against current docs, and a disagreement is flagged, never silently overridden; `/refresh` re-checks only those flags. The bar is higher where it matters: core + hard objectives must be `solid`, with more fresh surfaces behind them. A learner who would rather read can read a chapter and then quiz on it. All book behaviour lives in `docs/rules/book.md`.
+
 ## 2. The principles, as applied
 
 **Understanding is a graph, and the click comes from generators.** A track is full of loose facts such as limits, defaults and names. Memorised, they rot. The target is a few base facts from which many answers follow, for example "a security group is stateful, so return traffic is implicit". `notes.md` stores these generators, not flash-fact lists.
@@ -64,5 +68,6 @@ The plan follows the deadline. A **mode** (Cram, Sprint or Steady) is picked fro
 | Syllabus-weighted selection, full vs practice, honest verdicts, hint ladder, fresh-surface retests | `/quiz` |
 | Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
+| Attaching a book to an existing track, page citations on objectives | `/source-add` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input, interview) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, interview, book) | `docs/rules/` |

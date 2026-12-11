@@ -71,11 +71,22 @@ git clone https://github.com/DebankurS/study-harness.git && cd study-harness
 Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
 
 1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`. Preparing for a job interview? Pass the job description instead (a file, PDF, link or pasted text): `/track-new acme-backend jd.pdf` makes an **interview track**. It saves a frozen snapshot of the JD, records what the recruiter told you, and asks once for the interview time and your prep hours. It then filters the JD: every item is tiered core, adjacent or noise (ignoring the JD's own "required" labels), syntax and API trivia are dropped, tool lists collapse into the concepts they share, and the syllabus is capped at about 4 objectives per prep hour. You approve it once, with "Filtered out" and "Cut for time" lists showing why each item was left out (see [`docs/rules/interview.md`](docs/rules/interview.md)). An optional resume is treated as claims to verify, not evidence: each relevant claim is measured on a **depth ladder** (define, how it works, trade-offs, failure modes and scale), and a claim below the depth its wording implies is flagged as an overclaim risk, with advice on how to talk about it honestly. On an interview track `/probe` is a fast multiple-choice gap scan, `/quiz` is a **mock interview round** (the agent plays the interviewer, asks 4–6 open questions with at most 2 follow-ups each, gives no verdicts until a debrief of the level reached, what a strong answer includes and any overclaims), and `/drill` repairs a gap or overclaim and retests it with open questions. A **mode** is picked from the time left and announced (Cram: interview within about 24h or under about 3 prep hours, one or two mock-and-patch sprints; Sprint: a few days, scan then mock → drills → mock; Steady: a week or more, the normal loop); you can switch any time, and every mode starts from your current ledger. `/status` shows a **talkability map** (each area solid, shaky or gap) and your risks to frame, and the verdict line reads like `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)`. **Done** is earned only in mocks (every core objective at its bar, no adjacent gaps, every risk framed once) and can't be set by hand; if the interview passes first, the track shows `Closed — not done` with what was left.
+   Studying from a book? See [Studying from a book](#studying-from-a-book).
 2. **Map what you know, once:** `/probe rust-basics`.
 3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills.
 4. **Stay current & check readiness:** `/probe`, `/drill` and `/quiz` quick-check anchored sources automatically and run `/refresh <track>` if they changed. Use `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
 
 In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for rust-basics."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command (in `data/plan.md` order when present).
+
+### Studying from a book
+
+Give `/track-new` a technical book (PDF, EPUB, HTML or Markdown) and it makes a **book track**: `/track-new systems ~/books/systems-design.pdf`. `scripts/ingest.sh` turns the book into page-marked text under `data/<track>/sources/<book>/`, with a report of what to trust (OCR'd, skipped and garbled pages; OCR needs `tesseract`). An `index.md` maps each chapter and section to its pages and lines, so sessions read only the slices they need. Chapters become areas, and objectives are ranked by value (core, adjacent, or noise, which is listed but skipped) and difficulty (`hard`), not by page count. Prerequisites (`needs:`) let `/probe` skip what depends on a missed foundation and make `/drill` teach the foundation first.
+
+Already have a track? `/source-add <track> <file>` attaches a book (up to 3 per track, of any kind) and cites its pages on the objectives it covers, without changing the syllabus.
+
+With a book attached, `/drill` teaches from the cited pages along the author's reasoning (problem, naive approach, why it breaks, resolution), ends with "read pp. X–Y for the full version", and offers a second book as another angle when the first explanation didn't land. Answer keys cite pages. Code from a PDF is never graded on whitespace. Facts that depend on versions are checked against current docs, and any disagreement is flagged in `syllabus.md` ("book says X (year), docs now say Y"); `/refresh` re-checks only those flags. A book track is done when every core objective is holding, every core + hard objective is solid, and every adjacent objective is holding. The book's text never leaves `data/`.
+
+**Reading companion.** Prefer to read the book yourself? Read chapter N, then run `/quiz <track> <N>` (the chapter's area) to test it straight away. Rules: [`docs/rules/book.md`](docs/rules/book.md).
 
 ### Answering questions
 
@@ -141,6 +152,7 @@ Then just ask. For example:
 | Command | Playbook | What it does |
 |---|---|---|
 | `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. A job description makes an interview track. |
+| `/source-add <track> <file>` | [`source-add.md`](playbooks/source-add.md) | Attaches a book (PDF, EPUB, HTML or Markdown) to an existing track and cites its pages on the objectives it covers. The syllabus stays as it is. At most 3 books per track. |
 | `/probe <track> [area]` | [`probe.md`](playbooks/probe.md) | One question at a time. Finds the floor and ceiling of each objective. No teaching. Run once per track. |
 | `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
@@ -150,7 +162,7 @@ Then just ask. For example:
 
 ## How "ready" is decided
 
-At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**.
+At the end of every `/quiz`, `/drill` and `/status`, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**. A book track also needs its target met: core objectives holding, core + hard objectives solid, adjacent objectives holding.
 
 The numbers are defaults, editable in [`docs/rules/readiness.md`](docs/rules/readiness.md) (or override locally in `AGENTS.local.md`). They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee, and use an official practice test if one exists.
 
@@ -188,6 +200,7 @@ playbooks/                 one Markdown playbook per command
 skills/study-harness/      installable skill for `npx skills add`
 .claude-plugin/            Claude Code plugin and marketplace manifests
 scripts/status.sh          prints each track's verdict and next action (ordered by data/plan.md), flags STALE sources
+scripts/ingest.sh          turns a book (PDF, EPUB, HTML, Markdown) into page-marked text and an index under data/<track>/sources/
 scripts/check.sh           repo checks, run by `make check` and CI
 scripts/privacy.sh         privacy guard: fails if learner data, books or personal details are tracked
 .githooks/pre-commit       runs the privacy guard before each commit (opt in with `make hooks`)
@@ -197,7 +210,7 @@ templates/shared/          blank shared-concepts file
 templates/profile.md       blank learner profile template
 templates/plan.md          blank skill-ordered study plan template
 docs/method.md             the principles behind the playbooks
-docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input, interview)
+docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input, interview, book)
 data/                      your tracks (created on first use, never committed)
   profile.md               optional learner profile (background, held topics, deep topics)
   plan.md                  optional skill-ordered track sequence
@@ -212,12 +225,13 @@ data/                      your tracks (created on first use, never committed)
     log.md                 append-only session log
     jd.md                  interview tracks only: frozen snapshot of the job description
     resume.md              interview tracks only, optional: the resume, kept as claims to verify
+    sources/<book>/        books: original file, text.md, report.md, index.md (at most 3)
   shared/concepts.md       concepts learned once, reused by every track
 ```
 
 Your progress is plain Markdown in `data/`. It's excluded by `.gitignore`, so pulling updates to the harness never touches it. Back it up however you like.
 
-**Keeping personal details out of GitHub.** `make check` and CI run `scripts/privacy.sh`. It fails if git tracks anything under `data/`, a local override file, or a book (`.pdf`, `.epub`, `.mobi`, `.azw*`), or if a tracked file holds an email address outside a small allowlist (`example.com`, `.invalid`, `.test`, GitHub and Anthropic noreply addresses). To block your own strings too, such as your name or employer, list them one per line in `.privacy-patterns` at the repo root. That file is gitignored and never printed. Run `make hooks` once to run the same guard before every commit.
+**Keeping personal details out of GitHub.** `make check` and CI run `scripts/privacy.sh`. Books you study from stay under `data/<track>/sources/`. The guard fails if git tracks anything under `data/`, a local override file, or a book (`.pdf`, `.epub`, `.mobi`, `.azw*`), or if a tracked file holds an email address outside a small allowlist (`example.com`, `.invalid`, `.test`, GitHub and Anthropic noreply addresses). To block your own strings too, such as your name or employer, list them one per line in `.privacy-patterns` at the repo root. That file is gitignored and never printed. Run `make hooks` once to run the same guard before every commit.
 
 ## Troubleshooting
 

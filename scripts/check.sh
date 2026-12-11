@@ -21,6 +21,7 @@ for p in playbooks/*.md; do
     err "no Claude Code wrapper for $p (expected $w)"
   fi
   grep -q "| \`/$n" AGENTS.md || err "AGENTS.md command table has no /$n"
+  grep -q "| \`/$n" README.md || err "README.md command table has no /$n"
 done
 for w in .claude/skills/*/SKILL.md; do
   [ -L "$(dirname "$w")" ] && continue
@@ -82,7 +83,11 @@ Book syllabus
 Tiering
 Difficulty
 Prerequisites
-Attaching a source'
+Attaching a source
+Teaching from a book
+Grading and citations
+Flagged facts
+Book readiness'
 [ -f docs/rules/book.md ] || err "missing docs/rules/book.md"
 echo "$book_sections" | while IFS= read -r h; do
   grep -qxF "## $h" docs/rules/book.md 2>/dev/null || echo "FAIL: book rule lost its '## $h' section"
@@ -100,9 +105,25 @@ for h in 'Ingest and index' 'Book syllabus' 'Tiering' 'Difficulty' 'Prerequisite
 done
 echo "$ptr" | grep -q 'Kind: book' || err "playbooks/track-new.md does not hand Kind: book tracks to docs/rules/book.md"
 echo "$ptr" | grep -q 'scripts/ingest.sh' || err "playbooks/track-new.md does not run scripts/ingest.sh before building a book syllabus"
+while IFS='|' read -r p secs; do
+  ptr=$(grep 'docs/rules/book.md' "$p")
+  [ -n "$ptr" ] || { err "$p does not point at docs/rules/book.md"; continue; }
+  echo "$ptr" | grep -q 'Kind: book' || err "$p does not hand Kind: book tracks to docs/rules/book.md"
+  echo "$ptr" | grep -qF 'data/<track>/sources/' || err "$p does not hand tracks with data/<track>/sources/ to docs/rules/book.md"
+  echo "$secs" | tr ',' '\n' | while IFS= read -r h; do
+    echo "$ptr" | grep -qF "\`## $h\`" || echo "FAIL: $p does not point at docs/rules/book.md naming '## $h'"
+  done | grep . && fail=1
+done <<'EOF'
+playbooks/probe.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/drill.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/quiz.md|Grading and citations,Flagged facts,Book readiness
+playbooks/refresh.md|Flagged facts
+docs/rules/readiness.md|Book readiness
+EOF
 grep -q '^## Interview' templates/track/guidelines.md && { grep -q 'delete its `## Interview` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Interview section on standard tracks"; }
 grep -q '^- Kind: standard' templates/track/guidelines.md || err "guidelines template has no 'Kind:' line defaulting to standard"
 grep '^- Kind: standard' templates/track/guidelines.md | grep -q 'book' || err "guidelines template's 'Kind:' line does not list book"
+grep -q '## Flagged facts' templates/track/syllabus.md || err "syllabus template does not document '## Flagged facts'"
 grep -q '## Skipped (low value)' templates/track/syllabus.md || err "syllabus template does not document '## Skipped (low value)'"
 for t in core adj hard 'needs:' 'src:'; do
   grep -qF "\`$t" templates/track/syllabus.md || err "syllabus template does not document the '$t' key-concepts tag"

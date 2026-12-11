@@ -22,3 +22,9 @@
      ## Skipped (low value)
      - Ch. {{N}} pp. {{X-Y}}: {{item}} — {{why it is noise}}
 -->
+
+<!-- Tracks with a book (Kind: book, or data/<track>/sources/), per `## Flagged facts` in docs/rules/book.md: book facts that current official docs contradict.
+     Keys follow the docs. Add the section only when there is a fact to flag, before `## Skipped (low value)` if that exists. /refresh re-checks these lines.
+     ## Flagged facts
+     - {{id}} · {{book}} p. {{N}} says {{X}} ({{year}}) · {{doc URL}} now says {{Y}} · checked {{YYYY-MM-DD}}
+-->
