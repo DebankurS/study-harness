@@ -187,7 +187,7 @@ playbooks/                 one Markdown playbook per command
 .claude/settings.json      runs scripts/status.sh at session start (Claude Code)
 skills/study-harness/      installable skill for `npx skills add`
 .claude-plugin/            Claude Code plugin and marketplace manifests
-scripts/status.sh          prints each track's verdict and next action (ordered by data/plan.md)
+scripts/status.sh          prints each track's verdict and next action (ordered by data/plan.md), flags STALE sources
 scripts/check.sh           repo checks, run by `make check` and CI
 templates/track/           blank track files, copied by /track-new
 templates/shared/          blank shared-concepts file
