@@ -19,6 +19,7 @@ At the start of a session run `sh scripts/status.sh` and follow its reminder.
 | `/probe <track> [area]` | `playbooks/probe.md` | One-time map of what you already know: bracket each objective with a floor and a ceiling, no teaching |
 | `/quiz <track> [area\|mixed] [full\|practice] [N]` | `playbooks/quiz.md` | Questions graded honestly, results written to the ledger |
 | `/drill <track> [concept-id]` | `playbooks/drill.md` | Repair and harden weak concepts: probe, teach one step at a time, then retest on fresh surfaces |
+| `/sandbox <track> [objective-id]` | `playbooks/sandbox.md` | Hands-on exercise: the agent prepares the workspace and checks, the learner solves it, then explains why it works |
 | `/status [track]` | `playbooks/status.md` | Read-only readout and recommended next session |
 | `/refresh <track>` | `playbooks/refresh.md` | Re-check the syllabus source and references; update syllabus, ledger, bank and flags to match. Auto-run by the freshness quick check |
 
@@ -37,6 +38,7 @@ data/<track>/
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
   assessments.md  One row per full-length assessment (or mock round, on interview tracks). Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
+  sandbox/<exercise>/  One hands-on exercise: exercise.md (<= 40 lines, read first), work/, checks/. One open at a time.
   jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
   resume.md       Interview tracks only, optional. The resume, kept as claims to verify.
 data/profile.md           Optional learner profile (background, held topics, deep topics) from templates/profile.md.
@@ -49,11 +51,11 @@ data/shared/concepts.md   Generators for deep-understanding topics, learned once
 1. Read order: `state.md`, optional `data/profile.md` (if present), `guidelines.md`, then ONLY the syllabus, ledger and notes slices for the area in play. Slice with `grep`/`sed -n`, never load whole files for a one-area session.
 2. Never read `log.md` beyond `tail -n 30`. The ledger and `state.md` already hold everything decision-relevant.
 3. Question text is stored only in `bank.md`, and only for questions worth seeing again (missed, shaky, hint-heavy, surrendered). Everything else is generated fresh and not stored. Full assessments never use bank items and never write to it. See `docs/rules/question-bank.md`.
-4. Keep answer keys for the live session in `data/<track>/.session/` and delete it at session end. This stops drift or leakage after context compaction.
+4. Keep answer keys for the live session in `data/<track>/.session/` and delete it at session end. This stops drift or leakage after context compaction. `/sandbox` keeps its solution notes in the exercise folder until the exercise closes.
 5. Write back at checkpoints (after each assessment block, each concluded problem, each drill step), not only at the end. Then clearing the conversation is always safe and the next session resumes from files.
 6. `state.md` must stay under 40 lines. If it grows, compress it. The ledger holds detail.
 
-## Turn format in interactive sessions (`/probe`, `/quiz`, `/drill`)
+## Turn format in interactive sessions (`/probe`, `/quiz`, `/drill`, `/sandbox`)
 
 In many coding agents, the learner sees only the message written after your last tool call; text written before or between tool calls can be lost, and tool output is hidden or noisy.
 
@@ -64,6 +66,8 @@ In many coding agents, the learner sees only the message written after your last
    Explain how to answer (letter + confidence) once, with the first question of the session, never again.
 3. Nothing comes after the last option. Never call a tool after posing the question.
 
+In `/sandbox`, check results take the verdict's place (each check pass or fail, with what was observed), and the next thing to do takes the question's place. The learner may work for a long time between turns, so the message must stand on its own.
+
 ## Rules loaded on demand
 
 Read these only when the task needs them. Each playbook names the ones it loads.
@@ -72,8 +76,8 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 |---|---|
 | `docs/rules/deep-topics.md` | Teaching, testing or probing `deep` rows or using `data/profile.md` |
 | `docs/rules/question-bank.md` | Re-asking or writing `bank.md` items (`/quiz` practice, `/drill`, `/probe`) |
-| `docs/rules/freshness.md` | Starting `/probe`, `/quiz` or `/drill` (quick source check), or a track marked `STALE` |
-| `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/status`) |
+| `docs/rules/freshness.md` | Starting `/probe`, `/quiz`, `/drill` or `/sandbox` (quick source check), or a track marked `STALE` |
+| `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/sandbox`, `/status`) |
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
 | `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
 | `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, attaching one with `/source-add`, reading a track's book through its `index.md`, or `/track-new` with a book file (by `## ` section) |

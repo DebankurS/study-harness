@@ -157,6 +157,7 @@ Then just ask. For example:
 | `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
 | `/quiz <track> mixed full` | [`quiz.md`](playbooks/quiz.md) | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
+| `/sandbox <track> [objective-id]` | [`sandbox.md`](playbooks/sandbox.md) | A hands-on exercise. The agent sets up the workspace and the checks, you solve the problem and explain why it works. Can span sessions. |
 | `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table (ordered by `data/plan.md`). |
 | `/refresh <track>` | [`refresh.md`](playbooks/refresh.md) | Re-checks the syllabus source and references, and updates files if anything changed. Auto-runs on anchored source changes. |
 

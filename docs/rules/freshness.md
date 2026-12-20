@@ -2,9 +2,9 @@
 
 Two levels. The quick check runs every study session; `/refresh` does the full update only when something changed.
 
-## Quick check (start of every `/probe`, `/quiz`, `/drill`)
+## Quick check (start of every `/probe`, `/quiz`, `/drill`, `/sandbox`)
 
-Run it once per session, before the first question. Skip it if `syllabus.md` already shows `Checked:` as today.
+Run it once per session, before the first question (in `/sandbox`, before suggesting or resuming an exercise). Skip it if `syllabus.md` already shows `Checked:` as today.
 
 - **If `guidelines.md` says `Kind: book`:** skip the fetch, even when `Page:` has a URL, and never run `/refresh` from here. A printed book doesn't change, so it is never re-fetched; `/refresh` on a book track re-checks only the facts listed under `## Flagged facts` (read `## Flagged facts` in `docs/rules/book.md`, sliced by heading). Rely on the 30-day STALE backstop to revisit them.
 - **If `Source:` is `self-derived` (or `Page:` and `Reference:` have no URL):** skip the web fetch and continue. Rely on the 30-day STALE backstop to revisit it with `/refresh <track>`.

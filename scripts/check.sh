@@ -84,7 +84,25 @@ check_rule_pointers() {
     echo "$ptr" | grep -q '`## ' || err "$p points at $rule without naming the sections to read"
   done
 }
+check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
+check_rule_pointers playbooks/drill.md playbooks/sandbox.md
 check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+sandbox_sections='1. Load context
+2. Resume or pick
+3. Suggest
+4. Environment
+5. Prepare
+6. Attempt, check, guide
+7. Explain
+8. Write back
+Prohibitions'
+[ -f playbooks/sandbox.md ] || err "missing playbooks/sandbox.md"
+echo "$sandbox_sections" | while IFS= read -r h; do
+  grep -qxF "## $h" playbooks/sandbox.md 2>/dev/null || echo "FAIL: playbooks/sandbox.md lost its '## $h' section"
+done | grep . && fail=1
+grep -qF '`/sandbox`' docs/rules/freshness.md || err "docs/rules/freshness.md does not run the quick check for /sandbox"
+grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
+grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
 book_sections='Ingest and index
 Book syllabus
 Tiering
