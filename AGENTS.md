@@ -79,6 +79,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | `docs/rules/freshness.md` | Starting `/probe`, `/quiz`, `/drill` or `/sandbox` (quick source check), or a track marked `STALE` |
 | `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/sandbox`, `/status`) |
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
+| `docs/rules/paid-resources.md` | Offering a `/sandbox` option that may cost money, or an exercise that lists a resource under `## Resources` |
 | `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
 | `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, attaching one with `/source-add`, reading a track's book through its `index.md`, or `/track-new` with a book file (by `## ` section) |
 | `docs/method.md` | Changing a playbook or the method itself |

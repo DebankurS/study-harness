@@ -44,7 +44,7 @@ done
 [ -f templates/shared/concepts.md ] || err "missing templates/shared/concepts.md"
 [ -f templates/profile.md ] || err "missing templates/profile.md"
 [ -f templates/plan.md ] || err "missing templates/plan.md"
-for r in deep-topics question-bank freshness readiness voice-input; do
+for r in deep-topics question-bank freshness readiness voice-input paid-resources; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
@@ -100,6 +100,7 @@ Prohibitions'
 echo "$sandbox_sections" | while IFS= read -r h; do
   grep -qxF "## $h" playbooks/sandbox.md 2>/dev/null || echo "FAIL: playbooks/sandbox.md lost its '## $h' section"
 done | grep . && fail=1
+grep -qF 'docs/rules/paid-resources.md' playbooks/sandbox.md || err "playbooks/sandbox.md does not point at docs/rules/paid-resources.md"
 grep -qF '`/sandbox`' docs/rules/freshness.md || err "docs/rules/freshness.md does not run the quick check for /sandbox"
 grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
