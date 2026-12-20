@@ -203,7 +203,7 @@ On an interview track, `/quiz` is a **mock interview round**, whatever scope or 
 
 Answers may be spoken or rough: read them per `docs/rules/voice-input.md`. Record each answer and the level it reached in `.session/answers.md` as it arrives.
 
-**Debrief** after the block, in one message, per question:
+**Debrief** after the block, in one message. If it gives away the idea of an objective in an open exercise, record it first, per `## Open exercise lines` in `AGENTS.md`. Per question:
 
 - the objective, its bar and the **level reached** (`L0`–`L4`);
 - **what a strong answer would have included**, at the bar, within the strong-answer length;

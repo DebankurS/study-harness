@@ -76,6 +76,8 @@ When any command other than `/sandbox` writes `state.md`, re-read it first and c
 
 Only `/sandbox` changes or removes them. Never delete or archive a track that has that ending: its files are the only record of what is billing. Have the learner run `/sandbox <track>` to remove the resources first.
 
+**An exercise earns no credit for what another command gave away.** When a command teaches an objective named on the `- sandbox open:` line, or reveals an answer that gives its idea away, write `taught YYYY-MM-DD by /<command>` in the `taught` field of that objective's line in `data/<track>/sandbox/<exercise>/exercise.md`. Keep what the field already holds, unless it is `none`, and change nothing else in that file. Write it before the message that gives the idea away. This covers `/drill`, the keys `/probe` reveals, the review of a full assessment, a mock debrief, and practice questions the learner asked for.
+
 ## Rules loaded on demand
 
 Read these only when the task needs them. Each playbook names the ones it loads.

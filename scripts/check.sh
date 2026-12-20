@@ -113,7 +113,7 @@ for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
   grep -qF '`/sandbox <track> <id>`' "$p" || err "$p never recommends /sandbox <track> <id>"
 done
 open_lines=$(sed -n '/^## Open exercise lines$/,/^## Rules loaded/p' AGENTS.md)
-for t in '- sandbox open:' 'PAID RUNNING'; do
+for t in '- sandbox open:' 'PAID RUNNING' 'taught YYYY-MM-DD by /<command>'; do
   echo "$open_lines" | grep -qF -- "$t" || err "AGENTS.md '## Open exercise lines' does not keep '$t'"
 done
 while IFS='|' read -r p t; do
@@ -127,6 +127,8 @@ playbooks/status.md|- `- sandbox open:` under Open flags → `/sandbox <track>` 
 playbooks/quiz.md|ignore `S` rows
 playbooks/quiz.md|skip the objectives on the `- sandbox open:` line
 playbooks/sandbox.md|append the next `S` row
+playbooks/sandbox.md|**Newer results elsewhere stand.**
+playbooks/drill.md|the exercise no longer counts as unaided for it
 templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
 EOF
 book_sections='Ingest and index
@@ -220,6 +222,35 @@ for n in 1 2 3 4 5 S1; do
   echo "| $n | 2026-01-01 | 40 | 85 | basics (80) | ok | - |" >> "$tmp/assessments.md"
 done
 [ "$(grep -cE "${full_row:-^}" "$tmp/assessments.md")" = 5 ] || err "readiness: five full assessments plus an S1 row do not count as 5"
+
+load_context=$(sed -n '/^## 1\. Load context$/,/^## 2\./p' playbooks/sandbox.md)
+open_row=$(echo "$load_context" | sed -n "s/.*\`grep -rl --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")
+up_row=$(echo "$load_context" | sed -n "s/.*\`grep -rE --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")
+status_row=$(sed -n "s/.*\`grep -rhE --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p" playbooks/status.md)
+[ -n "$open_row" ] || err "playbooks/sandbox.md section 1 gives no command to find an open exercise"
+[ -n "$up_row" ] || err "playbooks/sandbox.md section 1 gives no command to find resources still up"
+[ "$status_row" = "$up_row" ] || err "playbooks/status.md and playbooks/sandbox.md look for resources still up in different ways"
+box="$tmp/data/lab/sandbox"
+mkdir -p "$box/now/work" "$box/old"
+cat <<'EOF' > "$box/now/exercise.md"
+- Status: open
+- Approved: up-run, up-stop up to 10, spent about 2, of which 1 in closed periods · pricing page, 2026-01-01
+- up-run: provider · 5 per day running, 1 stopped · since 2026-01-01 10:00 · running
+- up-stop: provider · 1 per day stopped · since 2026-01-01 10:00 · stopped
+- up-free: own server · free · since 2026-01-01 10:00 · running
+- gone: provider · 5 per day running, 1 stopped · since 2026-01-01 10:00 · removed
+the job is no longer running
+EOF
+cat <<'EOF' > "$box/old/exercise.md"
+- Status: finished
+- up-kept-run: provider · 5 per day running · since 2026-01-01 10:00 · kept 2026-01-02 · running
+- up-kept-stop: provider · 1 per day stopped · since 2026-01-01 10:00 · kept 2026-01-02 · stopped
+- gone-kept: provider · 5 per day running · since 2026-01-01 10:00 · kept 2026-01-02 · removed
+EOF
+cp "$box/now/exercise.md" "$box/now/work/notes.md"
+[ "$(grep -rl --include=exercise.md "${open_row:-^}" "$box")" = "$box/now/exercise.md" ] || err "sandbox: the search for an open exercise does not find exactly the open one"
+up=$(grep -rhE --include=exercise.md "${up_row:-^}" "$box" | sed 's/^- \([^:]*\):.*/\1/' | sort | tr '\n' ' ')
+[ "$up" = "up-free up-kept-run up-kept-stop up-run up-stop " ] || err "sandbox: the search for resources still up found '$up', expected every running, stopped, kept and free one and no removed one"
 
 ingest() { sh "$tmp/scripts/ingest.sh" "$@" 2>&1; }
 src="$tmp/data/bk/sources"

@@ -2,6 +2,8 @@
 
 Arguments: `$ARGUMENTS` → `<track> [concept-id]`. With no ID, take the top of `state.md`'s drill queue. If the queue is empty, say so and suggest `/quiz`.
 
+**If an exercise is open** (the `- sandbox open:` line of `state.md`), with no ID prefer a queued concept that isn't on that line. If there is none, or the learner names one that is, say once that drilling it means the exercise no longer counts as unaided for it. Then drill it, and record the teaching per `## Open exercise lines` in `AGENTS.md`.
+
 This is the **teaching doctrine**, scoped to one concept (or a tight cluster). The aim is for the concept to feel obviously true and to follow from a few base facts, not to be memorised. A fact that can be recited but doesn't feel self-evident is not learned.
 
 Drill can also be used **proactively** for a `deep`-tagged objective the learner has never seen (status `unseen`). Skip repair framing: probe briefly, then teach the minimal tree to the goal. Passing questions alone never make such a row `solid`. It needs a generator in `notes.md`.

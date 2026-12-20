@@ -106,7 +106,7 @@ Take a statistics track. You get a file of patients who had one of two treatment
 
 Passing the checks without explaining them doesn't move a topic forward. You can stop midway and resume in a later session.
 
-Most exercises run on what you already have. If one needs more, the agent says so before any setup. Nothing paid is created without a cost estimate and your yes, and you create it yourself. When you pause or finish, the agent has paid resources stopped or removed unless you choose to keep them. Rules: [`playbooks/sandbox.md`](playbooks/sandbox.md) and [`docs/rules/paid-resources.md`](docs/rules/paid-resources.md).
+If an exercise needs something you don't have, the agent says so before any setup. Nothing paid is created without a cost estimate and your yes, and you create it yourself. When you pause or finish, the agent has paid resources stopped or removed unless you choose to keep them. Rules: [`playbooks/sandbox.md`](playbooks/sandbox.md) and [`docs/rules/paid-resources.md`](docs/rules/paid-resources.md).
 
 ### Answering questions
 
