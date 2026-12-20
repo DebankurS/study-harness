@@ -125,6 +125,7 @@ playbooks/status.md|leave out `S` rows
 playbooks/status.md|`S` rows never count as full assessments
 playbooks/status.md|- `- sandbox open:` under Open flags → `/sandbox <track>` to resume it
 playbooks/quiz.md|ignore `S` rows
+playbooks/quiz.md|skip the objectives on the `- sandbox open:` line
 playbooks/sandbox.md|append the next `S` row
 templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
 EOF

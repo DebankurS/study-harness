@@ -18,6 +18,7 @@ This is the **practice doctrine**: it makes held knowledge come to mind under te
 Standing question: *what is the cheapest question that most strengthens, or most reduces uncertainty about, the weakest capability not yet demonstrated?*
 
 - **Target** (weakest first): weight × (unseen > shaky/drill > holding > solid), least-recently-tested first. Premises that feed many objectives rank higher.
+- **Open exercise:** in practice mode, skip the objectives on the `- sandbox open:` line of `state.md`, bank repeats included, unless the learner asks for them. A question could give the exercise away. A full assessment still covers everything.
 - **Mode per target** (cheapest layer not yet demonstrated): Recall, then Discrimination, then Composition. If a later layer fails, test the earlier one.
   - Recall: a varied cue in a short scenario.
   - Discrimination: a near-twin pair where one feature decides, using a confusable from the ledger or "Known traps".

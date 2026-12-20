@@ -3,7 +3,7 @@
 For `/sandbox`, before offering anything that may cost money, and whenever the exercise has a resource line. `playbooks/sandbox.md` holds the line format, the next-action ending and the credentials rule.
 
 ## Before anything is created
-1. **Estimate** from the provider's current pricing page and cite it: cost per day while running, cost while stopped, and the likely total. If you can't check the price, say so and never quote a number from memory. Ask the learner to read it to you from that page. With no price there is no estimate, so drop the option.
+1. **Estimate** from the provider's current pricing page and cite it: cost per day while running, cost while stopped, and the likely total. If you can't check the price, say so and never quote a number from memory. Ask the learner to read it to you from that page. With no price there is no estimate, so drop the option. The exception is a free tier whose limits can't be read: you may offer it, saying plainly that the limits are unchecked.
 2. **Get a yes** to named resources and a spending limit. One yes covers only those. Another resource, a bigger one or more spend needs a new estimate and a new yes. If solving the task may mean creating more, include that in the limit, without hinting at the solution.
 3. **Record it as `running` before it is created or restarted,** so it never bills unrecorded. If that doesn't happen after all, undo the record.
 4. **Guide the creation** as late as you can: after the files and checks are written, if those don't need it. Name each resource after the exercise, and set a spending alert and an automatic stop where the provider has them.
@@ -17,19 +17,21 @@ In `exercise.md`, above the resource lines:
 
 Many things still bill when stopped, such as a disk or a reserved address. Give each its own line, and keep it listed as a cost until it is removed.
 
+`since` is when the current state began: created or last restarted for `running`, stopped for `stopped`. A leftover that bills on its own, such as a disk or an address, is `stopped` from the moment the machine it served was stopped or removed.
+
 In `state.md`, at the same time:
 - The open-exercise line becomes `- sandbox open: <exercise> (<objective ids>) · paid: <resources, estimated cost per day>`. List everything of this exercise that still bills, and go back to `none` only when nothing does.
 - Rewrite the next action, so its ending is current.
 
 ## Keep watch
-At every attempt, resume, pause and close, compare the resource lines and the limit with what really exists and what it has cost. Look where you have access, otherwise ask. Update `spent about` each time. On a restart, add the earlier spend to it first, then reset `since`.
+At every attempt, resume, pause and close, compare the resource lines and the limit with what really exists and what it has cost. Look where you have access, otherwise ask. Update `spent about` each time. When a state changes, add the spend up to then first, then reset `since`.
 - **Something extra exists:** list it as `running` at once and say what it costs. The learner approves it as above or removes it. It is never a miss.
 - **Spend is near the limit:** say so, and stop before it is passed unless a new yes raises it.
 - **The limit is passed:** say by how much, save the work and have everything paid stopped or removed. Go on only after a new estimate and yes.
 - **Access is lost:** say so. Lines keep their last known state until the learner confirms the real one from the provider's own page.
 
 ## Stop and tear down
-When pausing, stop what is paid, or remove it if it would still bill and can be rebuilt. When closing, remove everything created for the exercise, free things too. Something stays up only if the learner chooses that after hearing the ongoing cost.
+When pausing, stop what is paid, or remove it if it would still bill and can be rebuilt. If the rebuild is long, tell the learner both costs, keeping it and rebuilding it, and let them choose. When closing, remove everything created for the exercise, free things too. Something stays up only if the learner chooses that after hearing the ongoing cost.
 1. Save the work and what a rebuild needs (settings, versions, steps) in the exercise folder. Check the copy before removing anything.
 2. Say what stays billed after a stop. Then stop or remove each resource: yourself where you have access, otherwise by guiding the learner. Touch only what has a resource line, never something that was there before.
 3. Verify each one. Look at what the provider still lists, including leftovers such as disks, addresses and backups, and give each one found its own line. A command that returned without error is not proof. Without access, ask the learner to look and confirm.
