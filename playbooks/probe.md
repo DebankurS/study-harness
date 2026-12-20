@@ -55,7 +55,7 @@ For each row touched, edit `ledger.md` in place:
 Stop when every strand in scope is bracketed. Then:
 1. Reveal the keys for the misses and gaps only, briefly, with the wrong-model reason. This is the only teaching in a probe.
 2. Report the map in a compact table: per area, what's held (skip), where it breaks, misconceptions, and rows queued.
-3. Update `state.md` (under 40 lines): recompute readiness per area, put the top 5 gaps in the drill queue (misconceptions and high-weight areas first), and set one next action: usually `/drill <track>` for the top gap.
+3. Update `state.md` (under 40 lines): recompute readiness per area, put the top 5 gaps in the drill queue (misconceptions and high-weight areas first), and set one next action: usually `/drill <track>` for the top gap. Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
 4. Append a 4-line entry to `log.md`.
 5. Delete `data/<track>/.session/`.
 

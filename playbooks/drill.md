@@ -50,7 +50,7 @@ Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz`
 - **bank.md**: add questions from this session that were missed, shaky, hint-heavy or surrendered; update streaks on re-asked items.
 - **ledger.md**: update the row(s). `repaired` concepts go to `holding`, not `solid`. `solid` needs R+D+C shown, calibration `ok`, and a pass on a fresh-surface retest in a *later* `/quiz` session. Update `cal`, `miss`, `last` and the one-line misconception.
 - **notes.md**: generators as above.
-- **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session).
+- **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session, or `/sandbox <track> <id>` when the repaired idea is better shown by doing). Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
 - **log.md**: append one entry of at most 4 lines.
 - Delete `data/<track>/.session/`.
 - End with the current readiness verdict from `state.md` (recompute it per `docs/rules/readiness.md` if the ledger changed it).

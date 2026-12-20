@@ -11,6 +11,8 @@ Each exercise lives in `data/<track>/sandbox/<exercise>/`:
 
 ## 1. Load context
 - Freshness quick check first, per `docs/rules/freshness.md`.
+- If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Sandbox (/sandbox)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Yield filter`, `## Modes`, `## Done`. They decide whether an exercise is allowed now and replace what section 8 writes to `layers` and `assessments.md`.
+- If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Exercises draw on the pages the objective cites.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md`, `guidelines.md`.
 - Find an open exercise: `grep -rl --include=exercise.md '^- Status: open' data/<track>/sandbox`. If this disagrees with the `- sandbox open:` line in `state.md`, the exercise file is right: fix the line, unless a close is pending (section 2).
@@ -23,17 +25,19 @@ Each exercise lives in `data/<track>/sandbox/<exercise>/`:
 
 **An exercise is open.** One per track at a time.
 - Its next step starts with `closing:`: a close was interrupted. Finish it first, whatever ID was given: redo the writes in section 8 with that outcome, from the objective lines. Don't solve the task again, re-run checks or ask the learner anything, except to finish the teardown. Then go on as if none were open.
-- No ID, or an ID it covers: say what it is and what the next step was, and offer to resume. Read `exercise.md`, then run the checks again where the work is, because the learner may have changed things since. If that means restarting or rebuilding something paid, give the cost first and wait for a yes. Go to the section its next step belongs to.
+- No ID, or an ID it covers: say what it is and what the next step was, and offer to resume. Read `exercise.md`, and `docs/rules/paid-resources.md` if `## Resources` lists a resource. Then run the checks again where the work is, because the learner may have changed things since. If that means restarting or rebuilding something paid, give the cost first and wait for a yes. Go to the section its next step belongs to.
 - Any other ID: ask whether to finish the open exercise or abandon it. To finish, resume it. To abandon, close it as in section 8, then continue with the new ID. Never abandon without an answer.
 - If `.key.md` is missing and no close is pending, solve the task again and rewrite it before giving a hint.
 
 **None is open.** If every ledger row is `unseen`, suggest `/probe <track>` first and go on only if the learner wants to. The target is the given objective, or the one with the highest weight × gap (as in `/quiz`) that suits hands-on work.
 
+**Whole-target exercise.** When the track's Target is something to build or operate, READY also needs one exercise that covers all of it (`docs/rules/readiness.md`). With no ID given, choose that once most rows are `holding` or better and `assessments.md` has no `S` row. Interview tracks don't use it.
+
 An objective suits it when the learner can produce a result that shows the objective, and you can check that result. Pure recall, definitions and near-twin distinctions don't. If the given objective doesn't suit it, say why in one line, recommend `/drill <track> <id>` (weak or never taught) or `/quiz <track> <area>` (needs testing), and stop. Never force an exercise onto it.
 
 ## 3. Suggest
 Offer two or three exercises and recommend one. For each, in a line or two: what the learner will do, what it teaches, a rough size, and what it needs, including anything likely to cost money. Name the skill area, not the idea that solves it. Wait for the learner to pick.
-- Cover one to three objectives, and only ones the solution really depends on.
+- Cover one to three objectives, and only ones the solution really depends on. A whole-target exercise instead asks for what the Target names, and covers every objective needed for it.
 - Size it to the learner: just past what the ledger shows they hold.
 - Don't repeat an exercise already in `data/<track>/sandbox/`.
 
@@ -45,6 +49,7 @@ Once they pick, create the folder with a short unused name and write `exercise.m
 - Updated: YYYY-MM-DD
 - Environment: <where it runs, what it needs>
 - Work: <work/, or where the learner keeps it>
+- Whole target: <yes or no>
 ## Task
 <problem, constraints, what done looks like>
 ## Objectives
@@ -149,10 +154,11 @@ Then do these, in this order. The exercise stays `open` until the last step, so 
 1. **exercise.md**: set `## Next step` to `closing: finished`, `closing: surrendered` or `closing: abandoned`.
 2. **Teardown**, if `## Resources` lists a resource, per `docs/rules/paid-resources.md`. Go on only when every resource line is `removed` or marked `kept` by the learner's choice. On a redo, skip those. If the learner leaves first, stop here: the exercise stays open and `state.md` still shows what is running.
 3. **ledger.md**: the rows judged. Update `status`, `layers`, `cal` (from `prediction`, if there was one), `miss` (from `gap`), `last` and the misconception. Unless abandoned, note `hands-on YYYY-MM-DD` in the last cell, replacing an older one.
-4. **state.md** (under 40 lines): remove the `- sandbox open:` line, recompute readiness per area and the verdict per `docs/rules/readiness.md`, refresh the drill queue (max 5), set one next action, ending as in section 1. Usually that is `/drill` for a gap, or `/quiz <track> <area> practice` in a later session to retest on a fresh surface.
-5. **log.md**: one entry of at most 4 lines, naming the exercise and its outcome. On a redo, check `tail -n 30` first and don't add it twice.
-6. Delete `.key.md`. Keep the rest of the folder.
-7. **exercise.md**: change `- Status: open` to the outcome.
+4. **assessments.md**, only if `Whole target:` is `yes` and every objective landed in the table's first row with no wrong belief left: append the next `S` row (`S1`, `S2`, ...): `| S1 | YYYY-MM-DD | - | - | - | - | sandbox: <exercise>, whole target, solved unaided and explained |`. On a redo, skip it if a row already names this exercise.
+5. **state.md** (under 40 lines): remove the `- sandbox open:` line, recompute readiness per area and the verdict per `docs/rules/readiness.md`, refresh the drill queue (max 5), set one next action, ending as in section 1. Usually that is `/drill` for a gap, or `/quiz <track> <area> practice` in a later session to retest on a fresh surface.
+6. **log.md**: one entry of at most 4 lines, naming the exercise and its outcome. On a redo, check `tail -n 30` first and don't add it twice.
+7. Delete `.key.md`. Keep the rest of the folder.
+8. **exercise.md**: change `- Status: open` to the outcome.
 
 Nothing goes to `bank.md`: an exercise is not a question to re-ask. Tell the learner, per objective, what they showed and what is still open, then the next action. End with the readiness verdict. Keep it short.
 

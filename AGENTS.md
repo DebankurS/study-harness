@@ -36,7 +36,7 @@ data/<track>/
   ledger.md       One table row per syllabus ID: status, demonstrated layer, calibration, misconceptions, confusables.
   notes.md        The learner's distilled "generators" (few base facts that explain many), sectioned by area.
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
-  assessments.md  One row per full-length assessment (or mock round, on interview tracks). Source of the readiness verdict. Small; read whole.
+  assessments.md  One row per full-length assessment (or mock round, on interview tracks), plus `S` rows for /sandbox. Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
   sandbox/<exercise>/  One hands-on exercise: exercise.md (<= 40 lines, read first), work/, checks/. One open at a time.
   jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
@@ -67,6 +67,14 @@ In many coding agents, the learner sees only the message written after your last
 3. Nothing comes after the last option. Never call a tool after posing the question.
 
 In `/sandbox`, check results take the verdict's place (each check pass or fail, with what was observed), and the next thing to do takes the question's place. The learner may work for a long time between turns, so the message must stand on its own.
+
+## Open exercise lines
+
+When any command other than `/sandbox` writes `state.md`, re-read it first and carry these over unchanged, however much else is rewritten or compressed:
+- the `- sandbox open:` line under `## Open flags`;
+- the ` · PAID RUNNING: <resources>` ending of the next action, moved onto the new one. It can be there with no exercise open, because the learner may keep a resource after closing.
+
+Only `/sandbox` changes or removes them. Never delete or archive a track that has that ending: its files are the only record of what is billing. Have the learner run `/sandbox <track>` to remove the resources first.
 
 ## Rules loaded on demand
 

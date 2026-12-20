@@ -66,7 +66,7 @@ done
 for s in scripts/*.sh; do
   awk 'NR > 1 && /^[[:space:]]*#/ { printf "%s:%d: %s\n", FILENAME, NR, $0 }' "$s" | grep . && err "$s carries comments (CONTRIBUTING: scripts carry no comments)"
 done
-for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
 check_rule_pointers() {
@@ -86,7 +86,7 @@ check_rule_pointers() {
 }
 check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
 check_rule_pointers playbooks/drill.md playbooks/sandbox.md
-check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
 sandbox_sections='1. Load context
 2. Resume or pick
 3. Suggest
@@ -104,6 +104,17 @@ grep -qF 'docs/rules/paid-resources.md' playbooks/sandbox.md || err "playbooks/s
 grep -qF '`/sandbox`' docs/rules/freshness.md || err "docs/rules/freshness.md does not run the quick check for /sandbox"
 grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
+grep 'docs/rules/interview.md' playbooks/sandbox.md | grep -qF '`## Sandbox (/sandbox)`' || err "playbooks/sandbox.md does not point at the '## Sandbox (/sandbox)' section of docs/rules/interview.md"
+grep -qxF '## Open exercise lines' AGENTS.md || err "AGENTS.md lost its '## Open exercise lines' section"
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/refresh.md docs/rules/interview.md; do
+  grep 'AGENTS.md' "$p" | grep -qF '`## Open exercise lines`' || err "$p does not point at '## Open exercise lines' in AGENTS.md"
+done
+for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
+  grep -qF '`/sandbox <track> <id>`' "$p" || err "$p never recommends /sandbox <track> <id>"
+done
+for p in docs/rules/readiness.md playbooks/status.md playbooks/quiz.md playbooks/sandbox.md templates/track/assessments.md; do
+  grep -qF '`S`' "$p" || err "$p does not say how \`S\` rows are treated"
+done
 book_sections='Ingest and index
 Book syllabus
 Tiering
@@ -137,6 +148,7 @@ while IFS='|' read -r p secs; do
 done <<'EOF'
 playbooks/probe.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/drill.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/sandbox.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/quiz.md|Grading and citations,Flagged facts,Book readiness
 playbooks/refresh.md|Flagged facts
 docs/rules/readiness.md|Book readiness
@@ -186,6 +198,14 @@ echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard tr
 cp -R templates/track "$tmp/data/lab"
 awk '/^## Next action/{print; getline; print "/sandbox lab: run the checks again · PAID RUNNING: rented machine, disk (stopped, still billed)"; next} {print}' templates/track/state.md > "$tmp/data/lab/state.md"
 sh "$tmp/scripts/status.sh" | grep -q '^- lab | .* | next: .* · PAID RUNNING: rented machine, disk (stopped, still billed)$' || err "status.sh: paid resources still running not shown on the next-action line"
+
+full_row=$(sed -n "s/.*\`grep -cE '\([^']*\)' data\/<track>\/assessments.md\`.*/\1/p" docs/rules/readiness.md)
+[ -n "$full_row" ] || err "docs/rules/readiness.md gives no command to count full assessments"
+cp templates/track/assessments.md "$tmp/assessments.md"
+for n in 1 2 3 4 5 S1; do
+  echo "| $n | 2026-01-01 | 40 | 85 | basics (80) | ok | - |" >> "$tmp/assessments.md"
+done
+[ "$(grep -cE "${full_row:-^}" "$tmp/assessments.md")" = 5 ] || err "readiness: five full assessments plus an S1 row do not count as 5"
 
 ingest() { sh "$tmp/scripts/ingest.sh" "$@" 2>&1; }
 src="$tmp/data/bk/sources"
