@@ -2,6 +2,8 @@
 
 Arguments: `$ARGUMENTS` → `<track> [concept-id]`. With no ID, take the top of `state.md`'s drill queue. If the queue is empty, say so and suggest `/quiz`.
 
+**If an exercise is open** (the `- sandbox open:` line of `state.md`), with no ID prefer a queued concept that isn't on that line. If there is none, or the learner names one that is, say once that drilling it means the exercise no longer counts as unaided for it. Then drill it, and record the teaching per `## Open exercise lines` in `AGENTS.md`.
+
 This is the **teaching doctrine**, scoped to one concept (or a tight cluster). The aim is for the concept to feel obviously true and to follow from a few base facts, not to be memorised. A fact that can be recited but doesn't feel self-evident is not learned.
 
 Drill can also be used **proactively** for a `deep`-tagged objective the learner has never seen (status `unseen`). Skip repair framing: probe briefly, then teach the minimal tree to the goal. Passing questions alone never make such a row `solid`. It needs a generator in `notes.md`.
@@ -50,7 +52,7 @@ Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz`
 - **bank.md**: add questions from this session that were missed, shaky, hint-heavy or surrendered; update streaks on re-asked items.
 - **ledger.md**: update the row(s). `repaired` concepts go to `holding`, not `solid`. `solid` needs R+D+C shown, calibration `ok`, and a pass on a fresh-surface retest in a *later* `/quiz` session. Update `cal`, `miss`, `last` and the one-line misconception.
 - **notes.md**: generators as above.
-- **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session).
+- **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session, or `/sandbox <track> <id>` when the repaired idea is better shown by doing; if an exercise is already open, `/sandbox <track>` to resume it). Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
 - **log.md**: append one entry of at most 4 lines.
 - Delete `data/<track>/.session/`.
 - End with the current readiness verdict from `state.md` (recompute it per `docs/rules/readiness.md` if the ledger changed it).

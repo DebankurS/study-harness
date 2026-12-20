@@ -44,7 +44,7 @@ done
 [ -f templates/shared/concepts.md ] || err "missing templates/shared/concepts.md"
 [ -f templates/profile.md ] || err "missing templates/profile.md"
 [ -f templates/plan.md ] || err "missing templates/plan.md"
-for r in deep-topics question-bank freshness readiness voice-input; do
+for r in deep-topics question-bank freshness readiness voice-input paid-resources; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
@@ -66,7 +66,7 @@ done
 for s in scripts/*.sh; do
   awk 'NR > 1 && /^[[:space:]]*#/ { printf "%s:%d: %s\n", FILENAME, NR, $0 }' "$s" | grep . && err "$s carries comments (CONTRIBUTING: scripts carry no comments)"
 done
-for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done'; do
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
 check_rule_pointers() {
@@ -84,7 +84,53 @@ check_rule_pointers() {
     echo "$ptr" | grep -q '`## ' || err "$p points at $rule without naming the sections to read"
   done
 }
-check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
+check_rule_pointers playbooks/drill.md playbooks/sandbox.md
+check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+sandbox_sections='1. Load context
+2. Resume or pick
+3. Suggest
+4. Environment
+5. Prepare
+6. Attempt, check, guide
+7. Explain
+8. Write back
+Prohibitions'
+[ -f playbooks/sandbox.md ] || err "missing playbooks/sandbox.md"
+echo "$sandbox_sections" | while IFS= read -r h; do
+  grep -qxF "## $h" playbooks/sandbox.md 2>/dev/null || echo "FAIL: playbooks/sandbox.md lost its '## $h' section"
+done | grep . && fail=1
+grep -qF 'docs/rules/paid-resources.md' playbooks/sandbox.md || err "playbooks/sandbox.md does not point at docs/rules/paid-resources.md"
+grep -qF '`/sandbox`' docs/rules/freshness.md || err "docs/rules/freshness.md does not run the quick check for /sandbox"
+grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
+grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
+grep 'docs/rules/interview.md' playbooks/sandbox.md | grep -qF '`## Sandbox (/sandbox)`' || err "playbooks/sandbox.md does not point at the '## Sandbox (/sandbox)' section of docs/rules/interview.md"
+grep -qxF '## Open exercise lines' AGENTS.md || err "AGENTS.md lost its '## Open exercise lines' section"
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/refresh.md docs/rules/interview.md; do
+  grep 'AGENTS.md' "$p" | grep -qF '`## Open exercise lines`' || err "$p does not point at '## Open exercise lines' in AGENTS.md"
+done
+for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
+  grep -qF '`/sandbox <track> <id>`' "$p" || err "$p never recommends /sandbox <track> <id>"
+done
+open_lines=$(sed -n '/^## Open exercise lines$/,/^## Rules loaded/p' AGENTS.md)
+for t in '- sandbox open:' 'PAID RUNNING' 'taught YYYY-MM-DD by /<command>'; do
+  echo "$open_lines" | grep -qF -- "$t" || err "AGENTS.md '## Open exercise lines' does not keep '$t'"
+done
+while IFS='|' read -r p t; do
+  grep -qF -- "$t" "$p" || err "$p lost '$t'"
+done <<'EOF'
+docs/rules/readiness.md|`/sandbox` exercises. They never count towards the number, average, last three, recency
+docs/rules/readiness.md|**READY on a Target to build or operate** (the `Target:` line in `guidelines.md`) also needs one `S` row
+playbooks/status.md|leave out `S` rows
+playbooks/status.md|`S` rows never count as full assessments
+playbooks/status.md|- `- sandbox open:` under Open flags → `/sandbox <track>` to resume it
+playbooks/quiz.md|ignore `S` rows
+playbooks/quiz.md|skip the objectives on the `- sandbox open:` line
+playbooks/sandbox.md|append the next `S` row
+playbooks/sandbox.md|**Newer results elsewhere stand.**
+playbooks/drill.md|the exercise no longer counts as unaided for it
+templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
+EOF
 book_sections='Ingest and index
 Book syllabus
 Tiering
@@ -118,6 +164,7 @@ while IFS='|' read -r p secs; do
 done <<'EOF'
 playbooks/probe.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/drill.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/sandbox.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/quiz.md|Grading and citations,Flagged facts,Book readiness
 playbooks/refresh.md|Flagged facts
 docs/rules/readiness.md|Book readiness
@@ -164,6 +211,46 @@ out_job=$(sh "$tmp/scripts/status.sh")
 echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
+cp -R templates/track "$tmp/data/lab"
+awk '/^## Next action/{print; getline; print "/sandbox lab: run the checks again · PAID RUNNING: rented machine, disk (stopped, still billed)"; next} {print}' templates/track/state.md > "$tmp/data/lab/state.md"
+sh "$tmp/scripts/status.sh" | grep -q '^- lab | .* | next: .* · PAID RUNNING: rented machine, disk (stopped, still billed)$' || err "status.sh: paid resources still running not shown on the next-action line"
+
+full_row=$(sed -n "s/.*\`grep -cE '\([^']*\)' data\/<track>\/assessments.md\`.*/\1/p" docs/rules/readiness.md)
+[ -n "$full_row" ] || err "docs/rules/readiness.md gives no command to count full assessments"
+cp templates/track/assessments.md "$tmp/assessments.md"
+for n in 1 2 3 4 5 S1; do
+  echo "| $n | 2026-01-01 | 40 | 85 | basics (80) | ok | - |" >> "$tmp/assessments.md"
+done
+[ "$(grep -cE "${full_row:-^}" "$tmp/assessments.md")" = 5 ] || err "readiness: five full assessments plus an S1 row do not count as 5"
+
+load_context=$(sed -n '/^## 1\. Load context$/,/^## 2\./p' playbooks/sandbox.md)
+open_row=$(echo "$load_context" | sed -n "s/.*\`grep -rl --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")
+up_row=$(echo "$load_context" | sed -n "s/.*\`grep -rE --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")
+status_row=$(sed -n "s/.*\`grep -rhE --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p" playbooks/status.md)
+[ -n "$open_row" ] || err "playbooks/sandbox.md section 1 gives no command to find an open exercise"
+[ -n "$up_row" ] || err "playbooks/sandbox.md section 1 gives no command to find resources still up"
+[ "$status_row" = "$up_row" ] || err "playbooks/status.md and playbooks/sandbox.md look for resources still up in different ways"
+box="$tmp/data/lab/sandbox"
+mkdir -p "$box/now/work" "$box/old"
+cat <<'EOF' > "$box/now/exercise.md"
+- Status: open
+- Approved: up-run, up-stop up to 10, spent about 2, of which 1 in closed periods · pricing page, 2026-01-01
+- up-run: provider · 5 per day running, 1 stopped · since 2026-01-01 10:00 · running
+- up-stop: provider · 1 per day stopped · since 2026-01-01 10:00 · stopped
+- up-free: own server · free · since 2026-01-01 10:00 · running
+- gone: provider · 5 per day running, 1 stopped · since 2026-01-01 10:00 · removed
+the job is no longer running
+EOF
+cat <<'EOF' > "$box/old/exercise.md"
+- Status: finished
+- up-kept-run: provider · 5 per day running · since 2026-01-01 10:00 · kept 2026-01-02 · running
+- up-kept-stop: provider · 1 per day stopped · since 2026-01-01 10:00 · kept 2026-01-02 · stopped
+- gone-kept: provider · 5 per day running · since 2026-01-01 10:00 · kept 2026-01-02 · removed
+EOF
+cp "$box/now/exercise.md" "$box/now/work/notes.md"
+[ "$(grep -rl --include=exercise.md "${open_row:-^}" "$box")" = "$box/now/exercise.md" ] || err "sandbox: the search for an open exercise does not find exactly the open one"
+up=$(grep -rhE --include=exercise.md "${up_row:-^}" "$box" | sed 's/^- \([^:]*\):.*/\1/' | sort | tr '\n' ' ')
+[ "$up" = "up-free up-kept-run up-kept-stop up-run up-stop " ] || err "sandbox: the search for resources still up found '$up', expected every running, stopped, kept and free one and no removed one"
 
 ingest() { sh "$tmp/scripts/ingest.sh" "$@" 2>&1; }
 src="$tmp/data/bk/sources"

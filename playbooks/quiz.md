@@ -18,6 +18,7 @@ This is the **practice doctrine**: it makes held knowledge come to mind under te
 Standing question: *what is the cheapest question that most strengthens, or most reduces uncertainty about, the weakest capability not yet demonstrated?*
 
 - **Target** (weakest first): weight × (unseen > shaky/drill > holding > solid), least-recently-tested first. Premises that feed many objectives rank higher.
+- **Open exercise:** in practice mode, skip the objectives on the `- sandbox open:` line of `state.md`, bank repeats included, unless the learner asks for them. A question could give the exercise away. If that leaves too few questions, widen to other areas or ask fewer, and say so. A full assessment still covers everything. Whenever a key or review gives away the idea of one of those objectives, record it per `## Open exercise lines` in `AGENTS.md`.
 - **Mode per target** (cheapest layer not yet demonstrated): Recall, then Discrimination, then Composition. If a later layer fails, test the earlier one.
   - Recall: a varied cue in a short scenario.
   - Discrimination: a near-twin pair where one feature decides, using a confusable from the ledger or "Known traps".
@@ -50,7 +51,7 @@ Standing question: *what is the cheapest question that most strengthens, or most
 - Give **no feedback until every block is answered.** No hints, no verdicts, no "correct" per block.
 - Tell the learner the time budget up front (you cannot time them; they should self-time) and ask them to report their finish time.
 - Then grade everything, report score % overall and per area, review every miss (classify it, give the wrong-model reason, one surgical line), and record calibration (high-confidence misses and low-confidence hits).
-- Append one row to `data/<track>/assessments.md`: number, date, question count, score %, weakest area with its %, calibration note, one-line note. Update ledger rows for the questions touched.
+- Append one row to `data/<track>/assessments.md`: number (the next plain number; ignore `S` rows), date, question count, score %, weakest area with its %, calibration note, one-line note. Update ledger rows for the questions touched.
 - Do not retest in the same session. A full assessment is a measurement.
 
 ## 5. Grade and classify (be honest)
@@ -67,7 +68,7 @@ Before ending a practice session, retest every miss, hint-heavy item and surrend
 ## 7. Write back
 - **bank.md**: add each question from this session that was a miss, right at <=50% confidence, needed R2+ hints, or was surrendered. For re-asked items, update `asked`, `streak` and `Status` per `docs/rules/question-bank.md`. Full mode writes nothing to the bank. (also after each block, so /clear is always safe)
 - **ledger.md**: edit the rows touched. Update `status`, `layers` (only layers genuinely demonstrated this session), `cal`, `miss`, `last` (today), and the one-line misconception/confusable. Promote to `solid` only with R+D+C shown, calibration `ok`, and a passed fresh-surface retest. Queue misconceptions as `drill`.
-- **state.md**: rewrite it (under 40 lines). Recompute readiness per area, refresh the drill queue (max 5, struct and over-confident misses first), set one concrete next action.
+- **state.md**: rewrite it (under 40 lines). Recompute readiness per area, refresh the drill queue (max 5, struct and over-confident misses first), set one concrete next action. Keep the lines named in `## Open exercise lines` of `AGENTS.md`. When the top gap is better shown by doing (the learner can produce a result you can check, and Composition is what is missing), the next action can be `/sandbox <track> <id>`, or `/sandbox <track>` to resume if an exercise is already open.
 - **log.md**: append one entry of at most 4 lines.
 - Delete `data/<track>/.session/`.
 - Recompute the **readiness verdict** (`docs/rules/readiness.md`) from `assessments.md` and the ledger, write it to `state.md`, and print it as the last line of your reply.

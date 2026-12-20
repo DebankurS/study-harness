@@ -104,7 +104,7 @@ Chapters and sections that no objective cites are the book's unmatched content. 
 
 ## Teaching from a book
 
-Applies to `/probe` and `/drill` on a `Kind: book` track or one with `data/<track>/sources/`. Tiers, `hard` and `needs:` exist only on `Kind: book` syllabi; on other tracks, skip the parts that use them.
+Applies to `/probe`, `/drill` and `/sandbox` on a `Kind: book` track or one with `data/<track>/sources/`. Tiers, `hard` and `needs:` exist only on `Kind: book` syllabi; on other tracks, skip the parts that use them.
 
 **Probe.**
 - **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong or "I don't know", don't probe its dependents this session: set each one's status to `unseen (blocked by <id>)`. A blocked row is not a miss and sets no `miss`, `cal` or `last`. It goes back to plain `unseen` once its foundation is `holding` or better.
@@ -117,6 +117,8 @@ Applies to `/probe` and `/drill` on a `Kind: book` track or one with `data/<trac
 4. **Another angle.** If a step still misses after one repair and another book cites the objective (the next `src:` in `- Books:` order), offer it: "the other book explains this through <its framing>; want that version?". On yes, read its slice and teach from it.
 5. **Close with the pages.** End each repaired objective with `read <book> pp. X-Y for the full version` (`§ <section>` when the book has no page numbers).
 6. **More retest surfaces for core + hard.** The closing retest uses 3–4 fresh scenarios instead of 2–3, at least one at the Composition layer.
+
+**Sandbox.** Build the exercise from the slice the objective cites, read as in Drill step 2: the author's problem in a fresh setting, not a worked example the book solves. Pick objectives whose `needs:` foundations are `holding` or better. Cite the deciding pages in `.key.md`, and name the pages to read only when the exercise closes, since they may give the solution away. An exercise is not one of the fresh-surface passes that `solid` needs.
 
 Never paste the book to the learner. Teach in your own words; quote a sentence only when its exact wording is the point.
 

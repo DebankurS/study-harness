@@ -191,7 +191,7 @@ On an interview track, `/quiz` is a **mock interview round**, whatever scope or 
 
 **Persona.** Play the interviewer for this role at the seniority the JD implies, in the format the learner's context describes (for example a system-design round or a technical deep dive). Stay in role for the whole block: no teaching, no hints, no praise or correction.
 
-**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Use a fresh scenario for each question. Never reuse a scenario that the gap scan, a debrief or a drill has already asked or explained, or the answer becomes recall. Risks to frame are not asked as questions.
+**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Use a fresh scenario for each question. Never reuse a scenario that the gap scan, a debrief, a drill or an exercise has already asked or explained, or the answer becomes recall. Risks to frame are not asked as questions.
 
 **Each question** is open, the way an interviewer asks it: a short scenario or prompt with no options ("You're seeing consumer lag climb on one partition only. Walk me through it."). Pitch it at the objective's bar, and ask resume claims as claims ("You mention running X in production. How did you ..."). Anchor tools may set the scene, never be tested for API, syntax or configuration. Verify every fact the strong answer depends on before asking. Write the key to `data/<track>/.session/key.md` first: objective ID, bar, what a strong answer includes at each ladder level, and the likely overclaim tells.
 
@@ -203,7 +203,7 @@ On an interview track, `/quiz` is a **mock interview round**, whatever scope or 
 
 Answers may be spoken or rough: read them per `docs/rules/voice-input.md`. Record each answer and the level it reached in `.session/answers.md` as it arrives.
 
-**Debrief** after the block, in one message, per question:
+**Debrief** after the block, in one message. If it gives away the idea of an objective in an open exercise, record it first, per `## Open exercise lines` in `AGENTS.md`. Per question:
 
 - the objective, its bar and the **level reached** (`L0`–`L4`);
 - **what a strong answer would have included**, at the bar, within the strong-answer length;
@@ -245,7 +245,7 @@ Pick it at the end of `/track-new`. Pick it again at the start of a later sessio
 
 **Switch** whenever the learner asks: record the new mode, announce it, and continue from the baseline.
 
-- **Cram:** the Cram sprint count of sprints. Each sprint is a mock round (`/quiz`) of about the Cram mock length, then a debrief that patches **only core gaps** (a short `/drill` on the top core gap or overclaim) and practises the wording of the risks to frame. No broad gap scan unless the ledger is still all `unseen` and the learner wants one: the first mock is the measurement.
+- **Cram:** the Cram sprint count of sprints. Each sprint is a mock round (`/quiz`) of about the Cram mock length, then a debrief that patches **only core gaps** (a short `/drill` on the top core gap or overclaim) and practises the wording of the risks to frame. No `/sandbox`. No broad gap scan unless the ledger is still all `unseen` and the learner wants one: the first mock is the measurement.
 - **Sprint:** a short gap scan (`/probe`) first, then cycles of mock round → targeted `/drill` on that round's gaps → next mock round. Each later round picks the previous round's below-bar objectives first, on fresh questions, before anything else by weight × gap.
 - **Steady:** the normal `/probe` → `/drill` → `/quiz` loop, with every interview rule above on top (gap scan, mock rounds, open-question retests).
 
@@ -256,7 +256,7 @@ Set `state.md`'s next action from the mode.
 The interview-track view of where the learner stands, built from the ledger and the mock rows in `assessments.md`. Each objective is:
 
 - **solid:** shown at its bar in a mock round, and the ledger still holds it there;
-- **shaky:** at its bar only outside a mock (gap scan or drill), or one level below its bar;
+- **shaky:** at its bar only outside a mock (gap scan, drill or exercise), or one level below its bar;
 - **gap:** `unseen`, a `gap` note, or two or more levels below its bar.
 
 An area is **gap** if any core objective in it is a gap, **solid** if every objective in it is solid, else **shaky**. The map lists each area with its mark and, beside it, the objectives that are gaps or carry `OVERCLAIM`. Below the map, list the **risks to frame** from `notes.md`, each marked framed or not yet.
@@ -279,11 +279,21 @@ Done is computed from those records only. **There is no manual override:** if th
 - `Done`, once all three criteria hold;
 - `Closed — not done: <remaining gaps>`, once the interview time has passed without Done, for example `Closed — not done: 3/12 core below bar (2.1, 4.2, R.1) · 1 risk not framed`.
 
-**When to write it.** Recompute and write it at the end of every `/probe`, `/quiz`, `/drill` and `/refresh` on an interview track. Print it as the last line of the reply wherever a standard track prints its readiness verdict.
+**When to write it.** Recompute and write it at the end of every `/probe`, `/quiz`, `/drill`, `/sandbox` and `/refresh` on an interview track. Print it as the last line of the reply wherever a standard track prints its readiness verdict.
 
-**Closing.** The first writing command run after the interview time writes `Closed — not done` before anything else, unless the track is already `Done`. It also sets the next action to `none: interview passed; delete data/<track>/ when finished` and recommends no more sessions. Once closed, the track stays closed. A track that reached Done keeps `Done`.
+**Closing.** The first writing command run after the interview time writes `Closed — not done` before anything else, unless the track is already `Done`. It also sets the next action to `none: interview passed; delete data/<track>/ when finished` and recommends no more sessions. Keep the lines named in `## Open exercise lines` of `AGENTS.md`: while something still bills, the next action is `/sandbox <track>` to remove it, then delete the folder. Once closed, the track stays closed. A track that reached Done keeps `Done`.
 
 **`/status` never writes.** It recomputes the line. If the interview time has passed and the track isn't `Done`, it shows `Closed — not done`, even though `state.md` still holds the progress line.
+
+## Sandbox (/sandbox)
+
+On an interview track, an exercise prepares the learner to talk about something they have done. The interview still tests the talking.
+
+- **When:** in Sprint or Steady, if the prep hours left cover the exercise and a mock round after it. Never in Cram: say so and recommend the mode's next session. If an exercise is already open in Cram, or the track is closed, only close it: finish the explanation if every check has passed, otherwise offer to abandon it. Teardown always runs.
+- **What:** objectives that passed the Yield filter, pitched at their bar. Never a rehearsal of a live-coding round or a take-home. Syntax, flags and configuration are free help and are never judged. An exercise is not lived experience, so it never frames a risk or backs a claim to have run something in production.
+- **Level:** passing checks shows no ladder level. Explaining does. Ask the explanation questions open, and climb towards the bar with at most the follow-up cap of follow-ups per question.
+- **Ledger:** judge `status` from the closing table in `playbooks/sandbox.md`, but `layers` holds `L0` to `L4`, so write the highest level explained in place of Composition. In the table's first two rows it can raise the level; in the last two the level stays as it was. An exercise never lowers a level and never clears `OVERCLAIM`: that takes a fresh question. Keep the bar and any flag at the start of the last cell, with the `hands-on` date after them.
+- **Done:** only mock rounds count. Write no row in `assessments.md`, not even an `S` row. An objective shown only in an exercise is at most shaky on the talkability map. The next action is usually a mock round, on a different scenario.
 
 ## Refresh (/refresh)
 
@@ -293,7 +303,7 @@ On an interview track, `/refresh` **never touches the JD snapshot**: `jd.md` is 
 
 Say plainly that these are out of scope when the learner asks for them, and point them elsewhere; never improvise them:
 
-- behavioural or STAR rounds, DSA and live coding, take-home assignments;
+- behavioural or STAR rounds, DSA and live-coding rounds, take-home assignments (a `/sandbox` exercise is practice for explaining a concept, not for these);
 - teaching or inventing lived experience (those items are risks to frame only);
 - library syntax, API signatures, config trivia and narrowly targeted tooling questions (a risk accepted on purpose; see Yield filter);
 - several interview rounds for the same role: one JD is one track;
