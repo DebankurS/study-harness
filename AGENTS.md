@@ -38,7 +38,7 @@ data/<track>/
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
   assessments.md  One row per full-length assessment (or mock round, on interview tracks), plus `S` rows for /sandbox. Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
-  sandbox/<exercise>/  One hands-on exercise: exercise.md (<= 40 lines, read first), work/, checks/. One open at a time.
+  sandbox/<exercise>/  One hands-on exercise: exercise.md (<= 40 lines, longer only for a whole-target exercise's objectives; read first), work/, checks/. One open at a time.
   jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
   resume.md       Interview tracks only, optional. The resume, kept as claims to verify.
 data/profile.md           Optional learner profile (background, held topics, deep topics) from templates/profile.md.

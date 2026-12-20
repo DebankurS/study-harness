@@ -5,7 +5,7 @@ Arguments: `$ARGUMENTS` → `<track> [objective-id]`. With no ID, resume the ope
 This is the **hands-on doctrine**: you run the workspace and the checks, and the learner solves the problem. It works for any subject where the learner can make or do something whose result can be checked: repair a component, find what is misleading in a dataset, write a complaint letter that gets a refund. Passing checks is not the goal. Being able to solve it and say why it works is.
 
 Each exercise lives in `data/<track>/sandbox/<exercise>/`:
-- `exercise.md`: the exercise's memory, at most 40 lines. Read it first.
+- `exercise.md`: the exercise's memory, at most 40 lines. Only the objective lines of a whole-target exercise may take it over. Read it first.
 - `work/`: the learner's work. `checks/`: the checks.
 - `.key.md`: your solution notes. Never show them or mention what is in them. Delete the file when the exercise closes. They live here, not in `.session/`, because an exercise can outlast a session.
 
@@ -24,14 +24,14 @@ Each exercise lives in `data/<track>/sandbox/<exercise>/`:
 **Something paid is still up.** Say so before anything else: what, since when, and the estimated cost so far. Check it as in "Keep watch" in `docs/rules/paid-resources.md`. If it belongs to a closed exercise, offer to remove it now.
 
 **An exercise is open.** One per track at a time.
-- Its next step starts with `closing:`: a close was interrupted. Finish it first, whatever ID was given: redo the writes in section 8 with that outcome, from the objective lines. Don't solve the task again, re-run checks or ask the learner anything, except to finish the teardown. Then go on as if none were open.
-- No ID, or an ID it covers: say what it is and what the next step was, and offer to resume. Read `exercise.md`, and `docs/rules/paid-resources.md` if `## Resources` lists a resource. Then run the checks again where the work is, because the learner may have changed things since. If that means restarting or rebuilding something paid, give the cost first and wait for a yes. Go to the section its next step belongs to.
-- Any other ID: ask whether to finish the open exercise or abandon it. To finish, resume it. To abandon, close it as in section 8, then continue with the new ID. Never abandon without an answer.
+- Its next step starts with `closing:`: a close was interrupted. Finish it first, whatever ID was given: redo the writes in section 8 with that outcome, from the objective lines. If the outcome is `surrendered` and `.key.md` is still there, show the solution first, in case they never saw it. Don't solve the task again, re-run checks or ask the learner anything, except to finish the teardown. Then go on as if none were open.
+- No ID, or an ID it covers: say what it is and what the next step was, and offer to resume. Read `exercise.md`, and `docs/rules/paid-resources.md` if `## Resources` lists a resource. Then run the checks again where the work is, because the learner may have changed things since. If that means restarting or rebuilding something paid, give the cost first and wait for a yes. Go to the section its next step belongs to. If they decline to resume, ask whether to leave it paused or abandon it. Paused: go through "Pausing" in section 8, start no other exercise, and recommend `/drill` or `/quiz`.
+- Any other ID: first check that it suits hands-on work (below). If it doesn't, say so as described there and leave the open exercise alone. If it does, ask whether to finish the open exercise or abandon it. To finish, resume it. To abandon, close it as in section 8, then continue with the new ID. Never abandon without an answer.
 - If `.key.md` is missing and no close is pending, solve the task again and rewrite it before giving a hint.
 
 **None is open.** If every ledger row is `unseen`, suggest `/probe <track>` first and go on only if the learner wants to. The target is the given objective, or the one with the highest weight × gap (as in `/quiz`) that suits hands-on work.
 
-**Whole-target exercise.** When the track's Target is something to build or operate, READY also needs one exercise that covers all of it (`docs/rules/readiness.md`). With no ID given, choose that once most rows are `holding` or better and `assessments.md` has no `S` row. Interview tracks don't use it.
+**Whole-target exercise.** When the track's Target is something to build or operate, READY also needs one exercise that covers all of it (`docs/rules/readiness.md`). With no ID given, choose that once most rows are `holding` or better and `assessments.md` has no `S` row. After a try that didn't earn one, wait until no objective of that try is `shaky`, `drill` or queued; until then recommend `/drill`. Interview tracks don't use it.
 
 An objective suits it when the learner can produce a result that shows the objective, and you can check that result. Pure recall, definitions and near-twin distinctions don't. If the given objective doesn't suit it, say why in one line, recommend `/drill <track> <id>` (weak or never taught) or `/quiz <track> <area>` (needs testing), and stop. Never force an exercise onto it.
 
@@ -39,7 +39,7 @@ An objective suits it when the learner can produce a result that shows the objec
 Offer two or three exercises and recommend one. For each, in a line or two: what the learner will do, what it teaches, a rough size, and what it needs, including anything likely to cost money. Name the skill area, not the idea that solves it. Wait for the learner to pick.
 - Cover one to three objectives, and only ones the solution really depends on. A whole-target exercise instead asks for what the Target names, and covers every objective needed for it.
 - Size it to the learner: just past what the ledger shows they hold.
-- Don't repeat an exercise already in `data/<track>/sandbox/`.
+- Don't repeat an exercise already in `data/<track>/sandbox/`. The exception is a whole-target exercise that earned no `S` row: once its gaps are repaired, offer it again in a later session, in a new folder, with fresh starting files and changed conditions.
 
 Once they pick, create the folder with a short unused name and write `exercise.md`:
 
@@ -55,7 +55,7 @@ Once they pick, create the folder with a short unused name and write `exercise.m
 ## Objectives
 - <id>: taught none · hints none · surrendered no · explained no · prediction none · gap none
 ## Checks
-- <check> (<ids>): proven or unproven · last: not run
+- <check> (<ids>): proven, unproven or guard · last: not run
 ## Resources
 none
 ## Tried
@@ -66,7 +66,7 @@ none
 
 The objective lines are the evidence the close is judged from. `prediction` holds the confidence and the outcome (`80% wrong`). `gap` holds the miss type (as in `/quiz`), the wrong or missing idea, and `repaired` or `open` (`struct: thinks X causes Y, open`). Keep them short, but never compress them away.
 
-Add `- sandbox open: <exercise> (<objective ids>) · paid: none` under `## Open flags` in `state.md`, and set the next action to `/sandbox <track>` with the next step, ending as in section 1.
+Add `- sandbox open: <exercise> (<objective ids>) · paid: none` under `## Open flags` in `state.md`, and set the next action to `/sandbox <track>: resume <exercise>`, ending as in section 1. Don't put the current step there: it goes stale, and `exercise.md` holds it.
 
 ## 4. Environment
 1. **Limits first.** State what the exercise needs: tools, hardware, access, materials, time. Check what the learner has: look yourself where you can, otherwise ask. Name anything missing plainly before any setup.
@@ -113,13 +113,13 @@ A failed attempt is part of the work, not a miss. Only what it shows about an ob
 
 **Teach when attempts or reasoning show a missing or wrong idea**, not just a slip. Use the rhythm in the `## 4. Teach: one reasoning step at a time` section of `playbooks/drill.md`, sliced by heading. Teach only that piece, on a small case other than the exercise, so the solution stays theirs. Record it as taught against that objective, with the gap, and mark the gap `repaired` only once their check answer shows it. Then return to the task.
 
-**A check turns out to be wrong** (it rejects a sound solution, or passes one that doesn't solve the problem): say so, fix it, prove it again, and discard every result, hint and gap that relied on it. Then re-run it on the current work. A sound solution you didn't expect is a pass.
+**A check turns out to be wrong** (it rejects a sound solution, or passes one that doesn't solve the problem): say so, fix it, prove it again, and discard every result, hint and gap that relied on it. Keep the rung of a hint that gave away part of the real solution. Then re-run it on the current work. A sound solution you didn't expect is a pass.
 
-**If asked to write the solution,** decline once and offer a hint or surrender. Fix your own scaffolding freely.
+**If asked to write the solution,** decline every time and offer a hint or surrender, until they explicitly surrender. Fix your own scaffolding freely.
 
 **If they surrender,** keep this order, because the solution gives away the explanation:
 1. Mark `surrendered yes` on each objective the unsolved part depends on.
-2. Run section 7 for the objectives they had already solved, without revealing anything about the rest.
+2. Run section 7 for the objectives they had already solved, without revealing anything about the unsolved part, even when saying what an answer missed. If they don't explain, leave those objectives `explained no` and go on to the close.
 3. Set `## Next step` to `closing: surrendered`. Only then show the solution and walk through why it works. Nothing they say after that counts as evidence. Then close.
 
 ## 7. Explain
@@ -129,12 +129,12 @@ When every check passes, including on the first attempt, or for the solved objec
 
 If an answer is wrong or thin, ask one follow-up aimed at the gap. Don't supply the explanation. If it is still wrong, or the learner declines, that objective is **not explained**. Only now say what was missing.
 
-Record `explained`, `prediction` and any `gap` per objective in `exercise.md`. If they stop before explaining, the exercise stays open with that as the next step: treat it as a pause (section 8).
+Record `explained`, `prediction` and any `gap` per objective in `exercise.md`. If they stop before explaining, and haven't surrendered, the exercise stays open with that as the next step: treat it as a pause (section 8).
 
 ## 8. Write back
-**Checkpoint: after every concluded attempt, hint, taught step, explanation and surrender.** Update `exercise.md`: latest check results, what was tried, the objective lines, the next step. Over 40 lines, compress `## Tried` and merge `removed` resources, never the objective lines or a resource still up. Never rely on the chat: a fresh session must be able to continue from the files.
+**Checkpoint: after every concluded attempt, hint, taught step, explanation and surrender.** Update `exercise.md`: latest check results, what was tried, the objective lines, the next step. Over 40 lines, compress `## Tried` and merge `removed` resources, then merge check lines that share objectives, label and result, then shorten `Environment:`. Never compress the objective lines or a resource still up. Never rely on the chat: a fresh session must be able to continue from the files.
 
-**Pausing.** Checkpoint, leave `Status: open`, keep the `state.md` line and next action current, and append to `log.md`. Don't grade yet. Then, if `## Resources` lists a resource, stop or tear down what is paid per `docs/rules/paid-resources.md`.
+**Pausing.** Checkpoint, leave `Status: open`, keep the `state.md` line and the next action's ending current, and append to `log.md`. Don't grade yet. Then, if `## Resources` lists a resource, stop or tear down what is paid per `docs/rules/paid-resources.md`.
 
 **Closing.** Judge each objective separately, from its line in `exercise.md`:
 
@@ -153,7 +153,7 @@ Record `explained`, `prediction` and any `gap` per objective in `exercise.md`. I
 Then do these, in this order. The exercise stays `open` until the last step, so an interrupted close can be redone from the top:
 1. **exercise.md**: set `## Next step` to `closing: finished`, `closing: surrendered` or `closing: abandoned`.
 2. **Teardown**, if `## Resources` lists a resource, per `docs/rules/paid-resources.md`. Go on only when every resource line is `removed` or marked `kept` by the learner's choice. On a redo, skip those. If the learner leaves first, stop here: the exercise stays open and `state.md` still shows what is running.
-3. **ledger.md**: the rows judged. Update `status`, `layers`, `cal` (from `prediction`, if there was one), `miss` (from `gap`), `last` and the misconception. Unless abandoned, note `hands-on YYYY-MM-DD` in the last cell, replacing an older one.
+3. **ledger.md**: the rows judged. Skip an objective whose row `/refresh` has removed, here and in step 4. Update `status`, `layers`, `cal` (from `prediction`, if there was one), `miss` (from `gap`), `last` and the misconception. Unless abandoned, note `hands-on YYYY-MM-DD` in the last cell, replacing an older one.
 4. **assessments.md**, only if `Whole target:` is `yes` and every objective landed in the table's first row with no wrong belief left: append the next `S` row (`S1`, `S2`, ...): `| S1 | YYYY-MM-DD | - | - | - | - | sandbox: <exercise>, whole target, solved unaided and explained |`. On a redo, skip it if a row already names this exercise.
 5. **state.md** (under 40 lines): remove the `- sandbox open:` line, recompute readiness per area and the verdict per `docs/rules/readiness.md`, refresh the drill queue (max 5), set one next action, ending as in section 1. Usually that is `/drill` for a gap, or `/quiz <track> <area> practice` in a later session to retest on a fresh surface.
 6. **log.md**: one entry of at most 4 lines, naming the exercise and its outcome. On a redo, check `tail -n 30` first and don't add it twice.

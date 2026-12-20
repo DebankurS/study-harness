@@ -36,13 +36,13 @@ Then, in at most 6 lines:
 5. Then in about 10 lines: readiness per area against its weight, the drill queue, over-confident misses (cal `over`), the bank count, and **one** recommended next command.
 
 ## Recommendation logic
-- Paid resources running → `/sandbox <track>` first, to resume the exercise or remove them
+- Paid resources running, and an exercise is open or one of their lines isn't marked `kept` (`grep -rhE --include=exercise.md '· (running|stopped)$' data/<track>/sandbox`) → `/sandbox <track>` first. If all are `kept`, show the cost and go on down this list
 - `- sandbox open:` under Open flags → `/sandbox <track>` to resume it
 - Syllabus check over 30 days old → `/refresh <track>` first
 - No `/probe` done yet (all rows `unseen`) → `/probe <track>`
 - Queued `drill` items, especially `struct` or over-confident misses → `/drill <track>`
 - Drills done recently but rows not yet confirmed → `/quiz <track> mixed practice 8`
 - The top gap lacks only Composition and is better shown by doing (the learner can produce a result you can check) → `/sandbox <track> <id>`
-- Target is something to build or operate, most rows `holding` or better, and no `S` row → `/sandbox <track>` for the whole-target exercise
+- Target is something to build or operate, most rows `holding` or better, no `S` row, and no gap from an earlier try still queued → `/sandbox <track>` for the whole-target exercise. With such a gap, `/drill <track>` or the full assessment instead
 - Most rows `holding` or `solid` → `/quiz <track> mixed full` (full length)
 - Stale rows → `/quiz <track> <area> practice` to retest

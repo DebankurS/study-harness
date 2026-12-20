@@ -112,9 +112,22 @@ done
 for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
   grep -qF '`/sandbox <track> <id>`' "$p" || err "$p never recommends /sandbox <track> <id>"
 done
-for p in docs/rules/readiness.md playbooks/status.md playbooks/quiz.md playbooks/sandbox.md templates/track/assessments.md; do
-  grep -qF '`S`' "$p" || err "$p does not say how \`S\` rows are treated"
+open_lines=$(sed -n '/^## Open exercise lines$/,/^## Rules loaded/p' AGENTS.md)
+for t in '- sandbox open:' 'PAID RUNNING'; do
+  echo "$open_lines" | grep -qF -- "$t" || err "AGENTS.md '## Open exercise lines' does not keep '$t'"
 done
+while IFS='|' read -r p t; do
+  grep -qF -- "$t" "$p" || err "$p lost '$t'"
+done <<'EOF'
+docs/rules/readiness.md|`/sandbox` exercises. They never count towards the number, average, last three, recency
+docs/rules/readiness.md|**READY on a Target to build or operate** (the `Target:` line in `guidelines.md`) also needs one `S` row
+playbooks/status.md|leave out `S` rows
+playbooks/status.md|`S` rows never count as full assessments
+playbooks/status.md|- `- sandbox open:` under Open flags → `/sandbox <track>` to resume it
+playbooks/quiz.md|ignore `S` rows
+playbooks/sandbox.md|append the next `S` row
+templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
+EOF
 book_sections='Ingest and index
 Book syllabus
 Tiering
