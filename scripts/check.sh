@@ -182,6 +182,9 @@ out_job=$(sh "$tmp/scripts/status.sh")
 echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
+cp -R templates/track "$tmp/data/lab"
+awk '/^## Next action/{print; getline; print "/sandbox lab: run the checks again · PAID RUNNING: rented machine, disk (stopped, still billed)"; next} {print}' templates/track/state.md > "$tmp/data/lab/state.md"
+sh "$tmp/scripts/status.sh" | grep -q '^- lab | .* | next: .* · PAID RUNNING: rented machine, disk (stopped, still billed)$' || err "status.sh: paid resources still running not shown on the next-action line"
 
 ingest() { sh "$tmp/scripts/ingest.sh" "$@" 2>&1; }
 src="$tmp/data/bk/sources"
