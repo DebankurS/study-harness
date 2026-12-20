@@ -11,8 +11,15 @@ LearnHarness separates three jobs that most study tools blur together:
 | Find what the learner holds | Probe: bracket each strand with a floor and a ceiling | `/probe` (brackets each strand with floor and ceiling, no teaching) |
 | Install understanding | Teach: one reasoning step at a time, predict, then teach, then check | `/drill` |
 | Make knowledge available under test conditions | Practice: retrieve from inactive memory, interleave, fresh surfaces, honest verdicts | `/quiz` |
+| Show the knowledge by doing | Not one of its three jobs; added here | `/sandbox` |
 
 A track differs from open-ended tutoring in one way: the goal is fixed up front, in the syllabus. `/track-new` settles it once, from an authoritative source or with the learner, so later sessions never re-interview them. The "goal" step collapses into reading `syllabus.md`, and the minimal tree is the dependency path from what the ledger shows to the objectives the syllabus weights.
+
+**Doing is a separate job.** Probing, teaching and quizzing all work through questions. A question asks for one answer and then it is over. In real work the learner chooses a move, sees what happens and tries again. Some ideas are understood only that way. An exercise also differs in practice: it can span sessions, it needs somewhere to run, and it may need tearing down. So it has its own command and its own saved progress.
+
+**A check plays the part of a question.** It is written before the attempt, like an answer key. It tests a result, not a method, so a sound solution the agent didn't expect still passes. It is proven first: it must fail on the starting files and pass on a real solution, or the learner is told it is unproven. Where a result can't be run, such as a letter, a rubric fixed in advance does the job. A failed check isn't a miss, because trying things is the work. What counts is what the attempt shows about an objective. Hints and teaching follow the same rules as in `/quiz` and `/drill`.
+
+**Passing isn't enough.** A solution can pass by luck, by copying a pattern, or for a reason the learner has wrong. So the learner also explains why it works and predicts what one change would do. Without that, no row is promoted, and the gap goes to the drill queue. Each objective is judged on its own evidence. An exercise never sets `solid`. That still takes a fresh question in a later `/quiz`.
 
 An **interview track** (`Kind: interview` in `guidelines.md`) is the same loop aimed at one interview. Its source is a job description, frozen to a snapshot at intake so the target can't move. The learner's own context (recruiter notes, team, format) sits beside it. The deadline is real, so intake asks once for the interview time and prep hours. That is the only exception to "never ask for a date".
 
@@ -69,7 +76,8 @@ Learner state and books stay private. Everything under `data/` is gitignored, an
 | Bracketing probe, floor and ceiling, no teaching | `/probe` |
 | Syllabus-weighted selection, full vs practice, honest verdicts, hint ladder, fresh-surface retests | `/quiz` |
 | Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
+| Hands-on exercises: proven checks, learner-written solution, explanation, evidence per objective | `/sandbox` |
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Attaching a book to an existing track, page citations on objectives | `/source-add` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input, interview, book) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book) | `docs/rules/` |

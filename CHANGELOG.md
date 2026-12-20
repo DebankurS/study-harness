@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Hands-on exercises
+- **`/sandbox <track> [objective-id]`:** a guided exercise for any subject where the result can be checked. The agent suggests two or three, prepares the starting files and proves the checks (or writes a rubric). The learner solves it, then explains why it works and predicts the effect of one change. Hints follow the `/quiz` ladder and teaching follows `/drill`. The agent never writes the solution before a surrender.
+- **Evidence:** each objective is judged separately. Passing checks without an explanation promotes nothing, and an exercise never sets `solid`. An abandoned exercise isn't graded, beyond gaps it already showed.
+- **Saved progress:** each exercise lives in `data/<track>/sandbox/<exercise>/`, one open at a time, and resumes from files alone. `/probe`, `/quiz`, `/drill` and `/refresh` keep its line in `state.md`. `/quiz` practice skips its objectives unless the learner asks for them.
+- **Environments and cost:** what the learner lacks is stated before setup. Nothing paid is created without an estimate from current pricing and a yes, and the learner creates it. Pausing or closing stops or removes paid resources unless the learner keeps them. Anything still billing shows as `PAID RUNNING` on the track's next action, which `scripts/status.sh` prints. Rules live in the new on-demand `docs/rules/paid-resources.md`.
+- **Readiness:** a track whose Target is something to build or operate also needs one whole-target exercise, solved without teaching or heavy hints, and explained. It is an `S` row in `assessments.md` and never counts as a full assessment. Other tracks keep their verdict rules.
+- **Other commands and track kinds:** `/quiz`, `/drill` and `/status` can recommend `/sandbox`. On interview tracks it is off in Cram mode, and only mock rounds count towards Done. On book tracks exercises draw on the cited pages.
+- `make check` asserts the playbook's sections, its pointers to other rules, the open-exercise rules in the other playbooks, and that `S` rows aren't counted as full assessments. It also checks that `status.sh` prints a `PAID RUNNING` ending.
+
 ### Guardrails
 - **Privacy guard:** `scripts/privacy.sh` scans the git index and fails if it holds anything under `data/`, `AGENTS.local.md`/`CLAUDE.local.md`, `.claude/settings.local.json`, `.env*`, `.privacy-patterns` or a book file (`.pdf`, `.epub`, `.mobi`, `.azw*`), an email address outside a small allowlist, or a string from the learner's gitignored `.privacy-patterns`. It prints `file:line` only, never the matched text. `make check` and CI run it and smoke-test it; `make hooks` installs it as a pre-commit hook.
 - `make check` now fails when a `docs/rules/` file is missing from the `AGENTS.md` on-demand rules table or from `CONTRIBUTING.md`, and when a script carries a comment (the existing ones are removed). It warns, without failing, when a rule file over 60 lines is read whole by a playbook; naming the `## ` sections to read silences it.
