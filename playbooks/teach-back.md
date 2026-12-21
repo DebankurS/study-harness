@@ -19,12 +19,12 @@ Never show or mention either file. After a context compaction, read both before 
 - To pick a topic, read the ledger table and the syllabus weights. Then only the syllabus, ledger and notes slices for that objective, and for a `deep` row its section of `data/shared/concepts.md`.
 
 ## 2. Resume or pick
-**`.teach-back/` is already there.** Deal with it first, whatever ID was given.
+**`.teach-back/` is already there.** Deal with it first.
 - `Stage: closing` with a full row under `## Result`: the write-back was interrupted. Finish section 8 from its step 2, send the debrief, and stop. If `key.md` is gone, take the correct ideas from the sources.
 - Either file is missing, or has no text under its last heading (`## Opening`, `## Open thread`; a `Check:` line alone isn't text): it can't be continued or graded. Say so, delete the folder, and pick as below.
 - The objective's ledger row is gone: the same.
 - Otherwise, first see whether another command has taught or tested the row since. It has if the ledger row differs from `Row at start:`, or an entry in `log.md` below line `Log at start:` names the objective, its area or `mixed`. If so, in this order:
-  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, the twin and edge cases that are `open`, `confused`, `failed` or `unclear` to `not put`, and beliefs that are `accepted` to `open`. Give these, and any belief already `open`, tries 0 and no other notes but `used:`, and set `Stage: talking`. In the same write, copy each line you reset that the learner had answered into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. If the open thread is the three choices, replace it with a new question on that part;
+  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, the twin and edge cases that are `open`, `confused`, `failed` or `unclear` to `not put`, and beliefs that are `accepted` to `open`. Give these, and any belief already `open`, tries 0 and no other notes but `used:`, and set `Stage: talking`. In the same write, add each line you reset that the learner had answered to `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the open thread is the three choices, replace it with a new question on that part;
   - if the row notes a `source changed` date, verify the key again;
   - in `key.md`, in one write, set `Raises: no, changed since the start`, keeping any `gave away`, and set `Row at start:` and `Log at start:` to the current row and line count.
 - Then say, out of role, which topic was left unfinished, and offer to continue or to have the debrief on what was covered. Don't say how any of it went. To continue, repeat in one line that you are the student and how to end, then ask the question under `## Open thread` again, without its `Check:` line. If a line says `choices`, that thread is the three choices: offer them again, out of role. If it is a check or offer to go on, ask the question held back with it instead, also without its check. For the debrief, go to section 7. If they want neither, leave the folder and stop.
@@ -38,7 +38,7 @@ If none is left, recommend `/probe <track>` when most rows are `unseen` and the 
 **When the learner names one:**
 - `unseen`: decline. Recommend `/probe <track>` or `/drill <track> <id>`, and stop.
 - Taught or debriefed today: say it is too fresh to count as recall, and suggest another. If they insist, run it as practice with `Raises: no, taught today`.
-- On the `- sandbox open:` line: say once that if the debrief gives its idea away, the exercise no longer counts as unaided for it. If they still want it, go on.
+- On the `- sandbox open:` line: say once that if the debrief gives its idea away, the exercise no longer counts as unaided for it.
 
 If they ask for another topic after the opening message, replace both files, as long as they have explained nothing yet. First do what **Nothing to grade** in section 8 says about what the student already said, and put it at the top of the new first message. If they have explained something, debrief this one first.
 
@@ -73,7 +73,7 @@ Write `key.md` before the first message:
 <the student's opening problem>
 ```
 
-- **Points:** 3 to 6 essential ones, exactly one of them the main idea, each with its reason. Each holds one idea: if it has an "and", a semicolon or two halves, make it two points. An example isn't part of a point. Leave out what a good explanation could skip.
+- **Points:** 3 to 6 essential ones, exactly one of them the main idea, each with its reason. Each holds one idea: if it has an "and", a semicolon or two halves, make it two points. An example isn't part of a point.
 - **Twin:** what the topic is most often confused with. Look in the ledger row and "Known traps" first.
 - **Edge cases:** 2 to 4, ordinary ones first, with the points each bears on in brackets.
 - **Follow-ups:** for each point, four questions for when the learner is stuck, all of the form `happens` (section 4): `broad`, `case`, `simpler` (a smaller case of the same thing) and `return` (a new situation, kept for coming back to it). None voices a wrong belief. `needs` is what they must still work out and say to earn the point, reason included.
@@ -116,7 +116,7 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 **A reply** is one to three short sentences with one question, and reads well aloud: no lists, tables, code or symbols. It can start with "I don't follow", or say back what the learner said, right or wrong, always as their claim ("so you're saying ..."). It never says what is right or wrong, not even "exactly" or "that makes sense". Accept a clear point by moving on.
 
 **Question forms.** A question that touches a part that hasn't landed (prepared ones, edge cases and the twin included) has one of these forms:
-- `happens`: a situation that states no result, then only "what happens?", "what would you expect?" or "what would you do?", with nothing added that says where to look.
+- `happens`: a situation that states no result, then only "what happens?", "what would you expect?" or "what would you do?", with nothing added that says where to look. Never connect a case back to the topic: ask what the learner makes of it, or go on.
 - `why`: "why?" or "what do you mean?" about something the learner said, with nothing added to their words. Never twice about the same answer; a new right result given without its reason can get one more.
 - `clash`: two things the learner said that can't both be true, or one and a wrong belief from the key about it, quoted, then only "how do those fit together?".
 - `compare`, for the twin only: "how does that compare with ...?".
@@ -137,17 +137,17 @@ No yes/no, either/or, "how can/could/would ...", "why not", "why couldn't ..." o
 | `unclear` | Turned on words the transcription garbled, and still does |
 | `not reached` | None of the above: nothing aimed at it has been answered, or the learner stopped instead of replying |
 
-- An **open question** would be asked whatever the learner had said ("how does that work?"). It is aimed at no point, unless it is about what a single point covers. A **follow-up** is asked because something in the last answer was vague, bare or wrong, and is aimed at that point.
+- An **open question** would be asked whatever the learner had said ("how does that work?"). It is aimed at no point, unless it is about what a single point covers. A **follow-up** is aimed at a point the last answer left vague, bare or wrong.
 - "I don't know" or a wrong answer to an open question, the opening included, counts as a try at the main idea if that is still `not reached`. It becomes `missing`, or `wrong` if the answer contradicts it and wasn't a guess. From then on it can only become `asked`, never `own`.
-- For each point with a mark, quote the learner twice, giving the point and giving the reason: `- P2: asked · tries 1 · point "only one of them reads it" · reason "or they'd do it twice"`. Without a quote for the reason it is `bare`. A right point with a wrong reason is `wrong`, or `bare` if that reason was a guess. An answer picked from options the student offered earns nothing.
+- For each point with a mark, quote the learner twice, giving the point and giving the reason: `- P2: asked · tries 1 · point "only one of them reads it" · reason "or they'd do it twice"`. Without a quote for the reason, or if you have to stretch one, it is `bare`: a saying, or the point said again, isn't a reason. A right point with a wrong reason is `wrong`, or `bare` if that reason was a guess. An answer picked from options the student offered earns nothing.
 - The twin is `not put`, `open`, `separated` (told apart, with the reason) or `confused` (still mixed up after a follow-up).
 - An edge case is `not put`, `open`, `held` (right result, with the reason, first time), `refined` (the same, after a follow-up) or `failed` (still a wrong result after a follow-up). If the learner backs a failed one with a wrong rule ("hard links always stay together") and not just a misstep in working the case out, add `belief: <the wrong rule>`. If the learner can't answer one, that makes `missing` only a point the answer can't be reached without, unless the point was already stated or is `unclear`. The reply is a try for that point too, and it takes on the edge case's `left`, `choices`, `retry` or `dropped`.
 - A wrong belief is `not put`, `open`, `rejected` or `accepted` (the learner agreed and hasn't taken it back).
-- The twin and an edge case can also be `unclear`. A twin, edge case or belief that the learner raises or settles before you put it counts as put, with the mark it earned. A wrong belief they state themselves goes on the point it contradicts. If there is none, keep it on an `- Other:` line: the debrief corrects it, and it changes nothing else. A belief rejected before you voiced it is noted `not voiced`.
+- The twin and an edge case can also be `unclear`. A twin, edge case or belief that the learner raises or settles before you put it counts as put, with the mark it earned. Tries on it start at the first follow-up. A wrong belief they state themselves goes on the point it contradicts. If there is none, keep it on an `- Other:` line: the debrief corrects it, and it changes nothing else. A belief rejected before you voiced it is noted `not voiced`.
 - Add `followed up` to a `bare` line once the learner has answered a follow-up on it.
 - Add `insisted` to a line when the learner repeats something wrong, other than a guess, after a follow-up on it. Remove it if they take it back.
 
-**Tries.** A try is a reply to a question aimed at a point, the twin, an edge case or a belief that gets it no further. Progress means something right, in the learner's own words, that they hadn't said before; it isn't a try. Reciting a definition isn't progress. Change the angle after each try, in the order of the follow-ups, for the twin and edge cases too. Never repeat a question, or ask one the learner couldn't tell from an earlier one.
+**Tries.** A try is a reply to a question aimed at a point, the twin, an edge case or a belief that gets it no further. Progress means something right, in the learner's own words, that they hadn't said before; it isn't a try. Reciting a definition isn't progress. Change the angle after each try, in the order of the follow-ups, for the twin and edge cases too. Never ask a question the learner couldn't tell from an earlier one.
 
 **A part lands** when a point is `own` or `asked`, the twin `separated`, an edge case `held` or `refined`, or a belief `rejected`. In section 6, a point lands when it comes off `to come`.
 
@@ -166,7 +166,7 @@ No yes/no, either/or, "how can/could/would ...", "why not", "why couldn't ..." o
 - **asks what you meant, or about the situation ("how many servers do you have?"):** answer in one sentence that decides no point, then ask on. This isn't a try.
 - **breaks off mid-sentence:** this isn't a try.
 - **garbles a word a point turns on:** follow `## Open explanations`. Mark it `unclear` and add `if clear: <mark>`, the mark a clear go would have earned (a main idea in reply to the opening: `own`). A point that is already `own` or `asked` keeps its mark. Add `asked again` once you have asked for the word, and change it to `scrambled` once you have suggested typing it. If that doesn't help, move on. None of this is a try. When the point does come through with its reason, then or later, give it the `if clear:` mark.
-- **says they're done:** go to section 7, whatever the wording. If you can't tell, ask whether they want to stop.
+- **says they're done:** go to section 7. If you can't tell, ask whether they want to stop.
 
 ## 5. Edge cases
 A pushback takes what the learner just said to a case where it might stop working: a limit or extreme, nothing there or only one, something failing midway, two things at once, an exception.
@@ -187,7 +187,7 @@ Set `Stage: retelling` and `Retelling: to come: <every point ID that isn't uncle
 Then go to section 7.
 
 ## 7. Debrief
-Decide the result (section 8), write the debrief, do the write-back, then send the debrief as the turn's one message.
+Decide the result (section 8), write the debrief, do the write-back, then send the debrief as one message.
 
 Out of role and in plain words: no layer names, marks or IDs, except in a command or the verdict line. Don't describe the ledger row. In this order:
 1. The overall result in one line.
