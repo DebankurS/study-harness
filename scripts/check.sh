@@ -106,7 +106,7 @@ grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
 grep 'docs/rules/interview.md' playbooks/sandbox.md | grep -qF '`## Sandbox (/sandbox)`' || err "playbooks/sandbox.md does not point at the '## Sandbox (/sandbox)' section of docs/rules/interview.md"
 grep -qxF '## Open exercise lines' AGENTS.md || err "AGENTS.md lost its '## Open exercise lines' section"
-for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/refresh.md docs/rules/interview.md; do
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/teach-back.md playbooks/refresh.md docs/rules/interview.md; do
   grep 'AGENTS.md' "$p" | grep -qF '`## Open exercise lines`' || err "$p does not point at '## Open exercise lines' in AGENTS.md"
 done
 for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
@@ -134,6 +134,27 @@ AGENTS.md|the whole message is `What made you pick that?`
 docs/rules/question-bank.md|never one marked `cued`
 templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
 EOF
+teach_back_sections='1. Load context
+2. Resume or pick
+3. Fix the key
+4. The student
+5. Edge cases
+6. Tell it once more
+7. Debrief
+8. Grade and write back
+Prohibitions'
+[ -f playbooks/teach-back.md ] || err "missing playbooks/teach-back.md"
+echo "$teach_back_sections" | while IFS= read -r h; do
+  grep -qxF "## $h" playbooks/teach-back.md 2>/dev/null || echo "FAIL: playbooks/teach-back.md lost its '## $h' section"
+done | grep . && fail=1
+for m in own asked bare missing wrong unclear 'not reached'; do
+  grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
+done
+grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
+grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md turn format does not cover /teach-back"
+sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"
+echo "$open_lines" | grep -qF '`/teach-back`' || err "AGENTS.md '## Open exercise lines' does not cover the /teach-back debrief"
+grep '^## Quick check' docs/rules/freshness.md | grep -qF '`/teach-back`' || err "docs/rules/freshness.md does not run the quick check for /teach-back"
 book_sections='Ingest and index
 Book syllabus
 Tiering

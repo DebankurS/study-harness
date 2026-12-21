@@ -178,6 +178,7 @@ Then just ask. For example:
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
 | `/quiz <track> mixed full` | [`quiz.md`](playbooks/quiz.md) | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
 | `/sandbox <track> [objective-id]` | [`sandbox.md`](playbooks/sandbox.md) | A hands-on exercise. The agent sets up the workspace and the checks, you solve the problem and explain why it works. Can span sessions. |
+| `/teach-back <track> [objective-id]` | [`teach-back.md`](playbooks/teach-back.md) | You teach, the agent plays a student with a problem. It pushes back with edge cases until your explanation holds up, then gives an honest debrief. |
 | `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table (ordered by `data/plan.md`). |
 | `/refresh <track>` | [`refresh.md`](playbooks/refresh.md) | Re-checks the syllabus source and references, and updates files if anything changed. Auto-runs on anchored source changes. |
 
