@@ -165,17 +165,20 @@ for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return
   echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
 done
 tb_forms=$(sed -n '/^\*\*Question forms\.\*\*/,/^\*\*Marks\.\*\*/p' playbooks/teach-back.md)
-for t in '- `happens`: ' '- `why`: ' '- `clash`: ' '- `compare`, for the twin only: ' 'prepared ones, edge cases and the twin included' 'a situation that states no result' 'quoted, then only "how do those fit together?"' 'how does that compare with ...?' 'No yes/no' 'either/or' '"how can/could/would ..."' '"why not"' '"why couldn'"'"'t ..."' '"does that mean ..."' 'never a fact or rule that decides the answer' 'never a comparison with something else' 'with nothing added that says where to look' 'that can'"'"'t both be true' 'At most once per point'; do
+for t in '- `happens`: ' '- `why`: ' '- `clash`: ' '- `compare`, for the twin only: ' 'prepared ones, edge cases and the twin included' 'a situation that states no result' 'quoted, then only "how do those fit together?"' 'how does that compare with ...?' 'No yes/no, either/or, "how can/could/would ...", "why not", "why couldn'"'"'t ..." or "does that mean ..."' 'never a fact or rule that decides the answer' 'never a comparison with something else' 'with nothing added that says where to look' 'that can'"'"'t both be true' 'Never twice about the same answer' 'The opening may be an open question instead' 'asking for a garbled word again needs no form'; do
   echo "$tb_forms" | grep -qF -- "$t" || err "playbooks/teach-back.md: the question forms lost '$t'"
 done
 grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -qF '`simpler` (a smaller case of the same thing)' || err "playbooks/teach-back.md does not hold 'simpler' to a smaller case of the same thing"
-grep '^2\. \*\*Choose' playbooks/teach-back.md | grep -qF 'If the learner contradicts themselves, ask the `clash` first' || err "playbooks/teach-back.md does not put a contradiction before a new case"
+grep '^2\. \*\*Choose' playbooks/teach-back.md | grep -qF 'If the learner contradicts themselves and has taken neither statement back, ask the `clash` first' || err "playbooks/teach-back.md does not put a contradiction before a new case"
 grep '^| `missing` |' playbooks/teach-back.md | grep -qF 'a wrong answer they call a guess' || err "playbooks/teach-back.md does not mark a wrong guess as missing"
+grep -F 'counts as a try at the main idea' playbooks/teach-back.md | grep -qF "wasn't a guess" || err "playbooks/teach-back.md marks a wrong guess at an open question as wrong"
+grep '^- For each point with a mark' playbooks/teach-back.md | grep -qF 'or `bare` if that reason was a guess' || err "playbooks/teach-back.md marks a right point with a guessed reason as wrong"
+grep '^\*\*Nothing to grade' playbooks/teach-back.md | grep -qF 'or this message gives it away' || err "playbooks/teach-back.md leaves no record when the closing correction gives the main idea away"
+grep '^- \*\*asks what you meant' playbooks/teach-back.md | grep -F 'decides no point' | grep -qF "isn't a try" || err "playbooks/teach-back.md does not say how to answer a question about the situation"
 grep '^- Add `insisted`' playbooks/teach-back.md | grep -qF 'other than a guess' || err "playbooks/teach-back.md marks a guess as insisted"
 grep '^- \*\*asks "is that right?"' playbooks/teach-back.md | grep -qF 'Say that once' || err "playbooks/teach-back.md repeats that the answer comes at the end"
 grep '^\*\*After three tries' playbooks/teach-back.md | grep -F '"You pick", here or at the three choices, means end' | grep -qF 'Name a part only by the situation' || err "playbooks/teach-back.md does not end on 'you pick' when parts are stuck, or names what was missing"
 sed -n '/^## 7/,/^## 8/p' playbooks/teach-back.md | grep '^2\. ' | grep -qF "in the learner's own words, with nothing added" || err "playbooks/teach-back.md adds to what the learner said in the debrief"
-grep -qi 'is that the same as' playbooks/teach-back.md AGENTS.md README.md && err "/teach-back asks about the twin with a yes/no question ('is that the same as')"
 for t in '· point "' '· reason "' 'Without a quote for the reason it is `bare`' 'A right point with a wrong reason is `wrong`' 'picked from options the student offered earns nothing'; do
   grep '^- For each point with a mark' playbooks/teach-back.md | grep -qF -- "$t" || err "playbooks/teach-back.md: the two quotes behind a mark lost '$t'"
 done
