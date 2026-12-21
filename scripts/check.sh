@@ -150,9 +150,21 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced' 'as a question ("is that the same as'; do
+for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced' 'as a question ("is that the same as'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
+tb_key=$(sed -n '/^## Follow-ups$/,/^## Opening$/p' playbooks/teach-back.md 2>/dev/null)
+echo "$tb_key" | grep -qxF '## Opening' || err "playbooks/teach-back.md: key.md has no '## Follow-ups' before '## Opening'"
+for t in broad case simpler return; do
+  echo "$tb_key" | grep "^- P1 $t: " | grep -qF 'needs: ' || err "playbooks/teach-back.md: key.md has no '$t' follow-up with what it needs from the learner"
+done
+grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'only a yes' | grep -qF 'rewrite the question' || err "playbooks/teach-back.md does not rewrite a prepared follow-up that needs only a yes"
+sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line in its open thread"
+tb_check=$(grep '^3\. \*\*Draft and check' playbooks/teach-back.md)
+for t in '`Check:`' 'its next unused follow-up' 'only a yes' 'the last answer left' 'rewrite the reply and check it again'; do
+  echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
+done
+grep -F 'no `## Follow-ups`' playbooks/teach-back.md | grep -qF 'It still resumes' || err "playbooks/teach-back.md does not resume an older key.md without follow-ups"
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md turn format does not cover /teach-back"
 sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"

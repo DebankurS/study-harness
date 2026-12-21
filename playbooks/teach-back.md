@@ -24,10 +24,10 @@ Never show or mention either file. After a context compaction, read both before 
 - Either file is missing, or has no text under its last heading (`## Opening`, `## Open thread`): it can't be continued or graded. Say so, delete the folder, and pick as below.
 - The objective's ledger row is gone: say so, delete the folder, and pick as below.
 - Otherwise, first see whether another command has taught or tested the row since. It has if the ledger row differs from `Row at start:`, or an entry in `log.md` below line `Log at start:` names the objective, its area or `mixed`. If so, in this order:
-  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, the twin and edge cases that are `open`, `confused`, `failed` or `unclear` to `not put`, and beliefs that are `accepted` to `open`. Give these, and any belief already `open`, tries 0 and no other notes, and set `Stage: talking`. In the same write, copy each line you reset that the learner had answered into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. Only what the learner says from now on can count against the row. If the open thread is the three choices, replace it with a new question on that part;
+  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, the twin and edge cases that are `open`, `confused`, `failed` or `unclear` to `not put`, and beliefs that are `accepted` to `open`. Give these, and any belief already `open`, tries 0 and no other notes but `used:`, and set `Stage: talking`. In the same write, copy each line you reset that the learner had answered into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. Only what the learner says from now on can count against the row. If the open thread is the three choices, replace it with a new question on that part;
   - if the row notes a `source changed` date, verify the key again;
   - in `key.md`, in one write, set `Raises: no, changed since the start`, keeping any `gave away`, and set `Row at start:` and `Log at start:` to the current row and line count.
-- Then say, out of role, which topic was left unfinished, and offer to continue or to have the debrief on what was covered. Don't say how any of it went. To continue, repeat in one line that you are the student and how to end, then ask the question under `## Open thread` again. If a line says `choices`, that thread is the three choices: offer them again, out of role. If it is the check on going on, ask the question held back with it instead. For the debrief, go to section 7. If they want neither, leave the folder and stop. If they named another ID, start it only after this one is closed.
+- Then say, out of role, which topic was left unfinished, and offer to continue or to have the debrief on what was covered. Don't say how any of it went. To continue, repeat in one line that you are the student and how to end, then ask the question under `## Open thread` again, without its `Check:` line. An older folder may have no `## Follow-ups` or no `Check:`. It still resumes: first add them for the points that haven't landed. If a line says `choices`, that thread is the three choices: offer them again, out of role. If it is the check on going on, ask the question held back with it instead. For the debrief, go to section 7. If they want neither, leave the folder and stop. If they named another ID, start it only after this one is closed.
 
 **Pick the objective.** Use the one given. With no ID, take `holding` rows first, `deep` ones before others, then highest area weight, then oldest `last`. With no `holding` row left, use `shaky` in the same order, then `solid`. Skip:
 - rows on the `- sandbox open:` line of `state.md`;
@@ -61,6 +61,12 @@ Write `key.md` before the first message:
 - <its name>: <what separates the two, and why> · verified: <source>
 ## Edge cases
 - E1 (P1, P3): <situation> → <what happens> · because <reason> · verified: <source>
+## Follow-ups
+- P1 broad: <question> · needs: <what the learner must still work out and say>
+- P1 case: <question> · needs: ...
+- P1 simpler: <question> · needs: ...
+- P1 return: <question> · needs: ...
+- P2 broad: ...
 ## Wrong beliefs
 - W1: <what the student will say> · truth: <correction> · verified: <source>
 ## Opening
@@ -70,6 +76,7 @@ Write `key.md` before the first message:
 - **Points:** 3 to 6 essential ones, exactly one of them the main idea, each with its reason. Each holds one idea: split one that needs an "and". An example isn't part of a point. Leave out what the learner could skip and still explain the topic well.
 - **Twin:** the near twin the topic is most often confused with. Look in the ledger row and "Known traps" first.
 - **Edge cases:** 2 to 4, ordinary ones first, with the points each bears on in brackets.
+- **Follow-ups:** for each point, four questions for when the learner is stuck: `broad`, `case` (a concrete case), `simpler` (a simpler one) and `return` (a new situation, for coming back to it). `needs` is what they must still work out and say to earn the point, reason included. If that is nothing, or only a yes or the last answer left, rewrite the question. "Do the extra ones sit idle?" needs a yes; "What are all five doing?" needs the answer.
 - **Wrong beliefs:** none to two. If the opening problem or a question carries a wrong idea, it is one of them and goes here too.
 - **Topic and words:** the syllabus line may state a point, so name the topic without one. The words are that name, the objective's prerequisites and the twin's name. If the twin's name would give a point away, write `describe it: <description>` instead.
 - **Opening:** a concrete problem the student can't solve without the main idea. It must not contain or hint at any point.
@@ -87,7 +94,8 @@ Then write `answers.md`, with the opening as its open thread. A belief the openi
 - W1: not put · tries 0
 - Retelling: not asked
 ## Open thread
-<open, or the IDs it bears on>: <the student's last message, word for word>
+Check: <P2 needs: what the learner must still work out and say · E1 needs: ..., or open, or none>
+<the student's last message, word for word>
 ```
 
 **The first message** is short. Out of role: the source check, but nothing about it if it was skipped; the topic and, if you picked it, that they can ask for another; that you are now a student; that talking it through is fine; that saying "I'm done" ends it. Then, in role, the opening problem.
@@ -98,8 +106,9 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 **Every turn, in this order:**
 1. **Read** the reply for meaning, per `docs/rules/voice-input.md` (`## Open explanations`). Credit every point it covers, whichever one you asked about. A sound explanation by another route counts. If a mark or your reply depends on a claim the key doesn't cover, verify it first.
 2. **Choose** the next question. If this is student turn 10, 20 and so on, ask only whether to go on or stop there, and hold back the question you would have asked. There is no turn limit. Otherwise a weak explanation comes first: vague, without a reason, in textbook wording, or against something said earlier. Then an edge case on what was just said, the twin, or a situation where an uncovered point matters.
-3. **Draft and check** the reply against the key. It must not state, hint at or confirm a point that isn't `own` or `asked` yet. No situation or question may already contain the point or its reason, even as something to agree with, and saying something back must add nothing to it. It must not use a technical term outside `Words:` that the learner hasn't used. It must not take something false for granted, such as a setup that can't exist, unless that is a wrong belief from the key. If the learner could earn a point by saying "yes", by handing your words back or by giving the only answer left, rewrite it.
-4. **Write `answers.md` again as a whole file.** Never edit it in place, with `sed` or any other tool, and send only after the write has succeeded. It holds the marks, tries, the learner's words, the turn count, and the drafted reply as the open thread, with the question held back if there is one.
+3. **Draft and check** the reply. If the learner is stuck on a point, or you turn to one not covered yet, use its next unused follow-up from `key.md`, worded to fit what they said, and note it on the point's line (`used: broad, case`). Make up another only when none fits. Then write the `Check:` line: for each part that hasn't landed and that any sentence of the reply touches, what the learner must still work out and say, which is what the key holds less what they have said. If that is nothing, or only a yes, your own words handed back or the last answer left, rewrite the reply and check it again. If it touches no such part, write `open` for an open question and `none` for anything else.
+   No sentence in the reply may contain a point that hasn't landed, or its reason, even as something to agree with, and saying something back must add nothing to it. It must not use a technical term outside `Words:` that the learner hasn't used, or take something false for granted, such as a setup that can't exist, unless that is a wrong belief from the key.
+4. **Write `answers.md` again as a whole file.** Never edit it in place, with `sed` or any other tool, and send only after the write has succeeded. It holds the marks, tries, the learner's words, the turn count, and the open thread: the check, then the reply. A question held back goes there too, with its own check.
 5. **Send only the student's reply**, in the turn format from `AGENTS.md`.
 
 **If a message already sent gave a point or its reason away,** set `Raises: no, gave away <id>` in `key.md` as soon as you notice, keeping any other reason there. Say so plainly in the debrief. Gaps still count and nothing is raised, but it is never held against the learner: just agreeing with it changes no mark and isn't a try.
@@ -135,12 +144,12 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 - Add `followed up` to a `bare` line once the learner has answered a follow-up on it.
 - Add `insisted` to a line when the learner repeats something wrong after a follow-up on it. Remove it if they take it back.
 
-**Tries.** A try is a reply to a question aimed at a point, the twin, an edge case or a belief that gets it no further. Progress means something right, in the learner's own words, that they hadn't said before; it isn't a try, and leaves the count as it is. Reciting a definition isn't progress. Change the angle after each try: ask for more, then give a concrete version, then a simpler one. Never repeat a question.
+**Tries.** A try is a reply to a question aimed at a point, the twin, an edge case or a belief that gets it no further. Progress means something right, in the learner's own words, that they hadn't said before; it isn't a try, and leaves the count as it is. Reciting a definition isn't progress. Change the angle after each try, in the order of the follow-ups, for the twin and edge cases too. Never repeat a question.
 
 **A part lands** when a point is `own` or `asked`, the twin `separated`, an edge case `held` or `refined`, or a belief `rejected`. In section 6, a point lands when it comes off `to come`.
 
 **After three tries,** add `left` to the line and go on to another part. `left` means a return is still owed.
-- **The return** is one question, later, from a new situation. If there is nothing else to talk about, ask it at once. Only a reply that would count as an answer uses it up, not a garbled word or a question about what you meant.
+- **The return** is one question, later: the point's `return`, or for another part a new situation. If there is nothing else to talk about, ask it at once. Only a reply that would count as an answer uses it up, not a garbled word or a question about what you meant.
 - If the part lands, then or unprompted, remove `left` and carry on as normal.
 - If it doesn't land on that one reply, replace `left` with `choices`, step out of role and offer three choices, saved as the open thread. Name the part by the situation you asked about, never by what was missing:
   - **Try again:** replace `choices` with `retry` and set tries to 0. After three more tries, offer the choices again without another return. Remove `retry` if it lands.
@@ -159,7 +168,7 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 ## 5. Edge cases
 A pushback takes what the learner just said to a case where it might stop working, and asks what happens.
 
-The kinds: a limit or extreme, nothing there or only one, something failing midway, two things at once, an exception to the rule.
+The kinds: a limit or extreme, nothing there or only one, something failing midway, two things at once, an exception.
 
 - **Real cases only.** Take them from the key. A new one is verified and added to `key.md` before it is asked. It must matter to the objective.
 - **One at a time,** each following from something the learner said.
