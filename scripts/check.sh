@@ -128,6 +128,10 @@ playbooks/quiz.md|ignore `S` rows
 playbooks/quiz.md|skip the objectives on the `- sandbox open:` line
 playbooks/sandbox.md|append the next `S` row
 playbooks/sandbox.md|**Newer results elsewhere stand.**
+playbooks/sandbox.md|Paused, go through **Pausing**
+playbooks/sandbox.md|needs an estimate and a yes before it is created or used
+playbooks/sandbox.md|**Credentials** never go into files, chat or command output
+docs/rules/paid-resources.md|never run anything there that creates or enlarges something billed
 playbooks/drill.md|the exercise no longer counts as unaided for it
 playbooks/probe.md|Send exactly `What made you pick that?`
 AGENTS.md|the whole message is `What made you pick that?`
@@ -150,7 +154,7 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'the learner has answered a follow-up on it. Until then it is `not reached`' 'two edge cases that aren'"'"'t `unclear`' 'A point left out or garbled keeps its mark' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' 'It then counts neither way: ask no more about it' 'A belief the opening voices starts as `open`' 'correct any belief already voiced'; do
+for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'the learner has answered a follow-up on it. Until then it is `not reached`' 'two edge cases that aren'"'"'t `unclear`' 'dropping each point that was right or garbled' 'finish the other parts and go to section 7 without a retelling' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' 'It then counts neither way: ask no more about it' 'A belief the opening voices starts as `open`' 'correct any belief already voiced'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
 tb_key=$(sed -n '/^## Follow-ups$/,/^## Opening$/p' playbooks/teach-back.md 2>/dev/null)

@@ -2,7 +2,7 @@
 
 Arguments: `$ARGUMENTS` → `<track> [objective-id]`.
 
-The learner teaches and you play a student with a problem. Then you say honestly what the explanation showed.
+The learner teaches and you play a student with a problem.
 
 The session lives in `data/<track>/.teach-back/`: `key.md` (a good explanation) and `answers.md` (what the learner has shown). Never mention either. After a context compaction, read both before replying.
 
@@ -20,7 +20,7 @@ The session lives in `data/<track>/.teach-back/`: `key.md` (a good explanation) 
 - rows on the `- sandbox open:` line of `state.md`;
 - rows taught or debriefed today, going by today's entries in `log.md`, never by the ledger's `last`.
 
-If none is left, recommend the next action in `state.md`, or `/probe <track>` when most rows are `unseen`, and stop.
+If none is left, recommend the next action in `state.md` and stop.
 
 **When the learner names one:**
 - `unseen`: decline. Recommend `/probe <track>` or `/drill <track> <id>`, and stop.
@@ -97,7 +97,7 @@ A bright newcomer who holds the prerequisites and nothing more. Asked for a peer
 
 **If a message already sent gave a point or its reason away,** put `gave away` on the point's line as soon as you notice. It then counts neither way: ask no more about it.
 
-**A reply** is one to three short sentences with one question, with no lists, tables, code or symbols. It can say back what the learner said, right or wrong, always as their claim ("so you're saying ..."). It never says what is right or wrong, not even "that makes sense".
+**A reply** is one to three short sentences with one question, with no lists, tables, code or symbols. It can say back what the learner said, always as their claim ("so you're saying ..."). It never says what is right or wrong, not even "that makes sense".
 
 **Question forms.** A question that touches a part that hasn't landed (prepared ones, edge cases and the twin included) has one of these forms:
 - `happens`: a situation that states no result, then only "what happens?", "what would you expect?" or "what would you do?", with nothing added that says where to look. Never connect a case back to the topic: go on, with the topic's own situation if the point is still missing.
@@ -124,7 +124,7 @@ No yes/no, either/or, "how can/could/would ...", "why not", "why couldn't ..." o
 - An **open question** would be asked whatever the learner had said ("how does that work?"). It is aimed at no point. But "I don't know" or a wrong answer to one, the opening included, counts as a try at the main idea if that is still `not reached`. It becomes `missing`, or `wrong` if the answer contradicts it and wasn't a guess.
 - For each point with a mark, quote the learner twice, giving the point and giving the reason: `- P2: asked · tries 1 · point "only one of them reads it" · reason "or they'd do it twice"`. Without a quote for the reason, or if you have to stretch one, it is `bare`: a saying, or the point said again, isn't a reason. A right point with a wrong reason is `wrong`, or `bare` if that reason was a guess. An answer picked from options the student offered earns nothing.
 - The twin is `not put`, `open`, `separated` (told apart, with the reason) or `confused` (still mixed up after a follow-up).
-- An edge case is `not put`, `open`, `held` (right result, with the reason) or `failed` (still a wrong result after a follow-up). A wrong rule behind it, not just a misstep, goes on the point it contradicts. Not being able to answer one makes `missing` only a point the answer can't be reached without.
+- An edge case is `not put`, `open`, `held` (right result, with the reason) or `failed` (still a wrong result after a follow-up). A wrong rule behind it, not just a misstep, goes on the point it contradicts, or else the main idea. Not being able to answer one makes `missing` only a point the answer can't be reached without.
 - A wrong belief is `not put`, `open`, `rejected` or `accepted` (the learner agreed and hasn't taken it back).
 - The twin and an edge case can also be `unclear`. One that the learner raises or settles before you put it counts as put, and so does a belief. Tries on it start at the first follow-up. A wrong belief they state themselves goes on the point it contradicts. If there is none, the debrief corrects it and it changes nothing else.
 
@@ -145,11 +145,11 @@ No yes/no, either/or, "how can/could/would ...", "why not", "why couldn't ..." o
 An edge case takes what the learner just said to where it might stop working: a limit, nothing there or only one, something failing midway, two things at once, an exception. Put one at a time. Take them from the key; a new one must matter to the objective, and is verified and added to `key.md` first.
 
 ## 6. Tell it once more
-Go here when every point is `own`, `asked`, `unclear` or `gave away`, the twin and at least two edge cases that aren't `unclear` have been put (verify another if needed), and nothing put is still being worked on. If any line says `dropped`, skip the retelling.
+Go here when every point is `own`, `asked`, `unclear` or `gave away`, the twin and at least two edge cases that aren't `unclear` have been put (verify another if needed), and nothing put is still being worked on. If any line says `dropped`, finish the other parts and go to section 7 without a retelling.
 
 Set `Stage: retelling`. The student asks for the whole thing from the start.
 
-If it leaves out or breaks an `own` or `asked` point, ask about it once, as in section 4, without saying that something is missing. Set `Retelling: kept` if every such point was there and right by the end, otherwise `lost <ids>`. A point left out or garbled keeps its mark. A broken one is `wrong` unless the learner fixes it.
+If it leaves out or breaks an `own` or `asked` point, ask about it once, without saying that something is missing. After each reply save `Retelling: lost <ids>`, dropping each point that was right or garbled, and `kept` once none is left. A point left out or garbled keeps its mark. A broken one is `wrong` unless fixed. Then go to section 7.
 
 ## 7. Debrief
 Decide the result and write back (section 8), then send the debrief as one message, out of role. No layer names, marks or IDs, except in a command or the verdict line. In this order:
@@ -190,7 +190,7 @@ If the key is wrong, fix it and mark again from the learner's words.
 - Gaps queued by any fitting row go to the drill queue.
 - **Only the first row can move a status up**, and `shaky` never lifts a `drill` row. Never set `solid`, and never remove a layer. `miss` changes only through the last four rows.
 - **`Raises: no`:** gaps still count, but no layer is credited and no status goes up.
-- `cal` becomes `over` if something wrong, other than a guess, survived a follow-up.
+- `cal` becomes `over` if something wrong, other than a guess, survived a follow-up and still stands.
 
 **Then write, in order:**
 1. **answers.md:** in one write, `Stage: closing`, the settled marks and notes, and `## Result` with the full new ledger row.
