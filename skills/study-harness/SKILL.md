@@ -22,7 +22,7 @@ Read `AGENTS.md` and follow it. It is the source of truth. In short:
 2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track, which every playbook handles through `docs/rules/interview.md`. A book file makes a `Kind: book` track, and `playbooks/source-add.md` (`/source-add <track> <file>`) attaches a book to any track; both are handled through `docs/rules/book.md`.
 3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching.
 4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills. `playbooks/sandbox.md` (`/sandbox <track>`) is for topics better shown by doing. `playbooks/teach-back.md` (`/teach-back <track>`) has the learner explain a topic.
-5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz`, `/drill` and `/sandbox` also run a quick freshness check automatically on anchored sources.
+5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz`, `/drill`, `/sandbox` and `/teach-back` also run a quick freshness check automatically on anchored sources.
 6. **Readiness:** full-length assessments with `playbooks/quiz.md` in full mode, and `playbooks/status.md` at any time.
 
 In Claude Code these are slash commands. Elsewhere, open the playbook and follow it with the arguments given.
@@ -34,4 +34,4 @@ In Claude Code these are slash commands. Elsewhere, open the playbook and follow
 - **Honest verdicts.** Never soften a miss. A miss at high confidence is a misconception and goes to the drill queue.
 - **Verify facts** against an authoritative source before they go into a question, key, hint or note.
 - **Never ask for a target date.** The default is ASAP. Interview tracks are the one exception (`docs/rules/interview.md`).
-- **End every `/quiz`, `/drill` and `/status` session, and every closed `/sandbox` exercise, with the readiness verdict.** Interview tracks use their own verdict line instead.
+- **End every `/quiz`, `/drill`, `/teach-back` and `/status` session, and every closed `/sandbox` exercise, with the readiness verdict.** Interview tracks use their own verdict line instead.

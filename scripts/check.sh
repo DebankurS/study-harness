@@ -163,13 +163,16 @@ grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -q 'Kind: intervie
 for p in playbooks/status.md playbooks/quiz.md playbooks/drill.md; do
   grep -qF 'Optional: /teach-back <track> <id>' "$p" || err "$p does not carry the optional /teach-back line"
   grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF 'a `holding` row that is also `deep`' || err "$p's optional /teach-back line does not require a holding row that is also deep or heavy"
-  grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF -- "isn't on the \`- sandbox open:\` line and wasn't taught or debriefed today" || err "$p's optional /teach-back line does not skip open-exercise and same-day rows"
+  grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF -- "isn't on the \`- sandbox open:\` line, and whose \`last\` isn't today" || err "$p's optional /teach-back line does not skip open-exercise and same-day rows"
 done
 for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md; do
   grep -qF 'data/<track>/.teach-back/' "$p" || err "$p does not say to leave data/<track>/.teach-back/ alone"
 done
 grep -F '.teach-back/' playbooks/status.md | grep -qF 'Unfinished' || err "playbooks/status.md does not mention an unfinished .teach-back/ folder"
 grep -F 'Unfinished' playbooks/status.md | grep -qF 'offer only the debrief' || err "playbooks/status.md offers to continue a teach-back on a Cram or closed interview track"
+for t in 'quick freshness check' 'with the readiness verdict'; do
+  grep -F "$t" skills/study-harness/SKILL.md | grep -qF '`/teach-back`' || err "skills/study-harness/SKILL.md leaves /teach-back out of the line on '$t'"
+done
 grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md does not cover /teach-back"
 grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
 grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"

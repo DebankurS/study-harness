@@ -57,7 +57,7 @@ Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz`
 - Delete `data/<track>/.session/`. Leave `data/<track>/.teach-back/` alone: an unfinished teach-back is not this session's.
 - End with the current readiness verdict from `state.md` (recompute it per `docs/rules/readiness.md` if the ledger changed it).
 - Tell the learner what was repaired, what is still shaky, and the next action. Keep it short.
-- Optionally one more line after that, `Optional: /teach-back <track> <id>`, for a `holding` row that is also `deep` or in an area weighing 15% or more, has no `teach-back` note in its last cell, isn't on the `- sandbox open:` line and wasn't taught or debriefed today. If no row fits, there is no line. Never for the row this session just taught. It never replaces the next action, and the next action doesn't change because of it. On an interview track, skip it in Cram or once closed.
+- Optionally one more line after that, `Optional: /teach-back <track> <id>`, for a `holding` row that is also `deep` or in an area weighing 15% or more, has no `teach-back` note in its last cell, isn't on the `- sandbox open:` line, and whose `last` isn't today. If no row fits, there is no line. Never for the row this session just taught. It never replaces the next action, and the next action doesn't change because of it. On an interview track, skip it in Cram or once closed.
 
 ## Prohibitions
 - Never lecture across several steps before one check.
