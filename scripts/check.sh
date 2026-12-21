@@ -175,9 +175,11 @@ grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md d
 grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
 grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"
 tb_rule=$(sed -n '/^## Teach-back (\/teach-back)$/,/^## Refresh/p' docs/rules/interview.md)
-for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'After a leftover folder is debriefed, the ledger is still written' 'edge cases that were never put' 'leaves the status unchanged, unless one of the last four rows'; do
+for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'never changes the core count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'After a leftover folder is debriefed, the ledger is still written' 'edge cases that were never put' 'leaves the status unchanged, unless one of the last four rows'; do
   echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
 done
+sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep -qF 'whatever its `status`' || err "docs/rules/interview.md '## Done' does not say that Done reads \`layers\`, not \`status\`"
+sed -n '/^## Talkability map$/,/^## /p' docs/rules/interview.md | grep -qF 'its `status` has since become `shaky` or `drill`' || err "docs/rules/interview.md '## Talkability map' does not mark a row at its bar whose status dropped"
 book_sections='Ingest and index
 Book syllabus
 Tiering
