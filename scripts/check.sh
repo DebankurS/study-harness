@@ -150,6 +150,9 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
+for t in 'Rewrite `answers.md` whole' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'A situation must not already contain the point' 'keep the next action already there'; do
+  grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
+done
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md turn format does not cover /teach-back"
 sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"
