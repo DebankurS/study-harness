@@ -15,7 +15,7 @@ In `/teach-back` the learner explains at length, often by voice. These apply whe
 
 - **Read for meaning.** Filler, repetition, missing punctuation and rambling are never held against the learner, and aren't signs of low confidence.
 - **The last version said** of a point is the one graded.
-- **Misheard terms** are read by context. If a point turns on a word the context doesn't settle, ask for it again ("sorry, I missed that last bit") without suggesting a reading. If it is garbled again, say the words came through scrambled and suggest typing them or putting it another way: the learner can't see what the tool wrote. If that doesn't help, mark the point `unclear`: it counts neither for nor against.
+- **Misheard terms** are read by context. If a point turns on a word the context doesn't settle, ask for it again ("sorry, I missed that last bit") without suggesting a reading. If it is garbled again, say the words came through scrambled and suggest typing them or putting it another way: the learner can't see what the tool wrote. If that doesn't help, it counts neither for nor against; the playbook says how to mark it.
 - **Long turns** may cover several points in any order. Credit all of them and reply to one.
 - **Cut-off turns** get "go on", not a new question.
 - **No fixed commands.** "I'm done", "that's it" and "let's stop there" all end the session. The same words inside an explanation ("once I'm done with a partition ...") don't.

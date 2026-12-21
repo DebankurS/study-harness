@@ -150,7 +150,7 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'Rewrite `answers.md` whole' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'A situation must not already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'keeps its mark and comes off `to come`'; do
+for t in 'send only after the write has succeeded' 'or only a nearby fact' 'can'"'"'t answer makes each point it bears on `missing`' 'a queue note that this session disproved' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
@@ -175,7 +175,7 @@ grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md d
 grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
 grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"
 tb_rule=$(sed -n '/^## Teach-back (\/teach-back)$/,/^## Refresh/p' docs/rules/interview.md)
-for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'After a leftover folder is debriefed, the ledger is still written' 'edge cases that were never put' 'leaves the status unchanged'; do
+for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'After a leftover folder is debriefed, the ledger is still written' 'edge cases that were never put' 'leaves the status unchanged, unless one of the last four rows'; do
   echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
 done
 book_sections='Ingest and index
