@@ -191,7 +191,7 @@ On an interview track, `/quiz` is a **mock interview round**, whatever scope or 
 
 **Persona.** Play the interviewer for this role at the seniority the JD implies, in the format the learner's context describes (for example a system-design round or a technical deep dive). Stay in role for the whole block: no teaching, no hints, no praise or correction.
 
-**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows already shown at their bar in an earlier mock unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Use a fresh scenario for each question. Never reuse a scenario that the gap scan, a debrief, a drill or an exercise has already asked or explained, or the answer becomes recall. Risks to frame are not asked as questions.
+**Pick the questions.** One block holds the mock block size of questions. Choose objectives by weight × gap from the ledger: core items and `Resume claims` first, then rows with an `OVERCLAIM` flag or a `gap` note, then adjacent items; skip rows shown at their bar in the latest mock that covered them unless there is nothing else. Interleave areas. Every question is new: **mock rounds never take questions from the bank**, like full assessments. Use a fresh scenario for each question. Never reuse a scenario that the gap scan, a debrief, a drill or an exercise has already asked or explained, or the answer becomes recall. Risks to frame are not asked as questions.
 
 **Each question** is open, the way an interviewer asks it: a short scenario or prompt with no options ("You're seeing consumer lag climb on one partition only. Walk me through it."). Pitch it at the objective's bar, and ask resume claims as claims ("You mention running X in production. How did you ..."). Anchor tools may set the scene, never be tested for API, syntax or configuration. Verify every fact the strong answer depends on before asking. Write the key to `data/<track>/.session/key.md` first: objective ID, bar, what a strong answer includes at each ladder level, and the likely overclaim tells.
 
@@ -255,8 +255,8 @@ Set `state.md`'s next action from the mode.
 
 The interview-track view of where the learner stands, built from the ledger and the mock rows in `assessments.md`. Each objective is:
 
-- **solid:** shown at its bar in a mock round, and the ledger's `layers` still hold it there;
-- **shaky:** at its bar only outside a mock (gap scan, drill or exercise), one level below its bar, or shown at its bar in a mock when its `status` has since become `shaky` or `drill`;
+- **solid:** at its bar in the latest mock round that covered it, the ledger's `layers` still hold it there, and its `status` hasn't since become `shaky` or `drill`;
+- **shaky:** one level below its bar, at its bar only outside a mock (gap scan, drill, exercise or teach-back), at its bar now although its latest mock showed less, or shown at its bar in its latest mock when its `status` has since become `shaky` or `drill`;
 - **gap:** `unseen`, a `gap` note, or two or more levels below its bar.
 
 An area is **gap** if any core objective in it is a gap, **solid** if every objective in it is solid, else **shaky**. The map lists each area with its mark and, beside it, the objectives that are gaps or carry `OVERCLAIM`. Below the map, list the **risks to frame** from `notes.md`, each marked framed or not yet.
@@ -267,7 +267,7 @@ On interview tracks the map takes the place of `state.md`'s Readiness (by area) 
 
 On interview tracks the Done rules replace the READY / CLOSE / NOT READY verdict of `docs/rules/readiness.md`. **Done** is set only when all three hold:
 
-1. every core objective has reached its bar in a mock round (a mock row in `assessments.md` shows it at or above bar) and the ledger's `layers` still hold it there, whatever its `status`;
+1. for every core objective, the latest mock row in `assessments.md` that covers it shows it at or above its bar, and the ledger's `layers` still hold it there, whatever its `status`;
 2. no adjacent objective is a gap on the talkability map;
 3. every risk to frame is framed, overclaims included (marked `framed YYYY-MM-DD` at the end of its line in `notes.md`; see Risks to frame).
 
@@ -305,7 +305,7 @@ On an interview track, a teach-back has the learner explain a topic to a newcome
 - **Ledger:** `layers` becomes the higher of the recorded level and the level explained, written `L0` to `L4`. This bullet replaces the playbook's layer crediting here, so a `bare`, `missing` or `wrong` point above the level explained doesn't withhold it, while `status` still follows the result table. With `Raises: no`, no level and no status goes up. A teach-back never lowers a level, even when the status drops. `status` follows the playbook's result table, judged against the bar: the key stops at the bar, so only an explanation held up to it is explained well and can give `holding`, and every other row applies as written. Keep the bar and any flag at the start of the last cell, with `teach-back YYYY-MM-DD` after them.
   - An L2 explanation on a row recorded at L3 leaves `layers` at L3.
   - An L2 explanation on an L4-bar row recorded at L1 raises `layers` to L2. The row isn't `holding`: the L3 and L4 points aren't landed, so no row of the table gives it.
-- **Done:** Only mock rounds count towards Done, so a teach-back never changes the core count on the verdict line, even when the row goes to `shaky` or `drill`. The talkability map shows such a row as shaky. Write no row in `assessments.md`. A row shown only here is at most shaky on the talkability map. A teach-back never clears `OVERCLAIM`: that takes a fresh question.
+- **Done:** Only mock rounds count towards the core objectives, so a teach-back never changes the core count on the verdict line, even when the row goes to `shaky` or `drill`. The talkability map shows such a row as shaky. A raised level can close an adjacent gap, as an exercise can. Write no row in `assessments.md`. A row shown only here is at most shaky on the talkability map. A teach-back never clears `OVERCLAIM`: that takes a fresh question.
 - **After it:** recompute the verdict line per `## Done` and print it last. The next action is `/drill <track> <id>` for a gap. With no gap, keep the one already there unless it was about this row or an edge case `failed`: then a mock round on a different scenario, as `## Modes` sets. After a leftover folder is debriefed, the ledger is still written. In Cram the next action is the one `## Modes` sets; on a closed track it is the one `## Done` sets (`none: interview passed; ...`), never overwritten.
 
 ## Refresh (/refresh)

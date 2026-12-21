@@ -139,7 +139,7 @@ The student doesn't say whether you're right, and its rules don't let it give yo
 
 Say "I'm done" at any point to go straight to the debrief. If the session is cut off, run the command again to continue.
 
-Only what you say counts, not how you say it. Rambling, filler and misheard words cost nothing, and polish earns nothing. If dictation keeps scrambling an important word, the student tells you, so you can type it or put it another way. A clean explanation can move a topic to `holding`, never to `solid`. Gaps go to the drill queue. On an interview track it doesn't replace a mock round or count towards Done, and it isn't available in Cram mode. Rules: [`playbooks/teach-back.md`](playbooks/teach-back.md).
+Only what you say counts, not how you say it. Rambling, filler and misheard words cost nothing, and polish earns nothing. If dictation keeps scrambling an important word, the student tells you, so you can type it or put it another way. A clean explanation can move a topic to `holding`, never to `solid`. Gaps go to the drill queue. On an interview track it doesn't replace a mock round or change the count of core objectives at their bar, though it can close a gap in an adjacent one. It isn't available in Cram mode. Rules: [`playbooks/teach-back.md`](playbooks/teach-back.md).
 
 ### Answering questions
 

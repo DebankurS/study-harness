@@ -178,6 +178,8 @@ for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'n
   echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
 done
 sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep -qF 'whatever its `status`' || err "docs/rules/interview.md '## Done' does not say that Done reads \`layers\`, not \`status\`"
+sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep '^1\. ' | grep -qF 'the latest mock row' || err "docs/rules/interview.md '## Done' does not judge a core objective by its latest mock row"
+grep '^- \*\*solid:' docs/rules/interview.md | grep -F 'latest mock round' | grep -qF "\`status\` hasn't since become" || err "docs/rules/interview.md '## Talkability map' calls a row solid after a weaker mock or a dropped status"
 sed -n '/^## Talkability map$/,/^## /p' docs/rules/interview.md | grep -qF 'its `status` has since become `shaky` or `drill`' || err "docs/rules/interview.md '## Talkability map' does not mark a row at its bar whose status dropped"
 book_sections='Ingest and index
 Book syllabus
