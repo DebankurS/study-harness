@@ -24,7 +24,7 @@ Never show or mention either file. After a context compaction, read both before 
 - The objective's ledger row is gone: say so, delete the folder, and pick as below.
 - Otherwise, first see whether another command has taught or tested the row since. It has if the ledger row differs from `Row at start:`, or an entry in `log.md` below line `Log at start:` names the objective, its area or `mixed`. If so:
   - set `Raises: no, changed since the start` in `key.md`;
-  - in `answers.md`, copy the open gaps under `## Earlier`, then set every point that isn't `own` or `asked` to `not reached`, and every twin, edge case or belief that didn't go well to `not put`, all with tries 0 and no other notes, and set `Stage: talking`. Only what the learner says from now on can count against the row;
+  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, and the twin, edge cases and beliefs that are `open`, `confused`, `failed`, `accepted` or `unclear` to `not put`, all with tries 0 and no other notes, and set `Stage: talking`. In the same write, copy each line you reset that held anything into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. Only what the learner says from now on can count against the row;
   - if the row notes a `source changed` date, verify the key again.
 - Then say, out of role, which topic was left unfinished, and offer to continue or to have the debrief on what was covered. Don't say how any of it went. To continue, repeat in one line that you are the student and how to end, then ask the question under `## Open thread` again. For the debrief, go to section 7. If they want neither, leave the folder and stop. If they named another ID, start it only after this one is closed.
 
@@ -115,15 +115,15 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 | Mark | Meaning |
 |---|---|
 | `own` | Given with its reason, in reply to the opening problem or an open question, or unprompted. The point was still `not reached` until then |
-| `asked` | Given with its reason, after a situation aimed at it, an edge case that bears on it or a follow-up. Includes a wrong idea the learner fixed |
+| `asked` | Given with its reason in any other way: after a situation aimed at it, an edge case that bears on it or a follow-up, or once it already had another mark, even if it then comes unprompted. Includes a wrong idea the learner fixed |
 | `bare` | Stated without a reason, or only in textbook wording |
-| `missing` | Not given, although the learner has replied to a question aimed at it |
+| `missing` | Not given, although the learner has replied to a question aimed at it. For the main idea, also after "I don't know" or a wrong answer to an open question |
 | `wrong` | What the learner last said about it contradicts the key. Includes a right point abandoned when an edge case challenged it |
 | `unclear` | Turned on words the transcription garbled |
-| `not reached` | The learner hasn't replied to any question aimed at it, or stopped instead of replying |
+| `not reached` | None of the above: nothing aimed at it has been answered, or the learner stopped instead of replying |
 
 - An **open question** would be asked whatever the learner had said ("how does that work?"). It is aimed at no point. A **follow-up** is asked because something in the last answer was vague, bare or wrong, and is aimed at that point.
-- "I don't know" or a wrong answer to an open question counts as a try at the main idea.
+- "I don't know" or a wrong answer to an open question, the opening included, counts as a try at the main idea if that is still `not reached`. It becomes `missing`, or `wrong` if the answer contradicts it. From then on it can only become `asked`, never `own`, because an open question has already failed to bring it out.
 - For each point with a mark, add the learner's words that earned it: `- P2: asked · tries 1 · "only one of them reads it, or they'd do it twice"`.
 - The twin is `not put`, `open`, `separated` (told apart, with the reason) or `confused` (still mixed up after a follow-up).
 - An edge case is `not put`, `open`, `held` (right result, with the reason, first time), `refined` (the same, after a follow-up) or `failed` (still a wrong result after a follow-up). If the learner backs a failed one with a wrong rule ("hard links always stay together") and not just a misstep in working the case out, add `belief: <the wrong rule>`.
@@ -133,7 +133,15 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 
 **Tries.** A try is a reply to a question aimed at a point, the twin, an edge case or a belief that gets it no further. Progress means something right, in the learner's own words, that they hadn't said before; it sets the count back to 0. Reciting a definition isn't progress. Change the angle after each try: ask for more, then give a concrete version, then a simpler one. Never repeat a question, and never narrow it until only the answer is left.
 
-**After three tries,** add `left` to the line and go on to another part. Come back to it once, later, from a new situation. If nothing else is left to talk about, do that at once. If it still doesn't land, step out of role and offer three choices: try again (tries back to 0), leave that part, or end and go to `/drill`. Name the part by the situation you asked about, never by what was missing. If they leave it, add `dropped`, go on with the other parts, and skip section 6.
+**A part lands** when a point is `own` or `asked`, the twin `separated`, an edge case `held` or `refined`, or a belief `rejected`. In section 6, a point lands when it comes off `to come`.
+
+**After three tries,** add `left` to the line and go on to another part. `left` means a return is still owed.
+- **The return** is one question, later, from a new situation. If there is nothing else to talk about, ask it at once. Only a reply that would count as an answer uses it up, not a garbled word or a question about what you meant.
+- If the part lands, then or unprompted, remove `left` and carry on as normal.
+- If it doesn't land on that one reply, step out of role and offer three choices, saved as the open thread. Name the part by the situation you asked about, never by what was missing:
+  - **Try again:** replace `left` with `again` and set tries to 0. After three more tries, offer the choices again without another return. Remove `again` if it lands.
+  - **Leave that part:** replace `left` or `again` with `dropped`, and go on with the other parts. `dropped` stays, and only it skips section 6.
+  - **End and go to `/drill`:** go to section 7.
 
 **When the learner:**
 - **says "I don't know"**, even first: count a try and ask about another part of the problem. It never ends the session.
@@ -164,13 +172,13 @@ A pushback takes what the learner just said to a case where it might stop workin
 - Be curious, not hostile. Once a point is clear, move on. Don't argue over wording.
 
 ## 6. Tell it once more
-Go here when every point is `own`, `asked` or `unclear`, the twin and at least two edge cases have been put, and none of those or a voiced belief is still being worked on. If the learner left a part, skip this and go to section 7.
+Go here when every point is `own`, `asked` or `unclear`, the twin and at least two edge cases have been put, and none of those or a voiced belief is still being worked on. A part marked `left` or `again` still is. If any line says `dropped`, skip this section: once that holds for every other part, go to section 7.
 
 Set `Stage: retelling` and `Retelling: to come: <every point ID that isn't unclear>`. The student asks for the whole thing from the start, as if for a friend who missed it. Don't list what it should cover.
 
 - The retelling keeps a point if it is there and right. The reason was already shown. Take the ID off `to come` when it is kept, so a cut-off session knows what is left.
-- If it drops or breaks a point, ask about that as in section 4, with tries back at 0. Don't say that something is missing: describe a situation where it matters.
-- Set `Retelling:` to `kept` once none is left, straight away or after follow-ups. If it ends sooner, set it to `lost <ids>`. A dropped point keeps the mark it had. A broken one is `wrong` until the learner fixes it.
+- If it leaves out or breaks a point, ask about that as in section 4, with tries back at 0. Don't say that something is missing: describe a situation where it matters.
+- Set `Retelling:` to `kept` once none is left, straight away or after follow-ups. If it ends sooner, or the learner chooses to leave one of them, set it to `lost <ids>`. A point left out keeps the mark it had. A broken one is `wrong` until the learner fixes it.
 
 Then go to section 7.
 
@@ -179,8 +187,8 @@ Do this when the conversation ends, whoever ended it. Decide the result first (s
 
 Out of role, plainly worded, in this order:
 1. The overall result in one line.
-2. What was right, wrong, missing or given without a reason, pointing at the learner's own words. Give the correct idea for each gap in a line or two, gaps under `## Earlier` included. Name what was `not reached` as not covered, without explaining it. For something `unclear`, say it didn't come through and wasn't counted.
-3. Everything false the student said, and the truth, even if the learner already corrected it. That covers each voiced belief and any wrong claim said back.
+2. What was right, wrong, missing or given without a reason, pointing at the learner's own words. Give the correct idea for each gap in a line or two, gaps under `## Earlier` included unless the learner has since put them right. Name what was `not reached` as not covered, without explaining it. For something `unclear`, say it didn't come through and wasn't counted.
+3. Everything false the student said, and the truth, even if the learner already corrected it. That covers each voiced belief, those under `## Earlier` included, and any wrong claim said back.
 4. If the key turned out to be wrong, what changed.
 5. The next action, then the readiness verdict.
 
@@ -201,9 +209,9 @@ If the key turns out to be wrong, now or earlier, fix it and mark the points aga
 | What happened | Result |
 |---|---|
 | Explained well, and at least one layer shown | Layers shown are credited, and the row goes to `holding` |
-| Every point `own` or `asked`, but the learner stopped before the retelling, left a part, or the retelling lost a point | Layers shown are credited, status unchanged |
+| Every point `own` or `asked`, but the learner stopped before the retelling, a part is `dropped`, or the retelling lost a point | Layers shown are credited, status unchanged |
 | Some points `not reached`, the rest `own` or `asked` | Layers shown are credited, status unchanged |
-| Any point `bare` | Nothing raised, and the gap goes to the drill queue |
+| Any point `bare` | No layers credited, status unchanged, and the gap goes to the drill queue |
 | The main idea is `unclear` | Status unchanged |
 | An edge case `failed` | `shaky`, miss `slip`. If it shows a wrong belief (`belief:` on its line), the last row applies |
 | The twin `confused` | `shaky`, miss `disc`, and the gap goes to the drill queue |
@@ -211,7 +219,7 @@ If the key turns out to be wrong, now or earlier, fix it and mark the points aga
 | Any point `wrong`, or a voiced belief `accepted` | `drill`, miss `struct`, with the misconception recorded |
 
 - The lowest row sets the status and the miss type. Every gap that a fitting row sends to the drill queue still goes there.
-- With the main idea `unclear`, layers shown are still credited unless a point is `bare`. The last four rows credit none.
+- **Layers** are credited when the lowest row is one of the first three, or the `unclear` one, and no point is `bare`. A `bare` point or any of the last four rows credits none.
 - **Only the first row can move a status up.** `shaky` never lifts a row that is already `drill`. Never set `solid`; a row that is `solid` stays so unless one of the last four rows applies. Never remove a layer.
 - **`Raises: no`:** gaps count as in the table, but no layer is credited and no status goes up.
 - `cal` becomes `over` if a line still says `insisted`. Otherwise leave it.
