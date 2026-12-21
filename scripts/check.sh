@@ -172,7 +172,7 @@ grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md d
 grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
 grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"
 tb_rule=$(sed -n '/^## Teach-back (\/teach-back)$/,/^## Refresh/p' docs/rules/interview.md)
-for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Cram'; do
+for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'In both cases the ledger is still written'; do
   echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
 done
 book_sections='Ingest and index
