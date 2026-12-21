@@ -1,7 +1,7 @@
 ---
 name: study-harness
 description: |
-  Learn any subject by being questioned, with progress kept in plain files: build a syllabus, map what the learner already knows, drill weak spots one reasoning step at a time, run full-length practice assessments, and give an honest readiness verdict. Trigger when the user wants to study for a certification or exam, learn a language, textbook or skill, prepare for a job interview from a job description, be quizzed or drilled, or mentions study-harness, /track-new, /probe, /drill, /quiz or /sandbox.
+  Learn any subject by being questioned, with progress kept in plain files: build a syllabus, map what the learner already knows, drill weak spots one reasoning step at a time, run full-length practice assessments, and give an honest readiness verdict. Trigger when the user wants to study for a certification or exam, learn a language, textbook or skill, prepare for a job interview from a job description, be quizzed or drilled, or mentions study-harness, /track-new, /probe, /drill, /quiz, /sandbox or /teach-back.
 ---
 
 # Study with study-harness
@@ -21,7 +21,7 @@ Read `AGENTS.md` and follow it. It is the source of truth. In short:
 1. **Start every session** with `sh scripts/status.sh` and follow its reminder (tracks appear in `data/plan.md` skill order when present; stale sources are flagged).
 2. **New goal:** follow `playbooks/track-new.md` (`/track-new <slug> [source]`). It builds the syllabus from an authoritative source, or derives one from the goal and asks the learner to approve it. A job description as the source makes a `Kind: interview` track, which every playbook handles through `docs/rules/interview.md`. A book file makes a `Kind: book` track, and `playbooks/source-add.md` (`/source-add <track> <file>`) attaches a book to any track; both are handled through `docs/rules/book.md`.
 3. **Map what they know, once:** `playbooks/probe.md`. Measure only, no teaching.
-4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills. `playbooks/sandbox.md` (`/sandbox <track>`) is for topics better shown by doing.
+4. **Study loop:** `playbooks/drill.md` for the top of the drill queue, and `playbooks/quiz.md` in practice mode every few drills. `playbooks/sandbox.md` (`/sandbox <track>`) is for topics better shown by doing. `playbooks/teach-back.md` (`/teach-back <track>`) has the learner explain a topic.
 5. **Stay current:** `playbooks/refresh.md` (`/refresh <track>`) re-checks updated or stale sources; `/probe`, `/quiz`, `/drill` and `/sandbox` also run a quick freshness check automatically on anchored sources.
 6. **Readiness:** full-length assessments with `playbooks/quiz.md` in full mode, and `playbooks/status.md` at any time.
 
