@@ -37,6 +37,7 @@
 - 🧠 **Teaches one reasoning step at a time.** Predict, teach, check. It aims for the few base facts that make many answers feel obvious, not for memorised lists.
 - 🎯 **Tests like the real thing.** Practice questions with a hint ladder, and full-length assessments with no feedback until the end.
 - 🛠️ **Has you do the real thing.** Some topics only make sense once you work with them. You solve a hands-on exercise, the agent checks the result, and you explain why it works.
+- 🗣️ **Has you teach it.** You explain a topic, by voice or typing, and the agent plays a student with a problem. It asks about the cases where your explanation might stop working, then tells you honestly how it held up.
 - 🔁 **Brings misses back.** Missed and shaky questions return in later sessions, and a fresh variant has to pass before a topic counts as learned.
 - ⚖️ **Gives honest verdicts.** Every answer carries a confidence %. A confident miss is treated as a misconception (in `/probe`, unless you guessed), and readiness is a rule, not a feeling.
 - 📁 **Keeps no hidden memory.** Every session starts cold and reads plain Markdown files in `data/`. Clear the chat whenever you like; nothing is lost.
@@ -60,6 +61,10 @@
                                solve an exercise, then explain why it works
                                           │
                                           ▼
+                     /teach-back  optional, once a topic is holding:
+                               explain it to a student who keeps asking
+                                          │
+                                          ▼
                      /quiz full  full-length assessment ──► READY / CLOSE / NOT READY
 ```
 
@@ -78,8 +83,8 @@ Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AG
 1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`. Preparing for a job interview? Pass the job description instead (a file, PDF, link or pasted text): `/track-new acme-backend jd.pdf` makes an **interview track**. It saves a frozen snapshot of the JD, records what the recruiter told you, and asks once for the interview time and your prep hours. It then filters the JD: every item is tiered core, adjacent or noise (ignoring the JD's own "required" labels), syntax and API trivia are dropped, tool lists collapse into the concepts they share, and the syllabus is capped at about 4 objectives per prep hour. You approve it once, with "Filtered out" and "Cut for time" lists showing why each item was left out (see [`docs/rules/interview.md`](docs/rules/interview.md)). An optional resume is treated as claims to verify, not evidence: each relevant claim is measured on a **depth ladder** (define, how it works, trade-offs, failure modes and scale), and a claim below the depth its wording implies is flagged as an overclaim risk, with advice on how to talk about it honestly. On an interview track `/probe` is a fast multiple-choice gap scan, `/quiz` is a **mock interview round** (the agent plays the interviewer, asks 4–6 open questions with at most 2 follow-ups each, gives no verdicts until a debrief of the level reached, what a strong answer includes and any overclaims), and `/drill` repairs a gap or overclaim and retests it with open questions. A **mode** is picked from the time left and announced (Cram: interview within about 24h or under about 3 prep hours, one or two mock-and-patch sprints; Sprint: a few days, scan then mock → drills → mock; Steady: a week or more, the normal loop); you can switch any time, and every mode starts from your current ledger. `/status` shows a **talkability map** (each area solid, shaky or gap) and your risks to frame, and the verdict line reads like `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)`. **Done** is earned only in mocks (every core objective at its bar, no adjacent gaps, every risk framed once) and can't be set by hand; if the interview passes first, the track shows `Closed — not done` with what was left.
    Studying from a book? See [Studying from a book](#studying-from-a-book).
 2. **Map what you know, once:** `/probe rust-basics`.
-3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills. When a topic is better shown by doing, use `/sandbox rust-basics`. See [Learning by doing](#learning-by-doing).
-4. **Stay current & check readiness:** `/probe`, `/drill`, `/quiz` and `/sandbox` quick-check anchored sources automatically and run `/refresh <track>` if they changed. Use `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
+3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills. When a topic is better shown by doing, use `/sandbox rust-basics`. See [Learning by doing](#learning-by-doing). To find out whether you can explain a topic you already get right, use `/teach-back rust-basics`. See [Learning by teaching](#learning-by-teaching).
+4. **Stay current & check readiness:** `/probe`, `/drill`, `/quiz`, `/sandbox` and `/teach-back` quick-check anchored sources automatically and run `/refresh <track>` if they changed. Use `/quiz rust-basics mixed full` for full-length assessments, and `/status` at any time.
 
 In an agent without slash commands, name the playbook instead: *"Follow playbooks/probe.md for rust-basics."* At the start of each session the agent runs `sh scripts/status.sh`, which lists every track's verdict and next command (in `data/plan.md` order when present).
 
@@ -107,6 +112,34 @@ Take a statistics track. You get a file of patients who had one of two treatment
 Passing the checks without explaining them doesn't move a topic forward. You can stop midway and resume in a later session.
 
 If an exercise needs something you don't have, the agent says so before any setup. Nothing paid is created without a cost estimate and your yes, and you create it yourself. When you pause or finish, the agent has paid resources stopped or removed unless you choose to keep them. Rules: [`playbooks/sandbox.md`](playbooks/sandbox.md) and [`docs/rules/paid-resources.md`](docs/rules/paid-resources.md).
+
+### Learning by teaching
+
+You can pick the right option and still be unable to say how something works. In `/teach-back <track>` you do the explaining. The agent plays a student who has a problem and keeps asking until they could solve it. It works for any subject in your tracks, and you can speak through a dictation tool or type.
+
+An illustrative excerpt:
+
+> **Student:** I've got a Kafka topic that one consumer can't keep up with. Someone said to run a few more copies of it. How does that work? I'd expect them all to read the same messages.
+>
+> **You:** no so um they share a group, and each partition goes to just one consumer in the group, so they split it
+>
+> **Student:** Okay, so they split it. My topic has three partitions and I started five consumers. What will I see?
+>
+> **You:** it'll be faster, five is more than three
+>
+> **Student:** I don't follow. You said each partition goes to just one of them, and that five will be faster than three. How do those fit together?
+
+The student doesn't say whether you're right, and its rules don't let it give you the missing piece. (Here, two of the five have nothing to read.) An economics student might ask instead why someone who is better at everything should bother to trade.
+
+1. **Pick.** Name an objective, or let the agent choose one. It prefers topics you already hold. One you haven't started goes to `/probe` or `/drill` first.
+2. **Explain.** Talk it through in your own words. There are no options, no confidence % and no turn limit. Good explanations get edge cases too, so a hard question doesn't mean you were wrong.
+3. **Fix it as you go.** Needing several tries is fine. What counts is the explanation you end up with. "I don't know" is a fair answer too, and is recorded as a gap. If one part won't come, you can try again, leave it, or stop and go to `/drill`.
+4. **Tell it once more.** When all the pieces are there, the student asks for the whole thing from the start.
+5. **Debrief.** The agent drops the role and says what was right, wrong, missing or given without a reason. It also corrects anything false the student said. Until then it's there to ask, not to teach.
+
+Say "I'm done" at any point to go straight to the debrief. If the session is cut off, run the command again to continue.
+
+Only what you say counts, not how you say it. Rambling, filler and misheard words cost nothing, and polish earns nothing. If dictation keeps scrambling an important word, the student tells you, so you can type it or put it another way. A clean explanation can move a topic to `holding`, never to `solid`. Gaps go to the drill queue. On an interview track it doesn't replace a mock round or change the count of core objectives at their bar, though it can close a gap in an adjacent one. It isn't available in Cram mode. Rules: [`playbooks/teach-back.md`](playbooks/teach-back.md).
 
 ### Answering questions
 
@@ -178,12 +211,13 @@ Then just ask. For example:
 | `/quiz <track> [area\|mixed] practice [N]` | [`quiz.md`](playbooks/quiz.md) | One question at a time with hints and honest verdicts. Retests misses on fresh scenarios. |
 | `/quiz <track> mixed full` | [`quiz.md`](playbooks/quiz.md) | A full-length assessment. No feedback until the end. Logged in `assessments.md`. |
 | `/sandbox <track> [objective-id]` | [`sandbox.md`](playbooks/sandbox.md) | A hands-on exercise. The agent sets up the workspace and the checks, you solve the problem and explain why it works. Can span sessions. |
+| `/teach-back <track> [objective-id]` | [`teach-back.md`](playbooks/teach-back.md) | You teach, the agent plays a student with a problem. It pushes back with edge cases until your explanation holds up, then gives an honest debrief. |
 | `/status [track]` | [`status.md`](playbooks/status.md) | Read-only. Readiness verdict, drill queue, next command. With no track, a cross-track table (ordered by `data/plan.md`). |
 | `/refresh <track>` | [`refresh.md`](playbooks/refresh.md) | Re-checks the syllabus source and references, and updates files if anything changed. Auto-runs on anchored source changes. |
 
 ## How "ready" is decided
 
-At the end of every `/quiz`, `/drill` and `/status`, and when a `/sandbox` exercise closes, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**. A book track also needs its target met: core objectives holding, core + hard objectives solid, adjacent objectives holding. If your target is something to build or operate, READY also needs one `/sandbox` exercise that covers all of it, solved without teaching or heavy hints, and explained. It doesn't count as a full-length assessment.
+At the end of every `/quiz`, `/drill`, `/teach-back` and `/status`, and when a `/sandbox` exercise closes, you get a verdict. **READY** needs: at least 5 full-length assessments; the last 3 each at 80% or higher; every area averaging 70% or higher over those; no open misconception in an area worth 15% or more; an assessment in the last 14 days; and high-confidence misses under 15% of misses. For a track with an external exam it is called **READY TO BOOK**. A book track also needs its target met: core objectives holding, core + hard objectives solid, adjacent objectives holding. If your target is something to build or operate, READY also needs one `/sandbox` exercise that covers all of it, solved without teaching or heavy hints, and explained. It doesn't count as a full-length assessment.
 
 The numbers are defaults, editable in [`docs/rules/readiness.md`](docs/rules/readiness.md) (or override locally in `AGENTS.local.md`). They are not official pass marks. The assessments are written by the same model that teaches, so treat READY as a strong signal, not a guarantee, and use an official practice test if one exists.
 
@@ -247,6 +281,7 @@ data/                      your tracks (created on first use, never committed)
     jd.md                  interview tracks only: frozen snapshot of the job description
     resume.md              interview tracks only, optional: the resume, kept as claims to verify
     sandbox/<exercise>/    one hands-on exercise: exercise.md (its memory), work/, checks/
+    .teach-back/           a /teach-back in progress, deleted when it closes
     sources/<book>/        books: original file, text.md, report.md, index.md (at most 3)
   shared/concepts.md       concepts learned once, reused by every track
 ```

@@ -87,7 +87,7 @@ Stop when every strand in scope is bracketed, or when the learner asks to stop. 
 2. Report the map in a compact table: per area, what's held (skip), where it breaks, misconceptions, and rows queued.
 3. Update `state.md` (under 40 lines): recompute readiness per area, put the top 5 gaps in the drill queue (misconceptions and high-weight areas first), and set one next action: usually `/drill <track>` for the top gap, or `/probe <track>` if strands or `cued` rungs are left. Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
 4. Append a 4-line entry to `log.md`.
-5. Delete `data/<track>/.session/`.
+5. Delete `data/<track>/.session/`. Leave `data/<track>/.teach-back/` alone: an unfinished teach-back is not this session's.
 
 ## Prohibitions
 - Never teach, hint or explain while the probe is running.

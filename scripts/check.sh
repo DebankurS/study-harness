@@ -66,7 +66,7 @@ done
 for s in scripts/*.sh; do
   awk 'NR > 1 && /^[[:space:]]*#/ { printf "%s:%d: %s\n", FILENAME, NR, $0 }' "$s" | grep . && err "$s carries comments (CONTRIBUTING: scripts carry no comments)"
 done
-for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)'; do
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)' 'Teach-back (/teach-back)'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
 check_rule_pointers() {
@@ -86,7 +86,7 @@ check_rule_pointers() {
 }
 check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
 check_rule_pointers playbooks/drill.md playbooks/sandbox.md
-check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md playbooks/teach-back.md docs/rules/readiness.md
 sandbox_sections='1. Load context
 2. Resume or pick
 3. Suggest
@@ -106,7 +106,7 @@ grep -qF '  sandbox/' AGENTS.md || err "AGENTS.md data layout has no sandbox/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/sandbox`' || err "AGENTS.md turn format does not cover /sandbox"
 grep 'docs/rules/interview.md' playbooks/sandbox.md | grep -qF '`## Sandbox (/sandbox)`' || err "playbooks/sandbox.md does not point at the '## Sandbox (/sandbox)' section of docs/rules/interview.md"
 grep -qxF '## Open exercise lines' AGENTS.md || err "AGENTS.md lost its '## Open exercise lines' section"
-for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/refresh.md docs/rules/interview.md; do
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/teach-back.md playbooks/refresh.md docs/rules/interview.md; do
   grep 'AGENTS.md' "$p" | grep -qF '`## Open exercise lines`' || err "$p does not point at '## Open exercise lines' in AGENTS.md"
 done
 for p in playbooks/quiz.md playbooks/drill.md playbooks/status.md; do
@@ -134,6 +134,93 @@ AGENTS.md|the whole message is `What made you pick that?`
 docs/rules/question-bank.md|never one marked `cued`
 templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
 EOF
+teach_back_sections='1. Load context
+2. Resume or pick
+3. Fix the key
+4. The student
+5. Edge cases
+6. Tell it once more
+7. Debrief
+8. Grade and write back
+Prohibitions'
+[ -f playbooks/teach-back.md ] || err "missing playbooks/teach-back.md"
+echo "$teach_back_sections" | while IFS= read -r h; do
+  grep -qxF "## $h" playbooks/teach-back.md 2>/dev/null || echo "FAIL: playbooks/teach-back.md lost its '## $h' section"
+done | grep . && fail=1
+for m in own asked bare missing wrong unclear 'not reached'; do
+  grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
+done
+for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced'; do
+  grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
+done
+tb_key=$(sed -n '/^## Follow-ups$/,/^## Opening$/p' playbooks/teach-back.md 2>/dev/null)
+echo "$tb_key" | grep -qxF '## Opening' || err "playbooks/teach-back.md: key.md has no '## Follow-ups' before '## Opening'"
+for t in broad case simpler return; do
+  echo "$tb_key" | grep "^- P1 $t: " | grep -qF 'needs: ' || err "playbooks/teach-back.md: key.md has no '$t' follow-up with what it needs from the learner"
+done
+grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'of the form `happens`' | grep -qF 'None voices a wrong belief' || err "playbooks/teach-back.md does not hold the prepared follow-ups to the form 'happens'"
+sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: <form ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line that starts with the form in its open thread"
+tb_check=$(grep '^3\. \*\*Draft and check' playbooks/teach-back.md)
+for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'what they have said and still hold' 'in the retelling, count only what they have said in it' 'first the form of the question' 'fits no form' 'rewrite the reply and check it again'; do
+  echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
+done
+tb_forms=$(sed -n '/^\*\*Question forms\.\*\*/,/^\*\*Marks\.\*\*/p' playbooks/teach-back.md)
+for t in '- `happens`: ' '- `why`: ' '- `clash`: ' '- `compare`, for the twin only: ' 'prepared ones, edge cases and the twin included' 'a situation that states no result' 'quoted, then only "how do those fit together?"' 'how does that compare with ...?' 'No yes/no, either/or, "how can/could/would ...", "why not", "why couldn'"'"'t ..." or "does that mean ..."' 'never a fact or rule that decides the answer' 'never a comparison with something else' 'with nothing added that says where to look' 'Never connect a case back to the topic' 'that can'"'"'t both be true' 'Never twice about the same answer' 'The opening may be an open question instead' 'asking for a garbled word again needs no form'; do
+  echo "$tb_forms" | grep -qF -- "$t" || err "playbooks/teach-back.md: the question forms lost '$t'"
+done
+grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -qF '`simpler` (a smaller case of the same thing)' || err "playbooks/teach-back.md does not hold 'simpler' to a smaller case of the same thing"
+grep '^2\. \*\*Choose' playbooks/teach-back.md | grep -qF 'If the learner contradicts themselves and has taken neither statement back, ask the `clash` first' || err "playbooks/teach-back.md does not put a contradiction before a new case"
+grep '^| `missing` |' playbooks/teach-back.md | grep -qF 'a wrong answer they call a guess' || err "playbooks/teach-back.md does not mark a wrong guess as missing"
+grep -F 'counts as a try at the main idea' playbooks/teach-back.md | grep -qF "wasn't a guess" || err "playbooks/teach-back.md marks a wrong guess at an open question as wrong"
+grep '^- For each point with a mark' playbooks/teach-back.md | grep -qF 'or `bare` if that reason was a guess' || err "playbooks/teach-back.md marks a right point with a guessed reason as wrong"
+grep '^\*\*Nothing to grade' playbooks/teach-back.md | grep -qF 'or this message gives it away' || err "playbooks/teach-back.md leaves no record when the closing correction gives the main idea away"
+grep '^- \*\*asks what you meant' playbooks/teach-back.md | grep -F 'decides no point' | grep -qF "isn't a try" || err "playbooks/teach-back.md does not say how to answer a question about the situation"
+grep -F 'raises or settles before you put it counts as put' playbooks/teach-back.md | grep -qF 'Tries on it start at the first follow-up' || err "playbooks/teach-back.md counts a try before the first follow-up on a twin or belief the learner raised"
+grep '^- Add `insisted`' playbooks/teach-back.md | grep -qF 'other than a guess' || err "playbooks/teach-back.md marks a guess as insisted"
+grep '^- \*\*asks "is that right?"' playbooks/teach-back.md | grep -qF 'Say that once' || err "playbooks/teach-back.md repeats that the answer comes at the end"
+grep '^\*\*After three tries' playbooks/teach-back.md | grep -F '"You pick", here or at the three choices, means end' | grep -qF 'Name a part only by the situation' || err "playbooks/teach-back.md does not end on 'you pick' when parts are stuck, or names what was missing"
+sed -n '/^## 7/,/^## 8/p' playbooks/teach-back.md | grep '^2\. ' | grep -qF "in the learner's own words, with nothing added" || err "playbooks/teach-back.md adds to what the learner said in the debrief"
+for t in '· point "' '· reason "' 'Without a quote for the reason, or if you have to stretch one, it is `bare`' 'A right point with a wrong reason is `wrong`' 'picked from options the student offered earns nothing' 'a saying, or the point said again, isn'"'"'t a reason'; do
+  grep '^- For each point with a mark' playbooks/teach-back.md | grep -qF -- "$t" || err "playbooks/teach-back.md: the two quotes behind a mark lost '$t'"
+done
+grep -qxF -- '- Student turns: 1 · check at 10' playbooks/teach-back.md || err "playbooks/teach-back.md: answers.md does not hold the number of the next turn check"
+grep '^2\. \*\*Choose' playbooks/teach-back.md | grep -F '`check at`' | grep -F '10 more' | grep -qF '"You pick" means go on' || err "playbooks/teach-back.md does not run the turn check from its number"
+grep -F 'An edge case and its point count as one' playbooks/teach-back.md | grep -F 'step out of role at once' | grep -qF '`/drill`' || err "playbooks/teach-back.md does not offer to end when a second part is stuck"
+grep '^5\. ' playbooks/teach-back.md | grep -qF "Send only the student's reply" || err "playbooks/teach-back.md does not keep the written check out of the message"
+grep -F 'ask the question under `## Open thread` again' playbooks/teach-back.md | grep -F 'without its `Check:` line' | grep -qF 'held back with it instead, also without its check' || err "playbooks/teach-back.md does not drop the 'Check:' line when a resume asks the question again"
+grep -F 'has no text under its last heading' playbooks/teach-back.md | grep -qF 'a `Check:` line alone' || err "playbooks/teach-back.md takes a 'Check:' line alone for an open thread"
+grep '^- \*\*The return\*\*' playbooks/teach-back.md | grep -qF 'or a new situation if that is used' || err "playbooks/teach-back.md has no question for a return whose follow-up is used"
+grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
+grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md turn format does not cover /teach-back"
+sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"
+echo "$open_lines" | grep -qF '`/teach-back`' || err "AGENTS.md '## Open exercise lines' does not cover the /teach-back debrief"
+grep '^## Quick check' docs/rules/freshness.md | grep -qF '`/teach-back`' || err "docs/rules/freshness.md does not run the quick check for /teach-back"
+grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -qF '`## Teach-back (/teach-back)`' || err "playbooks/teach-back.md does not point at the '## Teach-back (/teach-back)' section of docs/rules/interview.md"
+grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -q 'Kind: interview' || err "playbooks/teach-back.md does not hand Kind: interview tracks to docs/rules/interview.md"
+for p in playbooks/status.md playbooks/quiz.md playbooks/drill.md; do
+  grep -qF 'Optional: /teach-back <track> <id>' "$p" || err "$p does not carry the optional /teach-back line"
+  grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF 'a `holding` row that is also `deep`' || err "$p's optional /teach-back line does not require a holding row that is also deep or heavy"
+  grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF -- "isn't on the \`- sandbox open:\` line, and whose \`last\` isn't today" || err "$p's optional /teach-back line does not skip open-exercise and same-day rows"
+done
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md; do
+  grep -qF 'data/<track>/.teach-back/' "$p" || err "$p does not say to leave data/<track>/.teach-back/ alone"
+done
+grep -F '.teach-back/' playbooks/status.md | grep -qF 'Unfinished' || err "playbooks/status.md does not mention an unfinished .teach-back/ folder"
+grep -F 'Unfinished' playbooks/status.md | grep -qF 'offer only the debrief' || err "playbooks/status.md offers to continue a teach-back on a Cram or closed interview track"
+for t in 'quick freshness check' 'with the readiness verdict'; do
+  grep -F "$t" skills/study-harness/SKILL.md | grep -qF '`/teach-back`' || err "skills/study-harness/SKILL.md leaves /teach-back out of the line on '$t'"
+done
+grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md does not cover /teach-back"
+grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
+grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"
+tb_rule=$(sed -n '/^## Teach-back (\/teach-back)$/,/^## Refresh/p' docs/rules/interview.md)
+for t in 'replaces the playbook' 'With `Raises: no`' 'the one `## Done` sets' 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'never changes the core count' 'Never in Cram, and never once the track is closed' 'neither is any level above it' 'After a leftover folder is debriefed, the ledger is still written' 'edge cases that were never put' 'leaves the status unchanged, unless one of the last four rows'; do
+  echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
+done
+sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep -qF 'whatever its `status`' || err "docs/rules/interview.md '## Done' does not say that Done reads \`layers\`, not \`status\`"
+sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep '^1\. ' | grep -qF 'the latest mock row' || err "docs/rules/interview.md '## Done' does not judge a core objective by its latest mock row"
+grep '^- \*\*solid:' docs/rules/interview.md | grep -F 'latest mock round' | grep -qF "\`status\` hasn't since become" || err "docs/rules/interview.md '## Talkability map' calls a row solid after a weaker mock or a dropped status"
+sed -n '/^## Talkability map$/,/^## /p' docs/rules/interview.md | grep -qF 'its `status` has since become `shaky` or `drill`' || err "docs/rules/interview.md '## Talkability map' does not mark a row at its bar whose status dropped"
 book_sections='Ingest and index
 Book syllabus
 Tiering
@@ -168,6 +255,7 @@ done <<'EOF'
 playbooks/probe.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/drill.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/sandbox.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/teach-back.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/quiz.md|Grading and citations,Flagged facts,Book readiness
 playbooks/refresh.md|Flagged facts
 docs/rules/readiness.md|Book readiness

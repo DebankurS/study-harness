@@ -12,6 +12,7 @@ LearnHarness separates three jobs that most study tools blur together:
 | Install understanding | Teach: one reasoning step at a time, predict, then teach, then check | `/drill` |
 | Make knowledge available under test conditions | Practice: retrieve from inactive memory, interleave, fresh surfaces, honest verdicts | `/quiz` |
 | Show the knowledge by doing | Not one of its three jobs; added here | `/sandbox` |
+| Show the knowledge by explaining it | Not one of its three jobs; added here | `/teach-back` |
 
 A track differs from open-ended tutoring in one way: the goal is fixed up front, in the syllabus. `/track-new` settles it once, from an authoritative source or with the learner, so later sessions never re-interview them. The "goal" step collapses into reading `syllabus.md`, and the minimal tree is the dependency path from what the ledger shows to the objectives the syllabus weights.
 
@@ -20,6 +21,30 @@ A track differs from open-ended tutoring in one way: the goal is fixed up front,
 **A check plays the part of a question.** It is written before the attempt, like an answer key. It tests a result, not a method, so a sound solution the agent didn't expect still passes. It is proven first: it must fail on the starting files and pass on a real solution, or the learner is told it is unproven. Where a result can't be run, such as a letter, a rubric fixed in advance does the job. A failed check isn't a miss, because trying things is the work. What counts is what the attempt shows about an objective. Hints and teaching follow the same rules as in `/quiz` and `/drill`.
 
 **Passing isn't enough.** A solution can pass by luck, by copying a pattern, or for a reason the learner has wrong. So the learner also explains why it works and predicts what one change would do. Without that, no row is promoted, and the gap goes to the drill queue. Each objective is judged on its own evidence. If another command teaches its idea while the exercise is open, that counts as teaching, and a later miss elsewhere outweighs an earlier pass here. A wrong belief about something outside the exercise goes to the drill queue without costing the exercise anything. An exercise never sets `solid`. That still takes a fresh question in a later `/quiz`.
+
+**Explaining is a separate job too.** Every other mode asks for an answer or teaches one. A learner can pick the right option, or finish an exercise, and still be unable to say how the thing works. Building the whole explanation in their own words shows gaps that a right answer hides. It isn't the last step of a drill, because an explanation given straight after teaching shows comprehension, not recall. So a topic taught the same day raises nothing.
+
+**The student leads.** The learner explains and the agent plays a newcomer with a problem. The problem carries the conversation, so the learner always has something to respond to. The cost is that a question can give the answer away. So the points of a good explanation are fixed and verified first, and each reply is checked against them. To reach a missing point, the student describes a situation where it matters and asks what happens.
+
+This isn't airtight. When the learner is stuck on one idea, a student under pressure asks leading questions, and early on it once stated a reason the learner hadn't given. So the follow-ups for each point are written with the key, before the talk. And before every reply the agent writes down which missing points it touches and what is left for the learner to supply.
+
+That was tried with agents playing stuck learners. A separate agent judged every message of the student against the key:
+
+| Trial | Sessions | Messages | Gave a point away | Borderline |
+|---|---|---|---|---|
+| Follow-ups and a written check | 5 | 78 | 4 | 28 |
+| The same, and only four forms of question | 10 | 128 | 1 | 23 |
+| The same, with tighter rules on situations | 10 | 119 | 2 | 22 |
+
+The written check alone wasn't enough: the agent noted what the learner had left to say, then sent a leading question anyway. All four led by their form, such as "how would the copies take any of that work?". So a question about a missing point may only ask what happens in a situation, why, how two statements that contradict each other fit together, or how the topic compares with its twin. A form is easier to check than a meaning. The one giveaway in the second trial was a comparison: a shop with one cashier, standing in for a database, already held the answer. Comparisons with something else were then ruled out, and so were questions that say where to look.
+
+The aim was no clear giveaway in ten sessions, and that wasn't reached. The last trial had two. In one, the student carried a torch example over to the Sun, which was the learner's step to take. It didn't notice, and the row went up. In the other, a question about both options left one answer, and the learner stopped without answering. In a third session, a point was credited on a stretched quote, and the rule on reasons was tightened after that. Giveaways were rarer once the forms were restricted: 3 in 20 sessions, against 4 in 5. Tightening them further showed no gain, and with so few sessions the gap between one and two may be chance. The trials reused the same made-up learners, and one session of the second was judged without a complete key. A few small rules were added after the last trial and haven't been tried.
+
+A model playing a student can still say too much. When it notices, that session raises nothing and the debrief says so. That is one more reason a teach-back never sets `solid`: a fresh `/quiz` question has the last word.
+
+**Pushback means edge cases.** The student doesn't argue or say "wrong". It takes what the learner just said to a limit, a failure or an exception, and asks what happens. A case that doesn't fit lets the learner find the hole and mend it, and what they end up with is what counts. Right explanations get edge cases too, so being pushed carries no verdict. When the pieces are there, the learner tells it once more from the start, to show that they hold together. Teaching waits for the debrief. That is also where anything false said in role is corrected.
+
+**Reasons count, delivery doesn't.** A point given without its reason earns nothing, however fluent it sounds. Neither does a remark that only comes near the point. Filler, rambling and dictation errors cost nothing. If the transcription garbles a point beyond reading, it counts neither way. A clean explanation can take a row to `holding`. It never sets `solid`, for the same reason an exercise doesn't. On an interview track it can raise a level but never lowers one, and it never changes the count of core objectives at their bar, which rests on mock rounds. It can close an adjacent gap, as an exercise can.
 
 An **interview track** (`Kind: interview` in `guidelines.md`) is the same loop aimed at one interview. Its source is a job description, frozen to a snapshot at intake so the target can't move. The learner's own context (recruiter notes, team, format) sits beside it. The deadline is real, so intake asks once for the interview time and prep hours. That is the only exception to "never ask for a date".
 
@@ -79,6 +104,7 @@ Learner state and books stay private. Everything under `data/` is gitignored, an
 | Syllabus-weighted selection, full vs practice, honest verdicts, hint ladder, fresh-surface retests | `/quiz` |
 | Minimal tree, predict-teach-check, generators, closing retest | `/drill` |
 | Hands-on exercises: proven checks, learner-written solution, explanation, evidence per objective | `/sandbox` |
+| Learner explains: points fixed first, edge cases, retelling, debrief | `/teach-back` |
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Attaching a book to an existing track, page citations on objectives | `/source-add` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
