@@ -6,6 +6,8 @@ Argument: `$ARGUMENTS` → `[track]`. With no track, give the **cross-track view
 
 If a track's `guidelines.md` says `Kind: interview`, read the `## Talkability map` and `## Done` sections of `docs/rules/interview.md`, sliced by heading. Show its talkability map, risks to frame and verdict line in place of the readiness verdict, and skip the source-staleness flag. If the interview time has passed and the track isn't `Done`, show `Closed — not done` even though `state.md` still holds the progress line. In Cram mode or once closed, recommend `/sandbox` only to close an open exercise or remove paid resources.
 
+**Unfinished teach-back.** If `data/<track>/.teach-back/` exists, add one line: `Unfinished: /teach-back on <track>`, with `/teach-back <track>` to continue or debrief it. Read nothing in the folder and leave it alone.
+
 **Paid resources come first.** If a next action ends with ` · PAID RUNNING: <resources>`, open the reply with the track and those resources, before any table or verdict, even when no exercise is open.
 
 ## Cross-track view (no argument)
@@ -34,6 +36,7 @@ Then, in at most 6 lines:
 3. Flag stale ledger rows (`last` older than 14 days and status not `unseen`) and a `syllabus.md` whose `Checked:` date (else `Retrieved or derived:`) is over 30 days old. The target date is ASAP by default and needs no flag. Flag a date only if the learner set one within 21 days.
 4. Report the **readiness verdict** first (NOT READY, CLOSE or READY; READY TO BOOK when the track has an external exam) with the full assessment count, last three scores, weakest area, and exactly what is blocking.
 5. Then in about 10 lines: readiness per area against its weight, the drill queue, over-confident misses (cal `over`), the bank count, and **one** recommended next command.
+6. Optionally one more line, `Optional: /teach-back <track> <id>`, for one row that is `holding`, is `deep` or lies in an area weighing 15% or more, and has no `teach-back` note in its last cell. It is never the recommended command, and the recommendation is the same without it. On an interview track, skip it in Cram or once closed.
 
 ## Recommendation logic
 - Paid resources running, and an exercise is open or one of their lines isn't marked `kept` (`grep -rhE --include=exercise.md '· (running|stopped)$' data/<track>/sandbox`) → `/sandbox <track>` first. If all are `kept`, show the cost and go on down this list

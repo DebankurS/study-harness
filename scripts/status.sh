@@ -78,5 +78,5 @@ if [ -f data/plan.md ]; then
 else
   echo "Reminder for the agent: if the learner's first message is not a command, show this list, recommend the single best next command (prefer the track most recently worked on; any order is fine and the learner can switch freely), and ask whether to start it. If there are no tracks, offer /track-new. Never ask for a target date."
 fi
-[ -n "$stale" ] && echo "STALE tracks: the next /probe, /quiz, /drill or /sandbox on them re-checks anchored sources automatically; /refresh <track> does it now (docs/rules/freshness.md)."
+[ -n "$stale" ] && echo "STALE tracks: the next /probe, /quiz, /drill, /sandbox or /teach-back on them re-checks anchored sources automatically; /refresh <track> does it now (docs/rules/freshness.md)."
 exit 0

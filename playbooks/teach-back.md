@@ -11,7 +11,8 @@ The session lives in `data/<track>/.teach-back/`, not in `.session/`:
 Never show or mention either file. After a context compaction, read both before replying.
 
 ## 1. Load context
-- If `guidelines.md` says `Kind: interview`: say teach-back isn't available on interview tracks yet, recommend `/quiz <track>`, and stop.
+- If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Teach-back (/teach-back)`, `## Depth ladder`, `## Modes`, `## Done`. They say when it can run, how the key is levelled, how the ledger row and the verdict are written. Follow them over this playbook where they differ.
+- If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Points come from the pages the objective cites, and the debrief cites them.
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/voice-input.md`, `docs/rules/readiness.md`.
 - `state.md`, optional `data/profile.md`, `guidelines.md`, and `tail -n 30 data/<track>/log.md`.
@@ -190,7 +191,7 @@ Out of role, plainly worded, in this order:
 2. What was right, wrong, missing or given without a reason, pointing at the learner's own words. Give the correct idea for each gap in a line or two, gaps under `## Earlier` included unless the learner has since put them right. Name what was `not reached` as not covered, without explaining it. For something `unclear`, say it didn't come through and wasn't counted.
 3. Everything false the student said, and the truth, even if the learner already corrected it. That covers each voiced belief, those under `## Earlier` included, and any wrong claim said back.
 4. If the key turned out to be wrong, what changed.
-5. The next action, then the readiness verdict.
+5. The next action, then the readiness verdict. After a gap on a `deep` row, offer `/drill <track> <id>` straight away. A teach-back doesn't replace the generator that `solid` needs.
 
 ## 8. Grade and write back
 If the key turns out to be wrong, now or earlier, fix it and mark the points again from the learner's words.

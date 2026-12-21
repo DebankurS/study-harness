@@ -66,7 +66,7 @@ done
 for s in scripts/*.sh; do
   awk 'NR > 1 && /^[[:space:]]*#/ { printf "%s:%d: %s\n", FILENAME, NR, $0 }' "$s" | grep . && err "$s carries comments (CONTRIBUTING: scripts carry no comments)"
 done
-for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)'; do
+for h in 'Intake' 'JD judgement defaults' 'Tiering' 'Yield filter' 'Resume claims' 'Depth ladder' 'Risks to frame' 'Mock round' 'Modes' 'Talkability map' 'Done' 'Sandbox (/sandbox)' 'Teach-back (/teach-back)'; do
   grep -q "^## $h" docs/rules/interview.md 2>/dev/null || err "interview rule lost its '## $h' section"
 done
 check_rule_pointers() {
@@ -86,7 +86,7 @@ check_rule_pointers() {
 }
 check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
 check_rule_pointers playbooks/drill.md playbooks/sandbox.md
-check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md playbooks/teach-back.md docs/rules/readiness.md
 sandbox_sections='1. Load context
 2. Resume or pick
 3. Suggest
@@ -155,6 +155,23 @@ grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md tu
 sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"
 echo "$open_lines" | grep -qF '`/teach-back`' || err "AGENTS.md '## Open exercise lines' does not cover the /teach-back debrief"
 grep '^## Quick check' docs/rules/freshness.md | grep -qF '`/teach-back`' || err "docs/rules/freshness.md does not run the quick check for /teach-back"
+grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -qF '`## Teach-back (/teach-back)`' || err "playbooks/teach-back.md does not point at the '## Teach-back (/teach-back)' section of docs/rules/interview.md"
+grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -q 'Kind: interview' || err "playbooks/teach-back.md does not hand Kind: interview tracks to docs/rules/interview.md"
+grep -qF "isn't available on interview tracks" playbooks/teach-back.md && err "playbooks/teach-back.md still says teach-back is unavailable on interview tracks"
+for p in playbooks/status.md playbooks/quiz.md playbooks/drill.md; do
+  grep -qF 'Optional: /teach-back <track> <id>' "$p" || err "$p does not carry the optional /teach-back line"
+done
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md; do
+  grep -qF 'data/<track>/.teach-back/' "$p" || err "$p does not say to leave data/<track>/.teach-back/ alone"
+done
+grep -F '.teach-back/' playbooks/status.md | grep -qF 'Unfinished' || err "playbooks/status.md does not mention an unfinished .teach-back/ folder"
+grep -qF '/teach-back' docs/rules/readiness.md || err "docs/rules/readiness.md does not cover /teach-back"
+grep '^\*\*When to write it' docs/rules/interview.md | grep -qF '`/teach-back`' || err "docs/rules/interview.md '## Done' does not write the verdict line after /teach-back"
+grep 'STALE tracks' scripts/status.sh | grep -qF '/teach-back' || err "scripts/status.sh STALE reminder does not list /teach-back"
+tb_rule=$(sed -n '/^## Teach-back (\/teach-back)$/,/^## Refresh/p' docs/rules/interview.md)
+for t in 'never lowers a level' 'never clears `OVERCLAIM`' 'Only mock rounds count' 'Cram'; do
+  echo "$tb_rule" | grep -qF -- "$t" || err "docs/rules/interview.md '## Teach-back (/teach-back)' lost '$t'"
+done
 book_sections='Ingest and index
 Book syllabus
 Tiering
@@ -189,6 +206,7 @@ done <<'EOF'
 playbooks/probe.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/drill.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/sandbox.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
+playbooks/teach-back.md|Teaching from a book,Grading and citations,Flagged facts,Book readiness
 playbooks/quiz.md|Grading and citations,Flagged facts,Book readiness
 playbooks/refresh.md|Flagged facts
 docs/rules/readiness.md|Book readiness

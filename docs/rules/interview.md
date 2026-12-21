@@ -279,7 +279,7 @@ Done is computed from those records only. **There is no manual override:** if th
 - `Done`, once all three criteria hold;
 - `Closed — not done: <remaining gaps>`, once the interview time has passed without Done, for example `Closed — not done: 3/12 core below bar (2.1, 4.2, R.1) · 1 risk not framed`.
 
-**When to write it.** Recompute and write it at the end of every `/probe`, `/quiz`, `/drill`, `/sandbox` and `/refresh` on an interview track. Print it as the last line of the reply wherever a standard track prints its readiness verdict.
+**When to write it.** Recompute and write it at the end of every `/probe`, `/quiz`, `/drill`, `/sandbox`, `/teach-back` and `/refresh` on an interview track. Print it as the last line of the reply wherever a standard track prints its readiness verdict.
 
 **Closing.** The first writing command run after the interview time writes `Closed — not done` before anything else, unless the track is already `Done`. It also sets the next action to `none: interview passed; delete data/<track>/ when finished` and recommends no more sessions. Keep the lines named in `## Open exercise lines` of `AGENTS.md`: while something still bills, the next action is `/sandbox <track>` to remove it, then delete the folder. Once closed, the track stays closed. A track that reached Done keeps `Done`.
 
@@ -294,6 +294,19 @@ On an interview track, an exercise prepares the learner to talk about something 
 - **Level:** passing checks shows no ladder level. Explaining does. Ask the explanation questions open, and climb towards the bar with at most the follow-up cap of follow-ups per question.
 - **Ledger:** judge `status` from the closing table in `playbooks/sandbox.md`, but `layers` holds `L0` to `L4`, so write the highest level explained in place of Composition. In the table's first two rows it can raise the level; in the last two the level stays as it was. An exercise never lowers a level and never clears `OVERCLAIM`: that takes a fresh question. Keep the bar and any flag at the start of the last cell, with the `hands-on` date after them.
 - **Done:** only mock rounds count. Write no row in `assessments.md`, not even an `S` row. An objective shown only in an exercise is at most shaky on the talkability map. The next action is usually a mock round, on a different scenario.
+
+## Teach-back (/teach-back)
+
+On an interview track, a teach-back has the learner explain a topic to a newcomer. A mock round still tests them under pressure.
+
+- **When:** in Sprint or Steady. Never in Cram, and never once the track is closed: say so and recommend what `## Modes` recommends (in Cram, a mock round). If a `.teach-back/` folder is left over in either, only close it: offer the debrief on what was covered.
+- **Key:** follow the depth ladder up to the objective's bar and no higher. Give the twin and every edge case the ladder level of the idea it tests (the twin sits at L3, or at the bar if that is lower), and every essential point one too, with at least one point per level up to the bar.
+- **Level explained:** the highest level N such that every item at N or below has landed (`## 4. The student` of the playbook defines landing). An `unclear` item is left out; a level with nothing left isn't shown. No level above the bar can be shown, as the key has none.
+- **Ledger:** `layers` becomes the higher of the recorded level and the level explained, written `L0` to `L4`. It is raised only if no point at or below that level is `bare`, `missing` or `wrong`. A teach-back never lowers a level, even when the status drops. `status` follows the playbook's result table, judged against the bar: the key stops at the bar, so only an explanation held up to it is explained well and can give `holding`, and every other row applies as written. Keep the bar and any flag at the start of the last cell, with `teach-back YYYY-MM-DD` after them.
+  - An L2 explanation on a row recorded at L3 leaves `layers` at L3.
+  - An L2 explanation on an L4-bar row recorded at L1 raises `layers` to L2. The row isn't `holding`: the L3 and L4 points aren't landed, so no row of the table gives it.
+- **Done:** Only mock rounds count towards Done. Write no row in `assessments.md`. A row shown only here is at most shaky on the talkability map. A teach-back never clears `OVERCLAIM`: that takes a fresh question.
+- **After it:** recompute the verdict line per `## Done` and print it last. The next action is `/drill <track> <id>` for a gap, otherwise a mock round on a different scenario, as `## Modes` sets.
 
 ## Refresh (/refresh)
 

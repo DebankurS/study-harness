@@ -54,9 +54,10 @@ Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz`
 - **notes.md**: generators as above.
 - **state.md**: remove repaired items from the drill queue, add anything new this uncovered, set the next action (usually `/quiz <track> <area> practice` to retest in a different session, or `/sandbox <track> <id>` when the repaired idea is better shown by doing; if an exercise is already open, `/sandbox <track>` to resume it). Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
 - **log.md**: append one entry of at most 4 lines.
-- Delete `data/<track>/.session/`.
+- Delete `data/<track>/.session/`. Leave `data/<track>/.teach-back/` alone: an unfinished teach-back is not this session's.
 - End with the current readiness verdict from `state.md` (recompute it per `docs/rules/readiness.md` if the ledger changed it).
 - Tell the learner what was repaired, what is still shaky, and the next action. Keep it short.
+- Optionally one more line after that, `Optional: /teach-back <track> <id>`, for one row that is `holding`, is `deep` or lies in an area weighing 15% or more, and has no `teach-back` note in its last cell. Never for the row this session just taught. It never replaces the next action, and the next action doesn't change because of it. On an interview track, skip it in Cram or once closed.
 
 ## Prohibitions
 - Never lecture across several steps before one check.
