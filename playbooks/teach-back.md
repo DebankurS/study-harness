@@ -62,10 +62,10 @@ Write `key.md` before the first message:
 ## Edge cases
 - E1 (P1, P3): <situation> → <what happens> · because <reason> · verified: <source>
 ## Follow-ups
-- P1 broad: <situation, then "what happens?"> · needs: <what the learner must still work out and say>
-- P1 case: ... · needs: ...
-- P1 simpler: ... · needs: ...
-- P1 return: ... · needs: ...
+- P1 broad: <situation, then "what happens?"> · easy: <answer>
+- P1 case: ... · easy: ...
+- P1 simpler: ... · easy: ...
+- P1 return: ... · easy: ...
 - P2 broad: ...
 ## Wrong beliefs
 - W1: <what the student will say> · truth: <correction> · verified: <source>
@@ -76,7 +76,7 @@ Write `key.md` before the first message:
 - **Points:** 3 to 6 essential ones, exactly one of them the main idea, each with its reason. Each holds one idea: if it has an "and", a semicolon or two halves, make it two points. An example isn't part of a point.
 - **Twin:** what the topic is most often confused with. Look in the ledger row and "Known traps" first.
 - **Edge cases:** 2 to 4, ordinary ones first, with the points each bears on in brackets.
-- **Follow-ups:** for each point, four questions for when the learner is stuck, all of the form `happens` (section 4): `broad`, `case`, `simpler` (a smaller case of the same thing) and `return` (a new situation, kept for coming back to it). None voices a wrong belief. `needs` is what they must still work out and say to earn the point, reason included.
+- **Follow-ups:** for each point, four questions for a stuck learner, all of the form `happens` (section 4): `broad`, `case`, `simpler` (a smaller case of the same thing) and `return` (a new situation, kept for coming back to it). None voices a wrong belief. Test each as in section 4, step 3, before writing `key.md`.
 - **Wrong beliefs:** none to two. If the opening problem or a question carries a wrong idea, it is one of them and goes here too.
 - **Topic and words:** the syllabus line may state a point, so name the topic without one. The words are that name, the objective's prerequisites and the twin's name. If the twin's name would give a point away, write `describe it: <description>` instead.
 - **Opening:** a concrete problem the student can't solve without the main idea. It must not contain or hint at any point.
@@ -94,7 +94,7 @@ Then write `answers.md`, with the opening as its open thread. A belief the openi
 - W1: not put · tries 0
 - Retelling: not asked
 ## Open thread
-Check: <form happens · P2 needs: what the learner must still work out and say · E1 needs: ..., or open, or none>
+Check: <form happens · P2 easy: answer · E1 easy: ..., or open, or none>
 <the student's last message, word for word>
 ```
 
@@ -105,9 +105,9 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 
 **Every turn, in this order:**
 1. **Read** the reply for meaning, per `docs/rules/voice-input.md` (`## Open explanations`). A sound explanation by another route counts. Verify any claim outside the key that a mark or your reply depends on.
-2. **Choose** the next question. `Student turns:` counts the message you are drafting. If that reaches its `check at` number, ask only whether to go on or stop there, hold back the question you would have asked, and set `check at` to 10 more. "You pick" means go on. If the learner contradicts themselves and has taken neither statement back, ask the `clash` first. Next comes a weak explanation: vague, without a reason or in textbook wording. Then an edge case on what was just said, the twin, or a situation where an uncovered point matters.
-3. **Draft and check** the reply. If the learner is stuck on a point, or you turn to one not covered yet, use its next unused `broad`, `case` or `simpler` from `key.md`, worded to fit what they said, and note it on the point's line (`used: broad, case`); keep `return` for the return. Make up another only when none fits. Then write the `Check:` line: first the form of the question, then, for each part that hasn't landed and that any sentence of the reply touches, what the learner must still work out and say. That is what the key holds less what they have said and still hold; in the retelling, count only what they have said in it. If the question fits no form, or nothing is left to say, rewrite the reply and check it again. If it touches no such part, write `open` for an open question and `none` for anything else.
-   No sentence in the reply may contain a point that hasn't landed, or its reason, and saying something back must add nothing to it. Use no technical term outside `Words:` that the learner hasn't used, and take nothing false for granted, unless it is a wrong belief from the key.
+2. **Choose** the next question. `Student turns:` counts the message you are drafting. If that reaches its `check at` number, ask only whether to go on or stop, hold back the question you would have asked, and set `check at` to 10 more. "You pick" means go on. If the learner contradicts themselves and has taken neither statement back, ask the `clash` first. Next comes a weak explanation: vague, without a reason or in textbook wording. Then an edge case on what was just said, the twin, or a situation where an uncovered point matters.
+3. **Draft and check** the reply. If the learner is stuck on a point, or you turn to one not covered yet, use its next unused `broad`, `case` or `simpler` from `key.md`, worded to fit what they said, and note it on the point's line (`used: broad, case`); keep `return` for the return. Make up another only when none fits. Then write the `Check:` line: first the form of the question, then, for each part that hasn't landed and that the reply touches, `easy:` and the answer someone who doesn't know that part would most naturally give, using only what the reply itself says and common sense. Then read the reply and that answer with what the learner has already said and still holds (in the retelling, only what they said in it). If together they hold the missing point, or the missing reason, the reply gives it away, even as a described situation: rewrite it and check again. Do the same if the question fits no form. If the reply touches none, write `open` for an open question and `none` otherwise.
+   No sentence in the reply may contain a point that hasn't landed, or its reason, and saying something back must add nothing to it. Use no technical term outside `Words:` that the learner hasn't used, and take nothing false for granted, except a wrong belief from the key.
 4. **Write `answers.md` again as a whole file.** Never edit it in place, and send only after the write has succeeded. It holds the marks, tries, the learner's words, the turn count, and the open thread: the check, then the reply. A question held back goes there too, with its own check.
 5. **Send only the student's reply**, in the turn format from `AGENTS.md`.
 
