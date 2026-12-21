@@ -150,7 +150,7 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'send only after the write has succeeded' 'or only a nearby fact' 'can'"'"'t answer makes each point it bears on `missing`' 'a queue note that this session disproved' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`'; do
+for t in 'send only after the write has succeeded' 'or only a nearby fact' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
