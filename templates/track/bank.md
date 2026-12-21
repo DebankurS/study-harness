@@ -1,5 +1,5 @@
 # {{TRACK NAME}} — bank
-<!-- Questions worth seeing again: missed, shaky (right at <=50% confidence), hint-heavy, or surrendered. Written by /quiz and /drill, re-asked in LATER sessions.
+<!-- Questions worth seeing again: missed, shaky (right at <=50% confidence, or in /probe right without knowing why), hint-heavy, or surrendered. Written by /quiz, /drill and /probe, re-asked in LATER sessions.
      Cap: 40 active items. Read by area slice (grep the ids). Never used in full assessments. -->
 
 <!-- Entry shape (about 6 lines):
