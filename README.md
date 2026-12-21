@@ -119,7 +119,7 @@ You can pick the right option and still be unable to say how something works. In
 
 An illustrative excerpt:
 
-> **Student:** I've got a Kafka topic that one consumer can't keep up with. Someone said to run a few more copies of it. How would that even work, wouldn't they all read the same messages?
+> **Student:** I've got a Kafka topic that one consumer can't keep up with. Someone said to run a few more copies of it. How does that work? I'd expect them all to read the same messages.
 >
 > **You:** no so um they share a group, and each partition goes to just one consumer in the group, so they split it
 >
@@ -127,7 +127,7 @@ An illustrative excerpt:
 >
 > **You:** it'll be faster, five is more than three
 >
-> **Student:** Hmm, I don't get that. You said each partition goes to just one of them. So what are all five doing?
+> **Student:** I don't follow. You said each partition goes to just one of them, and that five will be faster than three. How do those fit together?
 
 The student doesn't say whether you're right, and its rules don't let it give you the missing piece. (Here, two of the five have nothing to read.) An economics student might ask instead why someone who is better at everything should bother to trade.
 

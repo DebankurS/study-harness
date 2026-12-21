@@ -150,7 +150,7 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced' 'as a question ("is that the same as'; do
+for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No sentence in the reply may contain a point that hasn'"'"'t landed' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
 tb_key=$(sed -n '/^## Follow-ups$/,/^## Opening$/p' playbooks/teach-back.md 2>/dev/null)
@@ -158,12 +158,23 @@ echo "$tb_key" | grep -qxF '## Opening' || err "playbooks/teach-back.md: key.md 
 for t in broad case simpler return; do
   echo "$tb_key" | grep "^- P1 $t: " | grep -qF 'needs: ' || err "playbooks/teach-back.md: key.md has no '$t' follow-up with what it needs from the learner"
 done
-grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'only a yes' | grep -qF 'rewrite the question' || err "playbooks/teach-back.md does not rewrite a prepared follow-up that needs only a yes"
-sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line in its open thread"
+grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'of the form `happens`' | grep -qF 'None voices a wrong belief' || err "playbooks/teach-back.md does not hold the prepared follow-ups to the form 'happens'"
+sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: <form ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line that starts with the form in its open thread"
 tb_check=$(grep '^3\. \*\*Draft and check' playbooks/teach-back.md)
-for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'what they have said and still hold' 'in the retelling, count only what they have said in it' 'only a yes' 'the last answer left' 'rewrite the reply and check it again'; do
+for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'what they have said and still hold' 'in the retelling, count only what they have said in it' 'first the form of the question' 'fits no form' 'rewrite the reply and check it again'; do
   echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
 done
+tb_forms=$(sed -n '/^\*\*Question forms\.\*\*/,/^\*\*Marks\.\*\*/p' playbooks/teach-back.md)
+for t in '- `happens`: ' '- `why`: ' '- `clash`: ' '- `compare`, for the twin only: ' 'prepared ones, edge cases and the twin included' 'a situation that states no result' 'quoted, then only "how do those fit together?"' 'how does that compare with ...?' 'No yes/no' 'either/or' '"how can/could/would ..."' '"why not"' '"why couldn'"'"'t ..."' '"does that mean ..."' 'no fact that decides the answer'; do
+  echo "$tb_forms" | grep -qF -- "$t" || err "playbooks/teach-back.md: the question forms lost '$t'"
+done
+grep -qi 'is that the same as' playbooks/teach-back.md AGENTS.md README.md && err "/teach-back asks about the twin with a yes/no question ('is that the same as')"
+for t in '· point "' '· reason "' 'Without a quote for the reason it is `bare`' 'A right point with a wrong reason is `wrong`' 'picked from options the student offered earns nothing'; do
+  grep '^- For each point with a mark' playbooks/teach-back.md | grep -qF -- "$t" || err "playbooks/teach-back.md: the two quotes behind a mark lost '$t'"
+done
+grep -qxF -- '- Student turns: 1 · check at 10' playbooks/teach-back.md || err "playbooks/teach-back.md: answers.md does not hold the number of the next turn check"
+grep '^2\. \*\*Choose' playbooks/teach-back.md | grep -F '`check at`' | grep -F '10 more' | grep -qF '"You pick" means go on' || err "playbooks/teach-back.md does not run the turn check from its number"
+grep -F 'An edge case and its point count as one' playbooks/teach-back.md | grep -F 'step out of role at once' | grep -qF '`/drill`' || err "playbooks/teach-back.md does not offer to end when a second part is stuck"
 grep '^5\. ' playbooks/teach-back.md | grep -qF "Send only the student's reply" || err "playbooks/teach-back.md does not keep the written check out of the message"
 grep -F 'ask the question under `## Open thread` again' playbooks/teach-back.md | grep -F 'without its `Check:` line' | grep -qF 'held back with it instead, also without its check' || err "playbooks/teach-back.md does not drop the 'Check:' line when a resume asks the question again"
 grep -F 'has no text under its last heading' playbooks/teach-back.md | grep -qF 'a `Check:` line alone' || err "playbooks/teach-back.md takes a 'Check:' line alone for an open thread"
