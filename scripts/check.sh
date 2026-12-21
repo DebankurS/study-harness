@@ -223,6 +223,16 @@ sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep -qF 'whatever its `s
 sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep '^1\. ' | grep -qF 'the latest mock row' || err "docs/rules/interview.md '## Done' does not judge a core objective by its latest mock row"
 grep '^- \*\*solid:' docs/rules/interview.md | grep -F 'latest mock round' | grep -qF "\`status\` hasn't since become" || err "docs/rules/interview.md '## Talkability map' calls a row solid after a weaker mock or a dropped status"
 sed -n '/^## Talkability map$/,/^## /p' docs/rules/interview.md | grep -qF 'its `status` has since become `shaky` or `drill`' || err "docs/rules/interview.md '## Talkability map' does not mark a row at its bar whose status dropped"
+tb_look=$(grep '^\*\*Second look' playbooks/teach-back.md)
+for t in 'the reply its reason is quoted from' 'Cover the reply' 'write the answer someone who doesn'"'"'t know the point would most naturally give' 'a link that was the learner'"'"'s to make' '`gave away` on its line' 'settle it as `not reached`' 'Leave `Raises:` as it is' 'can'"'"'t reread that message, skip the point'; do
+  echo "$tb_look" | grep -qF -- "$t" || err "playbooks/teach-back.md: the second look before grading lost '$t'"
+done
+sed -n '/^\*\*Second look/,$p' playbooks/teach-back.md | grep -q '^\*\*Nothing to grade' || err "playbooks/teach-back.md does not take the second look before 'Nothing to grade'"
+grep '^\*\*Nothing to grade' playbooks/teach-back.md | grep -qF 'no line says `gave away`' || err "playbooks/teach-back.md treats a session whose only credited points were given away as nothing to grade"
+grep '^1\. \*\*answers.md:' playbooks/teach-back.md | grep -qF 'the settled marks and notes' || err "playbooks/teach-back.md does not save the second look for an interrupted write-back"
+tb_debrief=$(sed -n '/^## 7/,/^## 8/p' playbooks/teach-back.md)
+echo "$tb_debrief" | grep '^2\. ' | grep -qF '`not reached` point without `gave away`' || err "playbooks/teach-back.md calls a given-away point not covered in the debrief"
+echo "$tb_debrief" | grep '^4\. ' | grep -F "it wasn't counted" | grep -qF 'With `Raises: no`' || err "playbooks/teach-back.md does not say in the debrief that a given-away point wasn't counted, or that nothing was raised"
 book_sections='Ingest and index
 Book syllabus
 Tiering
