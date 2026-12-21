@@ -156,12 +156,14 @@ done
 tb_key=$(sed -n '/^## Follow-ups$/,/^## Opening$/p' playbooks/teach-back.md 2>/dev/null)
 echo "$tb_key" | grep -qxF '## Opening' || err "playbooks/teach-back.md: key.md has no '## Follow-ups' before '## Opening'"
 for t in broad case simpler return; do
-  echo "$tb_key" | grep "^- P1 $t: " | grep -qF 'needs: ' || err "playbooks/teach-back.md: key.md has no '$t' follow-up with what it needs from the learner"
+  echo "$tb_key" | grep "^- P1 $t: " | grep -qF 'easy: ' || err "playbooks/teach-back.md: key.md has no '$t' follow-up with the easiest answer to it"
 done
 grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'of the form `happens`' | grep -qF 'None voices a wrong belief' || err "playbooks/teach-back.md does not hold the prepared follow-ups to the form 'happens'"
-sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: <form ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line that starts with the form in its open thread"
+sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: <form ' | grep -qF 'easy: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line with the form, then the easiest answer, in its open thread"
+grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'section 4, step 3' | grep -qF 'before writing `key.md`' || err "playbooks/teach-back.md does not test the prepared follow-ups against the easiest answer before key.md is written"
+grep -qF 'needs:' playbooks/teach-back.md && err "playbooks/teach-back.md still has 'needs:' where 'easy:' belongs"
 tb_check=$(grep '^3\. \*\*Draft and check' playbooks/teach-back.md)
-for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'what they have said and still hold' 'in the retelling, count only what they have said in it' 'first the form of the question' 'fits no form' 'rewrite the reply and check it again'; do
+for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'first the form of the question' 'for each part that hasn'"'"'t landed and that the reply touches, `easy:`' 'the answer someone who doesn'"'"'t know that part would most naturally give' 'using only what the reply itself says and common sense' 'read the reply and that answer with what the learner has already said and still holds' 'in the retelling, only what they said in it' 'If together they hold the missing point, or the missing reason, the reply gives it away' 'even as a described situation' 'rewrite it and check again' 'fits no form' 'write `open` for an open question and `none` otherwise'; do
   echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
 done
 tb_forms=$(sed -n '/^\*\*Question forms\.\*\*/,/^\*\*Marks\.\*\*/p' playbooks/teach-back.md)
@@ -221,6 +223,16 @@ sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep -qF 'whatever its `s
 sed -n '/^## Done$/,/^## /p' docs/rules/interview.md | grep '^1\. ' | grep -qF 'the latest mock row' || err "docs/rules/interview.md '## Done' does not judge a core objective by its latest mock row"
 grep '^- \*\*solid:' docs/rules/interview.md | grep -F 'latest mock round' | grep -qF "\`status\` hasn't since become" || err "docs/rules/interview.md '## Talkability map' calls a row solid after a weaker mock or a dropped status"
 sed -n '/^## Talkability map$/,/^## /p' docs/rules/interview.md | grep -qF 'its `status` has since become `shaky` or `drill`' || err "docs/rules/interview.md '## Talkability map' does not mark a row at its bar whose status dropped"
+tb_look=$(grep '^\*\*Second look' playbooks/teach-back.md)
+for t in 'the reply its reason is quoted from' 'Cover the reply' 'write the answer someone who doesn'"'"'t know the point would most naturally give' 'a link that was the learner'"'"'s to make' '`gave away` on its line' 'settle it as `not reached`' 'Leave `Raises:` as it is' 'can'"'"'t reread that message, skip the point'; do
+  echo "$tb_look" | grep -qF -- "$t" || err "playbooks/teach-back.md: the second look before grading lost '$t'"
+done
+sed -n '/^\*\*Second look/,$p' playbooks/teach-back.md | grep -q '^\*\*Nothing to grade' || err "playbooks/teach-back.md does not take the second look before 'Nothing to grade'"
+grep '^\*\*Nothing to grade' playbooks/teach-back.md | grep -qF 'no line says `gave away`' || err "playbooks/teach-back.md treats a session whose only credited points were given away as nothing to grade"
+grep '^1\. \*\*answers.md:' playbooks/teach-back.md | grep -qF 'the settled marks and notes' || err "playbooks/teach-back.md does not save the second look for an interrupted write-back"
+tb_debrief=$(sed -n '/^## 7/,/^## 8/p' playbooks/teach-back.md)
+echo "$tb_debrief" | grep '^2\. ' | grep -qF '`not reached` point without `gave away`' || err "playbooks/teach-back.md calls a given-away point not covered in the debrief"
+echo "$tb_debrief" | grep '^4\. ' | grep -F "it wasn't counted" | grep -qF 'With `Raises: no`' || err "playbooks/teach-back.md does not say in the debrief that a given-away point wasn't counted, or that nothing was raised"
 book_sections='Ingest and index
 Book syllabus
 Tiering
