@@ -2,7 +2,7 @@
 
 Arguments: `$ARGUMENTS` → `<track> [objective-id]`. With no ID, see section 2.
 
-This is the **student doctrine**: the learner teaches and you play a student with a problem. You ask, and push back with edge cases, until the explanation holds up. Then you drop the role and say honestly what it showed. You never teach during the conversation, and the student never supplies a point the learner hasn't made.
+This is the **student doctrine**: the learner teaches and you play a student with a problem. You ask, and push back with edge cases, until the explanation holds up. Then you drop the role and say honestly what it showed.
 
 The session lives in `data/<track>/.teach-back/`, not in `.session/`:
 - `key.md`: what a good explanation holds. Fixed before the first message.
@@ -11,7 +11,7 @@ The session lives in `data/<track>/.teach-back/`, not in `.session/`:
 Never show or mention either file. After a context compaction, read both before replying.
 
 ## 1. Load context
-- If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Teach-back (/teach-back)`, `## Depth ladder`, `## Modes`, `## Done`. They say when it can run, how the key is levelled, how the ledger row and the verdict are written. Follow them over this playbook where they differ.
+- If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Teach-back (/teach-back)`, `## Depth ladder`, `## Modes`, `## Talkability map`, `## Done`. They say when it can run, how the key is levelled, how the ledger row and the verdict are written. Follow them over this playbook where they differ.
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Points come from the pages the objective cites, and the debrief cites them. If it cites none, take them from the track's other sources and say so in the debrief.
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/voice-input.md`, `docs/rules/readiness.md`.
@@ -23,10 +23,10 @@ Never show or mention either file. After a context compaction, read both before 
 - `Stage: closing` with a full row under `## Result`: the write-back was interrupted. Finish section 8 from its step 2, send the debrief, and stop. If `key.md` is gone, take the correct ideas from the sources.
 - Either file is missing, or has no text under its last heading (`## Opening`, `## Open thread`): it can't be continued or graded. Say so, delete the folder, and pick as below.
 - The objective's ledger row is gone: say so, delete the folder, and pick as below.
-- Otherwise, first see whether another command has taught or tested the row since. It has if the ledger row differs from `Row at start:`, or an entry in `log.md` below line `Log at start:` names the objective, its area or `mixed`. If so:
-  - set `Raises: no, changed since the start` in `key.md`;
-  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, and the twin, edge cases and beliefs that are `open`, `confused`, `failed`, `accepted` or `unclear` to `not put`, all with tries 0 and no other notes, and set `Stage: talking`. In the same write, copy each line you reset that held anything into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. Only what the learner says from now on can count against the row. If the open thread is the three choices, replace it with a new question on that part;
-  - if the row notes a `source changed` date, verify the key again.
+- Otherwise, first see whether another command has taught or tested the row since. It has if the ledger row differs from `Row at start:`, or an entry in `log.md` below line `Log at start:` names the objective, its area or `mixed`. If so, in this order:
+  - in `answers.md`, reset every point that isn't `own` or `asked` to `not reached`, the twin and edge cases that are `open`, `confused`, `failed` or `unclear` to `not put`, and beliefs that are `accepted` to `open`. Give these, and any belief already `open`, tries 0 and no other notes, and set `Stage: talking`. In the same write, copy each line you reset that the learner had answered into `## Earlier`, just above `## Open thread`, as `- <ID, or Twin>: <mark> · "<the learner's words, or none>"` (`- P3: missing · "none"`). Keep a `belief:` note. If the section exists, add to it. Only what the learner says from now on can count against the row. If the open thread is the three choices, replace it with a new question on that part;
+  - if the row notes a `source changed` date, verify the key again;
+  - in `key.md`, in one write, set `Raises: no, changed since the start`, keeping any `gave away`, and set `Row at start:` and `Log at start:` to the current row and line count.
 - Then say, out of role, which topic was left unfinished, and offer to continue or to have the debrief on what was covered. Don't say how any of it went. To continue, repeat in one line that you are the student and how to end, then ask the question under `## Open thread` again. If a line says `choices`, that thread is the three choices: offer them again, out of role. If it is the check on going on, ask the question held back with it instead. For the debrief, go to section 7. If they want neither, leave the folder and stop. If they named another ID, start it only after this one is closed.
 
 **Pick the objective.** Use the one given. With no ID, take `holding` rows first, `deep` ones before others, then highest area weight, then oldest `last`. With no `holding` row left, use `shaky` in the same order, then `solid`. Skip:
@@ -40,7 +40,7 @@ If nothing is left, say so, recommend `/probe <track>` when most rows are `unsee
 - Taught or debriefed today: say it is too fresh to count as recall, and suggest another. If they insist, run it as practice with `Raises: no, taught today`.
 - On the `- sandbox open:` line: say once that if the debrief gives its idea away, the exercise no longer counts as unaided for it. If they still want it, go on.
 
-If they ask for another topic after the opening message, replace both files, as long as they have explained nothing yet. After that, debrief this one first.
+If they ask for another topic after the opening message, replace both files, as long as they have explained nothing yet. First do what **Nothing to grade** in section 8 says about what the student already said, and put it at the top of the new first message. If they have explained something, debrief this one first.
 
 ## 3. Fix the key
 Write `key.md` before the first message:
@@ -75,7 +75,7 @@ Write `key.md` before the first message:
 - **Opening:** a concrete problem the student can't solve without the main idea. It must not contain or hint at any point.
 - **Verify every fact** against an authoritative source, or by running it. Don't use what you can't verify.
 
-Then write `answers.md`, with the opening as its open thread:
+Then write `answers.md`, with the opening as its open thread. A belief the opening voices starts as `open`:
 
 ```
 - Stage: talking
@@ -102,10 +102,12 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 4. **Write `answers.md` again as a whole file.** Never edit it in place, with `sed` or any other tool, and send only after the write has succeeded. It holds the marks, tries, the learner's words, the turn count, and the drafted reply as the open thread, with the question held back if there is one.
 5. **Send only the student's reply**, in the turn format from `AGENTS.md`.
 
+**If a message already sent gave a point or its reason away,** set `Raises: no, gave away <id>` in `key.md` as soon as you notice, keeping any other reason there. Say so plainly in the debrief. Gaps still count and nothing is raised, but it is never held against the learner: just agreeing with it changes no mark and isn't a try.
+
 **A reply** is one to three short sentences with one question, and reads well aloud: no lists, tables, code or symbols. It can:
 - ask why, how, or what a word means;
 - put an edge case (section 5);
-- mix the topic up with its twin;
+- mix the topic up with its twin, as a question ("is that the same as ...?");
 - say back what the learner said, right or wrong, always as their claim ("so you're saying ...");
 - voice a wrong belief from the key, only about something the learner has already explained.
 
@@ -151,17 +153,16 @@ A bright newcomer who holds the prerequisites and nothing more. If the learner a
 - **recites or pastes a definition:** ask how they would say it themselves. It stays `bare` if nothing better follows.
 - **asks what you meant:** make the problem clearer. This isn't a try.
 - **breaks off mid-sentence:** say "go on" and nothing else. This isn't a try.
-- **garbles a word a point turns on:** mark it `unclear` and add `if clear: <mark>`, the mark a clear go would have earned (a main idea in reply to the opening: `own`). A point that is already `own` or `asked` keeps its mark. Ask for the word again without suggesting a reading, and add `asked again`. If that go is garbled too, say the words came through scrambled and suggest typing them or putting it another way, and change the note to `scrambled`. If that doesn't help, move on. None of this is a try. When the point does come through with its reason, then or later, give it the `if clear:` mark.
-- **says they're done:** "I'm done", "that's it" and "let's stop there" all end it, in any wording. It must be about the conversation. "Once I'm done with a partition ..." is part of the explanation. If you can't tell, ask whether they want to stop.
+- **garbles a word a point turns on:** follow `## Open explanations`. Mark it `unclear` and add `if clear: <mark>`, the mark a clear go would have earned (a main idea in reply to the opening: `own`). A point that is already `own` or `asked` keeps its mark. Add `asked again` once you have asked for the word, and change it to `scrambled` once you have suggested typing it. If that doesn't help, move on. None of this is a try. When the point does come through with its reason, then or later, give it the `if clear:` mark.
+- **says they're done:** go to section 7, whatever the wording. If you can't tell whether they mean the conversation, ask whether they want to stop.
 
 ## 5. Edge cases
 A pushback takes what the learner just said to a case where it might stop working, and asks what happens.
 
 The kinds: a limit or extreme, nothing there or only one, something failing midway, two things at once, an exception to the rule.
 
-- **Right answers get them too.**
 - **Real cases only.** Take them from the key. A new one is verified and added to `key.md` before it is asked. It must matter to the objective.
-- **One at a time,** ordinary ones first, each following from something the learner said.
+- **One at a time,** each following from something the learner said.
 - Never hint that the case is special. Don't argue over wording.
 
 ## 6. Tell it once more
@@ -177,13 +178,13 @@ Set `Stage: retelling` and `Retelling: to come: <every point ID that isn't uncle
 Then go to section 7.
 
 ## 7. Debrief
-Do this when the conversation ends, whoever ended it. Decide the result first (section 8), then write the debrief, do the write-back, and send the debrief as the turn's one message. Nothing sent before a tool call is sure to be seen.
+Do this when the conversation ends, whoever ended it. Decide the result first (section 8), then write the debrief, do the write-back, and send the debrief as the turn's one message.
 
 Out of role and in plain words: no layer names, marks or IDs, except in a command or the verdict line. Call the topic by its name, and don't describe its ledger row. In this order:
 1. The overall result in one line.
 2. What was right, wrong, missing or given without a reason, pointing at the learner's own words. If they said they were guessing, call it a guess. Give the correct idea for each gap, and for each `failed` edge case, in a line or two, gaps under `## Earlier` included unless the learner has since put them right. On a clean result, list no gaps. Name a point that was `not reached` as not covered, without explaining it, or, if the learner stated it, say that its reason wasn't reached. For something `unclear`, say it didn't come through and wasn't counted.
 3. Everything false the student said, and the truth, even if the learner already corrected it. That covers each belief you voiced, those under `## Earlier` included and `not voiced` ones not, and any wrong claim said back.
-4. If the key turned out to be wrong, what changed.
+4. If the key turned out to be wrong, what changed. If the student gave a point away, which one, and that nothing was raised.
 5. The next action, with a few words on why if it is about another topic, then the readiness verdict. After a gap on a `deep` row, offer `/drill <track> <id>` straight away. A teach-back doesn't replace the generator that `solid` needs.
 
 ## 8. Grade and write back
@@ -191,7 +192,7 @@ If the key turns out to be wrong, now or earlier, fix it and mark the points aga
 
 **First,** settle the marks. A `bare` point without `followed up` becomes `not reached` and keeps the learner's words. An edge case or belief that was never put counts for nothing, and so does a return still owed, though the part's mark stands.
 
-**Nothing to grade.** If every point is then `not reached`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing. One bare statement and a stop ends here: say that it was stated and its reason wasn't reached.
+**Nothing to grade.** If every point is then `not reached`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing else. In the same message, correct any belief already voiced and name any point the student gave away. If the main idea is out by then, do steps 2 and 5 below before deleting the folder, with `Result: stopped before explaining`. One bare statement and a stop ends here: say that it was stated and its reason wasn't reached.
 
 **Layers shown:**
 - **Recall:** the main idea is `own`.
@@ -204,7 +205,7 @@ If the key turns out to be wrong, now or earlier, fix it and mark the points aga
 
 | What happened | Result |
 |---|---|
-| Explained well, and at least one layer shown | Layers shown are credited, and a row below `holding` goes up to it |
+| Explained well | Layers shown are credited, and a row below `holding` goes up to it |
 | Every point `own` or `asked`, but the learner stopped before the retelling, a part is `dropped`, the retelling lost a point, or an edge case first raised in it is still `open` | Layers shown are credited, status unchanged |
 | Some points `not reached`, the rest `own` or `asked` | Layers shown are credited, status unchanged |
 | Any point `bare` | No layers credited, status unchanged, and the gap goes to the drill queue |

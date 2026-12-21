@@ -150,7 +150,7 @@ done | grep . && fail=1
 for m in own asked bare missing wrong unclear 'not reached'; do
   grep -qF "| \`$m\` |" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md does not define the mark '$m'"
 done
-for t in 'send only after the write has succeeded' 'or only a nearby fact' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' 'came through scrambled' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`'; do
+for t in 'send only after the write has succeeded' 'only a point the answer can'"'"'t be reached without' 'a queue note that this session disproved' '`wc -l < data/<track>/log.md`' 'No situation or question may already contain the point' 'keep the next action already there' '`if clear: <mark>`' 'A `bare` point without `followed up`' 'two edge cases that aren'"'"'t `unclear`' 'either way it comes off `to come`' 'Never set `solid`' 'no layer is credited and no status goes up' 'again as a whole file' '`Raises: no, gave away <id>`' 'set `Row at start:` and `Log at start:` to the current row and line count' 'A belief the opening voices starts as `open`' 'correct any belief already voiced' 'as a question ("is that the same as'; do
   grep -qF -- "$t" playbooks/teach-back.md 2>/dev/null || err "playbooks/teach-back.md lost '$t'"
 done
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
@@ -160,7 +160,6 @@ echo "$open_lines" | grep -qF '`/teach-back`' || err "AGENTS.md '## Open exercis
 grep '^## Quick check' docs/rules/freshness.md | grep -qF '`/teach-back`' || err "docs/rules/freshness.md does not run the quick check for /teach-back"
 grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -qF '`## Teach-back (/teach-back)`' || err "playbooks/teach-back.md does not point at the '## Teach-back (/teach-back)' section of docs/rules/interview.md"
 grep 'docs/rules/interview.md' playbooks/teach-back.md | grep -q 'Kind: interview' || err "playbooks/teach-back.md does not hand Kind: interview tracks to docs/rules/interview.md"
-grep -qF "isn't available on interview tracks" playbooks/teach-back.md && err "playbooks/teach-back.md still says teach-back is unavailable on interview tracks"
 for p in playbooks/status.md playbooks/quiz.md playbooks/drill.md; do
   grep -qF 'Optional: /teach-back <track> <id>' "$p" || err "$p does not carry the optional /teach-back line"
   grep -F 'Optional: /teach-back <track> <id>' "$p" | grep -qF 'a `holding` row that is also `deep`' || err "$p's optional /teach-back line does not require a holding row that is also deep or heavy"
