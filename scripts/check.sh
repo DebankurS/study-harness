@@ -129,6 +129,9 @@ playbooks/quiz.md|skip the objectives on the `- sandbox open:` line
 playbooks/sandbox.md|append the next `S` row
 playbooks/sandbox.md|**Newer results elsewhere stand.**
 playbooks/drill.md|the exercise no longer counts as unaided for it
+playbooks/probe.md|Send exactly `What made you pick that?`
+AGENTS.md|the whole message is `What made you pick that?`
+docs/rules/question-bank.md|never one marked `cued`
 templates/track/assessments.md|they never count towards the number, average, last three or recency of full assessments
 EOF
 book_sections='Ingest and index
@@ -222,6 +225,12 @@ for n in 1 2 3 4 5 S1; do
   echo "| $n | 2026-01-01 | 40 | 85 | basics (80) | ok | - |" >> "$tmp/assessments.md"
 done
 [ "$(grep -cE "${full_row:-^}" "$tmp/assessments.md")" = 5 ] || err "readiness: five full assessments plus an S1 row do not count as 5"
+
+draw=$(sed -n 's/^7\. .*`\(od [^`]*\)`.*/\1/p' playbooks/probe.md)
+[ -n "$draw" ] || err "playbooks/probe.md gives no command to draw the key's letter"
+draws=$(i=0; while [ $i -lt 60 ]; do sh -c "${draw:-:}"; i=$((i + 1)); done)
+[ "$(echo "$draws" | grep -c '')" = 60 ] || err "probe: a draw of the key's letter does not print exactly one line"
+[ "$(echo "$draws" | sort -u | tr -d '\n')" = ABCD ] || err "probe: 60 draws of the key's letter do not cover exactly A to D"
 
 load_context=$(sed -n '/^## 1\. Load context$/,/^## 2\./p' playbooks/sandbox.md)
 open_row=$(echo "$load_context" | sed -n "s/.*\`grep -rl --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")

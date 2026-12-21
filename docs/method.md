@@ -53,7 +53,9 @@ Learner state and books stay private. Everything under `data/` is gitignored, an
 
 **Three question modes, in prerequisite order.** Recall (does it come to mind from a varied cue), Discrimination (does the right one beat a live confusable), Composition (does a multi-step scenario run as a whole). Failing a later layer often means the earlier one is weaker than it looked, so drop back and test it.
 
-**Calibrate with confidence.** Every answer carries a stated confidence. Wrong with high confidence is a committed misconception, the strongest signal there is. Right with low confidence is fragile. This matters because real assessments punish confident wrong beliefs the most.
+**Calibrate with confidence.** Every answer carries a stated confidence. Wrong with high confidence usually means a committed misconception, the strongest signal there is. Right with low confidence is usually fragile. This matters because real assessments punish confident wrong beliefs the most.
+
+**Confidence isn't evidence of knowledge.** People guess at 90%, and reason soundly at 40%. So `/probe` also asks what an answer was based on, and that decides what the map records. A guess shows a gap whether it lands or not. A right answer taken from a clue in the question shows nothing about the learner, because the question failed. This relies on honesty: a guess with an invented reason still earns credit, until a fresh `/quiz` question tests it.
 
 **Honest verdicts.** Never soften a wrong answer or inflate a right one. Classify every miss: cue miss (nothing came), discrimination error (wrong candidate won), execution slip, careless, or structural (the belief itself is wrong). Only structural misses need repair of the belief.
 
