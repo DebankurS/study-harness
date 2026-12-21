@@ -161,10 +161,13 @@ done
 grep '^- \*\*Follow-ups:\*\*' playbooks/teach-back.md | grep -F 'only a yes' | grep -qF 'rewrite the question' || err "playbooks/teach-back.md does not rewrite a prepared follow-up that needs only a yes"
 sed -n '/^## Open thread$/,/^```$/p' playbooks/teach-back.md | grep '^Check: ' | grep -qF 'needs: ' || err "playbooks/teach-back.md: answers.md has no 'Check:' line in its open thread"
 tb_check=$(grep '^3\. \*\*Draft and check' playbooks/teach-back.md)
-for t in '`Check:`' 'its next unused follow-up' 'only a yes' 'the last answer left' 'rewrite the reply and check it again'; do
+for t in '`Check:`' 'its next unused `broad`, `case` or `simpler`' 'keep `return` for the return' 'note it on the point'"'"'s line (`used: broad, case`)' 'what they have said and still hold' 'in the retelling, count only what they have said in it' 'only a yes' 'the last answer left' 'rewrite the reply and check it again'; do
   echo "$tb_check" | grep -qF -- "$t" || err "playbooks/teach-back.md: the check before each reply lost '$t'"
 done
-grep -F 'no `## Follow-ups`' playbooks/teach-back.md | grep -qF 'It still resumes' || err "playbooks/teach-back.md does not resume an older key.md without follow-ups"
+grep '^5\. ' playbooks/teach-back.md | grep -qF "Send only the student's reply" || err "playbooks/teach-back.md does not keep the written check out of the message"
+grep -F 'ask the question under `## Open thread` again' playbooks/teach-back.md | grep -F 'without its `Check:` line' | grep -qF 'held back with it instead, also without its check' || err "playbooks/teach-back.md does not drop the 'Check:' line when a resume asks the question again"
+grep -F 'has no text under its last heading' playbooks/teach-back.md | grep -qF 'a `Check:` line alone' || err "playbooks/teach-back.md takes a 'Check:' line alone for an open thread"
+grep '^- \*\*The return\*\*' playbooks/teach-back.md | grep -qF 'or a new situation if that is used' || err "playbooks/teach-back.md has no question for a return whose follow-up is used"
 grep -qF '  .teach-back/' AGENTS.md || err "AGENTS.md data layout has no .teach-back/"
 grep '^## Turn format' AGENTS.md | grep -qF '`/teach-back`' || err "AGENTS.md turn format does not cover /teach-back"
 sed -n '/^## Truthfulness$/,$p' AGENTS.md | grep -F '`/teach-back`' | grep -qF '`key.md`' || err "AGENTS.md '## Truthfulness' lost the exception for wrong beliefs voiced in /teach-back"
