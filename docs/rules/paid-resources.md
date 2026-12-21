@@ -1,6 +1,15 @@
 # Paid resources
 
-For `/sandbox`, before offering anything that may cost money, and whenever the exercise has a resource line. `playbooks/sandbox.md` holds the line format, the next-action ending and the credentials rule.
+For `/sandbox`, before offering anything outside the exercise folder, free things too, and whenever the exercise has a resource line. `playbooks/sandbox.md` holds the next-action ending and the credentials rule.
+
+## Outside the exercise folder
+- **Who creates what:** the learner creates accounts and cloud resources, guided one step at a time. You work inside once they give you access, and never run anything there that creates or enlarges something billed.
+- **Signing in:** have the learner sign in or store the key on their own machine, and refer to it by name.
+- **What counts as paid:** anything that can bill, including metered use of an account they already have, and a free tier or trial that can run out. All of it needs the steps below.
+- **Record** each thing created, free ones too, as one line under `## Resources` in `exercise.md`. The state comes last and is `running`, `stopped` or `removed`:
+
+  `- <resource>: <where> · <free, or estimated cost per day running, and stopped> · since YYYY-MM-DD HH:MM · running`
+- **Proving checks there:** stay within what was approved, and undo your solution before the learner starts. On a resource the learner creates, prove the checks on sample results first, then confirm their pass thresholds on the learner's first real run, before any attempt. That makes them proven.
 
 ## Before anything is created
 1. **Estimate** from the provider's current pricing page and cite it: cost per day while running, cost while stopped, and the likely total. If you can't check the price, say so and never quote a number from memory. Ask the learner to read it to you from that page. With no price there is no estimate, so drop the option. A free tier whose limits can't be read is the one exception. Offer it only if the learner confirms it can't charge them: the account has no payment method, or the service stops at the limit. Say plainly that the limits are unchecked, and still get a yes. If they can't confirm that, treat it as paid with no price and drop it.

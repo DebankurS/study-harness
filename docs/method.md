@@ -20,7 +20,7 @@ A track differs from open-ended tutoring in one way: the goal is fixed up front,
 
 **A check plays the part of a question.** It is written before the attempt, like an answer key. It tests a result, not a method, so a sound solution the agent didn't expect still passes. It is proven first: it must fail on the starting files and pass on a real solution, or the learner is told it is unproven. Where a result can't be run, such as a letter, a rubric fixed in advance does the job. A failed check isn't a miss, because trying things is the work. What counts is what the attempt shows about an objective. Hints and teaching follow the same rules as in `/quiz` and `/drill`.
 
-**Passing isn't enough.** A solution can pass by luck, by copying a pattern, or for a reason the learner has wrong. So the learner also explains why it works and predicts what one change would do. Without that, no row is promoted, and the gap goes to the drill queue. Each objective is judged on its own evidence. If another command teaches its idea while the exercise is open, that counts as teaching, and a later miss elsewhere outweighs an earlier pass here. A wrong belief about something outside the exercise goes to the drill queue without costing the exercise anything. An exercise never sets `solid`. That still takes a fresh question in a later `/quiz`.
+**Passing isn't enough.** A solution can pass by luck, by copying a pattern, or for a reason the learner has wrong. So the learner also explains why it works and predicts what one change would do. Without that, no row is promoted, and the gap goes to the drill queue. Each objective is judged on its own evidence. If another command teaches its idea while the exercise is open, that counts as teaching, and a later miss elsewhere outweighs an earlier pass here. A wrong belief about something outside the exercise goes straight to the drill queue, without costing the exercise anything. An exercise never sets `solid`. That still takes a fresh question in a later `/quiz`.
 
 **Explaining is a separate job too.** Every other mode asks for an answer or teaches one. A learner can pick the right option, or finish an exercise, and still be unable to say how the thing works. Building the whole explanation in their own words shows gaps that a right answer hides. It isn't the last step of a drill, because an explanation given straight after teaching shows comprehension, not recall. So a topic taught the same day raises nothing.
 
@@ -53,7 +53,16 @@ Both were tried together in twenty sessions, with the same ten made-up learners 
 
 **The student gives points away about as often as before.** In both cases the agent did write an easiest answer, but one that made its question look safe. On known giveaways, a fresh agent given the same wording had caught 23 of 24. An agent in the middle of the talk seems to judge its own question too kindly. **The second look did its job:** it caught both, so neither was credited. It also dropped four points that the judge didn't call clear giveaways, three of them borderline, and that kept one row from going up. Sessions didn't get longer: 11.3 student messages on average, against 11.4.
 
-A model playing a student can still say too much. When it notices during the talk, that session raises nothing. When the second look finds it, that point isn't counted. The debrief says so either way. That is one more reason a teach-back never sets `solid`: a fresh `/quiz` question has the last word.
+A model playing a student can still say too much. Whether it notices during the talk or the second look finds it, that point isn't counted, for or against, and the debrief says so. The rest of the session still counts. That is one more reason a teach-back never sets `solid`: a fresh `/quiz` question has the last word.
+
+**Shorter playbooks, same results.** `/teach-back` and `/sandbox` were then cut from 5,009 and 3,433 words to under 3,500 and 2,500, mostly by letting one rule do the work of several. An agent reads a playbook whole before the session starts, so every word costs time and context. Rare recovery steps moved to `docs/rules/resume.md`, and rules for anything outside the exercise folder to `docs/rules/paid-resources.md`. Five new made-up learners were run on both versions:
+
+| `/teach-back` | Sessions | Messages | Gave a point away | Borderline |
+|---|---|---|---|---|
+| Before the cut | 5 | 44 | 0 | 1 |
+| After the cut | 13 | 124 | 0 | 5 |
+
+Ten of the 13 ran before a review of the cut, whose fixes the last three include. Every ledger result was judged fair in both versions. The judge faulted a detail of the debrief in 1 session before and 3 after. These learners were easier than the ones in the trials above, since the old version gave nothing away either. So the numbers show no harm, not an improvement. Three `/sandbox` cases, one of them cut off and resumed, ended with comparable results before and after. Paid resources, interview tracks, and a teach-back resumed after a cut-off weren't run.
 
 **Pushback means edge cases.** The student doesn't argue or say "wrong". It takes what the learner just said to a limit, a failure or an exception, and asks what happens. A case that doesn't fit lets the learner find the hole and mend it, and what they end up with is what counts. Right explanations get edge cases too, so being pushed carries no verdict. When the pieces are there, the learner tells it once more from the start, to show that they hold together. Teaching waits for the debrief. That is also where anything false said in role is corrected.
 
@@ -121,4 +130,4 @@ Learner state and books stay private. Everything under `data/` is gitignored, an
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Attaching a book to an existing track, page citations on objectives | `/source-add` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book, resume) | `docs/rules/` |
