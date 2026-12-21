@@ -12,7 +12,7 @@ This is the **prober doctrine**: your whole job is a precise map of what the lea
 - `state.md`, optional `data/profile.md` (what is held, what is thin, deep topics), `guidelines.md`, and the syllabus and ledger rows for the chosen area (grep the slice).
 - `data/shared/concepts.md` section for any `deep`-tagged rows in scope.
 - Rows already `holding` or `solid` with a recent `last` need no probing. Skip them. Resuming a half-finished probe means starting with any row whose note says `cued, re-probe`, whatever its status, then the first `unseen` row without a `gap` or `blocked by` note.
-- If `.session/key.md` is already there, an earlier session was cut off. Read it first and record the answers it holds that the ledger doesn't. Drop a `pending` one ungraded, and probe that rung again on a fresh surface.
+- If `.session/key.md` is already there, an earlier session was cut off. Read it first and record the answers it holds that the ledger doesn't. Drop a `pending` one ungraded, and probe that rung again on a fresh surface; that follow-up doesn't count as asked.
 - Learner context is in `data/profile.md` (if present) and `guidelines.md`. Enter high where the learner's background is strong, and expect thin spots elsewhere.
 
 ## 2. Reason out the strands
@@ -38,11 +38,11 @@ Same craft as `/quiz`:
 1. Solve it first and try to shortcut it. Fix or discard anything solvable without the target.
 2. Verify any fact you aren't sure of against an authoritative source before it goes into a question or key.
 3. Never announce the target. The scenario must make the concept come to mind.
-4. **Options match.** Each is a bare claim of about the same length, detail and register, with no "because…" or explanation in it. If the key needs more words, give the distractors the same detail or cut the key down. Each distractor is a believable wrong model. No "all/none of the above", and no absolutes ("always", "never") used only in distractors.
-5. **Read the options without the stem.** If one stands out (longer, more specific, more hedged), rewrite them. Then read them against the stem: the key must not be the only one that echoes its wording or fits its grammar. After any rewrite, confirm again that exactly one option is right, because added detail can make a distractor true.
+4. **Options match.** Each is a bare claim of about the same length, detail and register, with no reason or explanation in it ("because", "since", "so that"). If the key needs more words, give the distractors the same detail or cut the key down. Each distractor is a believable wrong model. No "all/none of the above", and no absolutes ("always", "never") used only in distractors.
+5. **Read the options without the stem.** If one stands out (longer, more specific, more hedged, or built differently from the rest), rewrite them, even when it is a distractor. The key must not be the option that shares the most parts with the others, which happens when every distractor is the key with one part changed: base some distractors on each other, or use every combination of the parts. Then read them against the stem: the key must not be the only one that echoes its wording or fits its grammar. After any rewrite, confirm again that exactly one option is right, because added detail can make a distractor true.
 6. **Check it against every question already in `.session/key.md`.** The new stem and options must not state an earlier question's answer, rule out one of its options or let the learner work it out, even once that question is graded, and the new question must not be answerable from an earlier stem or option. Take most care after a miss: the easier follow-up can hand over the missed answer.
 7. **Draw the key's letter with a command**, never by choice: `od -An -N2 -tu2 /dev/urandom | awk 'NF {print substr("ABCD", $1 % 4 + 1, 1)}'` (for another number of options, change both the letters and the 4). Draw again if it would be the key a third time in a row.
-8. Commit to `data/<track>/.session/key.md` before posing: the full stem and options, the key letter, the target IDs and each distractor's wrong model. Keep earlier questions in the file, with the learner's answer to each.
+8. Commit to `data/<track>/.session/key.md` before posing: the full stem and options, the key letter, the target IDs, each distractor's wrong model, and a `form:` line showing the check in rule 5 was done: each option's word count and its shape in a few words (`A 9 command, then command · B 8 command, then command · ...`). If one shape differs, or one count is well above or below the rest, rewrite before posing. "Git can't do this" or "none of them" beside three methods is a different shape. Keep earlier questions in the file, with the learner's answer to each.
 
 Delivery: one question per turn, in the turn format from `AGENTS.md` (all tool calls first, then one message: verdict, then the full question, nothing after the last option). The learner gives a letter, a confidence, and a few words on why or "guess" (`B 70, because ...` or `B 70 guess`). Say so with the first question, and that "guess" is never penalised. Tell the learner only "correct" or "incorrect". No explanation, no key and no hint during the probe. If the learner asks for the answer, say it comes at the end.
 
@@ -75,7 +75,7 @@ Confidence and guessing are separate: a learner can guess at 90%, or reason soun
 For each row touched, edit `ledger.md` in place, with the status from the table in section 5:
 - Put **floor** and **ceiling** in the last column, prefixed `F:` and `C:` (for example `F: basic pipeline construction. C: persisting a custom component. Misconception: ...`).
 - Credited at or near the objective's hard end: status `holding`, with `layers` set to what the questions showed (usually R and D). Mark inferred rows `(inferred)` in the note. Never mark `solid` from a probe.
-- Credited only below the hard end, with the rungs above it missed or guessed: `shaky` (or `drill` if a wrong belief showed), with the floor and ceiling filled in.
+- Credited only below the hard end, with the rungs above it missed or guessed: `shaky` (or `drill` if a wrong belief showed), with the floor and ceiling filled in. If the rungs above are still untested, leave it `unseen` with the floor filled in, so a later session finishes it.
 - "I don't know": leave `unseen` and write `gap` in the note.
 - Set `cal`, `miss` and `last`. `cal` is `over` for wrong at >=70%, guesses included, and `under` for right from knowledge at <=50%. For a right guess at >=70%, add `confident guess` to the note.
 

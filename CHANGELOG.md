@@ -6,7 +6,7 @@
 - **What an answer was based on is recorded separately from confidence.** The learner adds a few words on why, or says "guess", which is never penalised. A sound answer counts even at low confidence. A guess earns nothing even at high confidence, and a wrong guess is a gap, not a misconception.
 - **One neutral follow-up.** When the basis isn't clear, the agent asks `What made you pick that?` before the verdict, in the same words whether the answer was right or wrong, at most once per objective. Interview tracks skip it.
 - **Cued answers.** A right answer that came from a clue in the question, its options or an earlier question moves nothing and isn't banked. The idea is asked again without the clue, in the next session if this one ends first.
-- **Questions that don't give themselves away.** Options match in length and detail, and are read without the stem before posing. The key's letter is drawn by a command. Each new question is checked against the earlier ones.
+- **Questions that don't give themselves away.** Options match in length and detail, and are read without the stem before posing, so that neither an odd one out nor the option most like the others gives the key away. The key's letter is drawn by a command. Each new question is checked against the earlier ones.
 - `make check` runs the letter-drawing command from the playbook, and asserts that the follow-up is worded the same in the playbook and `AGENTS.md`.
 
 ### Hands-on exercises
