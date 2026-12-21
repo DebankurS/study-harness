@@ -107,7 +107,7 @@ Chapters and sections that no objective cites are the book's unmatched content. 
 Applies to `/probe`, `/drill` and `/sandbox` on a `Kind: book` track or one with `data/<track>/sources/`. Tiers, `hard` and `needs:` exist only on `Kind: book` syllabi; on other tracks, skip the parts that use them.
 
 **Probe.**
-- **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong or "I don't know", don't probe its dependents this session: set each one's status to `unseen (blocked by <id>)`. A blocked row is not a miss and sets no `miss`, `cal` or `last`. It goes back to plain `unseen` once its foundation is `holding` or better.
+- **Prerequisites gate.** Probe a `needs:` foundation before what depends on it. When the foundation is missed, wrong, guessed (even if right) or "I don't know", don't probe its dependents this session: set each one's status to `unseen (blocked by <id>)`. A blocked row is not a miss and sets no `miss`, `cal` or `last`. It goes back to plain `unseen` once its foundation is `holding` or better. While a foundation is `cued`, re-probe it before its dependents.
 - **Core + hard rows go to the deepest layer.** Escalate until the strand breaks or the learner shows Composition on a scenario built from the book's own problem. Never stop a core + hard strand at Recall.
 
 **Drill.**

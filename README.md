@@ -38,7 +38,7 @@
 - 🎯 **Tests like the real thing.** Practice questions with a hint ladder, and full-length assessments with no feedback until the end.
 - 🛠️ **Has you do the real thing.** Some topics only make sense once you work with them. You solve a hands-on exercise, the agent checks the result, and you explain why it works.
 - 🔁 **Brings misses back.** Missed and shaky questions return in later sessions, and a fresh variant has to pass before a topic counts as learned.
-- ⚖️ **Gives honest verdicts.** Every answer carries a confidence %. A confident miss is treated as a misconception, and readiness is a rule, not a feeling.
+- ⚖️ **Gives honest verdicts.** Every answer carries a confidence %. A confident miss is treated as a misconception (in `/probe`, unless you guessed), and readiness is a rule, not a feeling.
 - 📁 **Keeps no hidden memory.** Every session starts cold and reads plain Markdown files in `data/`. Clear the chat whenever you like; nothing is lost.
 - 🤝 **Works with any coding agent.** Playbooks are plain Markdown. Claude Code also gets slash commands.
 
@@ -110,7 +110,7 @@ If an exercise needs something you don't have, the agent says so before any setu
 
 ### Answering questions
 
-Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Dictated speech ("bee, seventy percent") is interpreted by intent (`docs/rules/voice-input.md`). Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
+Reply with the answer plus a confidence %, for example `B 70`, and optionally your reasoning. In `/probe`, add a few words on why, or say "guess": `B 70 guess`. A guess is recorded as a gap and never held against you. Multi-select: `AC 60`. "I don't know" is a valid answer and is recorded as a gap, not a miss. Dictated speech ("bee, seventy percent") is interpreted by intent (`docs/rules/voice-input.md`). Confidence matters: a wrong answer at high confidence is the strongest sign of a misconception.
 
 ## What a session looks like
 
@@ -192,7 +192,7 @@ The numbers are defaults, editable in [`docs/rules/readiness.md`](docs/rules/rea
 - A fact you can recite but doesn't feel obvious is memorised, not learned. `/drill` aims for the click: loose facts collapsing into a few base facts.
 - Retrieval needs the answer to be inactive. Questions never name their target, topics interleave, and retests within a session use fresh scenarios.
 - Missed and shaky questions return verbatim in later sessions (that's the spacing). A repeat hit only shows you remember the question, so it never promotes a row; after two good repeats a fresh variant has to pass. Full assessments always use new questions.
-- Wrong with high confidence is a committed misconception, the strongest signal. Honest verdicts are the point.
+- Wrong with high confidence is a committed misconception, the strongest signal, unless it was a guess. `/probe` asks which. Honest verdicts are the point.
 - Rows tagged `deep` are taught to understanding, not just tested. `solid` needs a generator for them.
 - Only `/quiz` in a later session can promote a row to `solid`.
 

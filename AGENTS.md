@@ -63,8 +63,9 @@ In many coding agents, the learner sees only the message written after your last
 2. Then write one message, always in this order:
    1. **Verdict** on the previous answer, if there was one: just `Correct.` or `Incorrect.` in `/probe` and `/quiz` practice, on its own line.
    2. **The question**, complete: number, stem and every option, each option on its own line.
-   Explain how to answer (letter + confidence) once, with the first question of the session, never again.
+   Explain how to answer (letter + confidence, and in `/probe` a few words on why or "guess") once, with the first question of the session, never again.
 3. Nothing comes after the last option. Never call a tool after posing the question.
+4. One exception, in `/probe` only: when what an answer was based on isn't clear, the whole message is `What made you pick that?`. The verdict and the next question come on the following turn (`playbooks/probe.md`, section 5).
 
 In `/sandbox`, check results take the verdict's place (each check pass or fail, with what was observed), and the next thing to do takes the question's place. The learner may work for a long time between turns, so the message must stand on its own.
 
