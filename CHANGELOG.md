@@ -17,6 +17,10 @@
 - **Other commands and track kinds:** `/quiz`, `/drill` and `/status` can add an optional `/teach-back` line for a `holding` row that is `deep` or in an area weighing 15% or more. On interview tracks it can raise a ladder level but never lowers one, and is off in Cram mode. It never changes the core count, but it can close an adjacent gap, as `/sandbox` can. The core count reads each objective's latest mock round and its ladder level, not its status, so nothing but a later mock restores it after a weaker one. The talkability map shows a row at its bar as shaky once its status drops. On book tracks the points come from the cited pages.
 - `make check` asserts the playbook's sections, marks and a few key rules, the prepared follow-ups, the written check, the question forms and the second look, and the lines that other playbooks, rules and `AGENTS.md` keep for it.
 
+### Shorter playbooks
+- **`/teach-back` and `/sandbox` are about 30% shorter,** from 8,442 words together to under 6,000. Rules that tracked the same thing in different ways were merged. Steps for a session or a close left unfinished moved to the new on-demand `docs/rules/resume.md`, and rules for accounts, servers and cloud resources to `docs/rules/paid-resources.md`. In simulated sessions before and after, results were comparable and no student message gave a point away (`docs/method.md`).
+- `make check` now also guards the approval, credentials and pause rules for paid resources.
+
 ### Guesses and giveaways in `/probe`
 - **What an answer was based on is recorded separately from confidence.** The learner adds a few words on why, or says "guess", which is never penalised. A sound answer counts even at low confidence. A guess earns nothing even at high confidence, and a wrong guess is a gap, not a misconception.
 - **One neutral follow-up.** When the basis isn't clear, the agent asks `What made you pick that?` before the verdict, in the same words whether the answer was right or wrong, at most once per objective. Interview tracks skip it.

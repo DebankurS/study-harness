@@ -55,6 +55,15 @@ Both were tried together in twenty sessions, with the same ten made-up learners 
 
 A model playing a student can still say too much. Whether it notices during the talk or the second look finds it, that point isn't counted, for or against, and the debrief says so. The rest of the session still counts. That is one more reason a teach-back never sets `solid`: a fresh `/quiz` question has the last word.
 
+**Shorter playbooks, same results.** `/teach-back` and `/sandbox` were then cut from 5,009 and 3,433 words to under 3,500 and 2,500, mostly by letting one rule do the work of several. An agent reads a playbook whole before the session starts, so every word costs time and context. Rare recovery steps moved to `docs/rules/resume.md`, and rules for anything outside the exercise folder to `docs/rules/paid-resources.md`. Five new made-up learners were run on both versions:
+
+| `/teach-back` | Sessions | Messages | Gave a point away | Borderline |
+|---|---|---|---|---|
+| Before the cut | 5 | 44 | 0 | 1 |
+| After the cut | 13 | 124 | 0 | 5 |
+
+Ten of the 13 ran before a review of the cut, whose fixes the last three include. Every ledger result was judged fair in both versions. The judge faulted a detail of the debrief in 1 session before and 3 after. These learners were easier than the ones in the trials above, since the old version gave nothing away either. So the numbers show no harm, not an improvement. Three `/sandbox` cases, one of them cut off and resumed, ended with comparable results before and after. Paid resources, interview tracks, and a teach-back resumed after a cut-off weren't run.
+
 **Pushback means edge cases.** The student doesn't argue or say "wrong". It takes what the learner just said to a limit, a failure or an exception, and asks what happens. A case that doesn't fit lets the learner find the hole and mend it, and what they end up with is what counts. Right explanations get edge cases too, so being pushed carries no verdict. When the pieces are there, the learner tells it once more from the start, to show that they hold together. Teaching waits for the debrief. That is also where anything false said in role is corrected.
 
 **Reasons count, delivery doesn't.** A point given without its reason earns nothing, however fluent it sounds. Neither does a remark that only comes near the point. Filler, rambling and dictation errors cost nothing. If the transcription garbles a point beyond reading, it counts neither way. A clean explanation can take a row to `holding`. It never sets `solid`, for the same reason an exercise doesn't. On an interview track it can raise a level but never lowers one, and it never changes the count of core objectives at their bar, which rests on mock rounds. It can close an adjacent gap, as an exercise can.
@@ -121,4 +130,4 @@ Learner state and books stay private. Everything under `data/` is gitignored, an
 | Source freshness diff, stable IDs, stale-fact re-verification | `/refresh` |
 | Attaching a book to an existing track, page citations on objectives | `/source-add` |
 | Context budget, turn format, read order, write-back | `AGENTS.md` |
-| On-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book) | `docs/rules/` |
+| On-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book, resume) | `docs/rules/` |
