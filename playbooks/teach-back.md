@@ -187,53 +187,53 @@ Set `Stage: retelling` and `Retelling: to come: <every point ID that isn't uncle
 Then go to section 7.
 
 ## 7. Debrief
-Decide the result (section 8), write the debrief, do the write-back, then send the debrief as one message.
+Decide the result (section 8), write the debrief, write back, then send the debrief as one message.
 
 Out of role and in plain words: no layer names, marks or IDs, except in a command or the verdict line. Don't describe the ledger row. In this order:
 1. The overall result in one line.
-2. What was right, in the learner's own words, with nothing added. Then what was wrong, missing or given without a reason, pointing at their words. If they said they were guessing, call it a guess. Give the correct idea for each gap and each `failed` edge case in a line or two, gaps under `## Earlier` included unless since put right. Name a `not reached` point as not covered, without explaining it, or, if the learner stated it, say that its reason wasn't reached. For something `unclear`, say it didn't come through and wasn't counted.
-3. Everything false the student said, and the truth, even if the learner already corrected it: each belief you voiced (also under `## Earlier`, but not `not voiced` ones) and any wrong claim said back.
-4. If the key turned out to be wrong, what changed. If the student gave a point away, which one, and that nothing was raised.
-5. The next action, with a few words on why if it is about another topic, then the readiness verdict. After a gap on a `deep` row, offer `/drill <track> <id>` straight away.
+2. What was right, in the learner's own words, with nothing added. Then what was wrong, missing or given without a reason, pointing at their words. Call a guess a guess. For each gap (also under `## Earlier`, unless since put right) and `failed` edge case, give the correct idea in a line or two. Name a `not reached` point as not covered, without explaining it, or, if the learner stated it, say its reason wasn't reached. Say that anything `unclear` didn't come through and wasn't counted.
+3. Everything false the student said, and the truth, even if already corrected: each belief you voiced (also under `## Earlier`, but not `not voiced` ones) and any wrong claim said back.
+4. If the key was wrong, what changed. If the student gave a point away, which one, and that nothing was raised.
+5. The next action (briefly why, if about another topic), then the readiness verdict. After a gap on a `deep` row, offer `/drill <track> <id>` now.
 
 ## 8. Grade and write back
-If the key turns out to be wrong, fix it and mark the points again from the learner's words.
+If the key is wrong, fix it and mark again from the learner's words.
 
-**First,** settle the marks. A `bare` point without `followed up` becomes `not reached` and keeps the learner's words. An edge case or belief that was never put counts for nothing, and so does a return still owed, though the part's mark stands.
+**First,** settle the marks. A `bare` point without `followed up` becomes `not reached` and keeps the learner's words. An edge case or belief never put counts for nothing. So does a return still owed, but the part's mark stands.
 
-**Nothing to grade.** If every point is then `not reached`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing else. In the same message, correct any belief already voiced and name any point the student gave away. If either side has said the main idea in the conversation, or this message gives it away, do steps 2 and 5 below before deleting the folder, with `Result: stopped before explaining`. One bare statement and a stop ends here: say that it was stated and its reason wasn't reached.
+**Nothing to grade.** If every point is then `not reached`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing else. In the same message, correct any belief already voiced and name any point the student gave away. If either side has said the main idea, or this message gives it away, first do steps 2 and 5, with `Result: stopped before explaining`. One bare statement and a stop ends here: say it was stated without its reason.
 
 **Layers shown:**
-- **Recall:** the main idea is `own`.
-- **Discrimination:** the twin is `separated`.
-- **Composition:** at least one edge case is `held` or `refined`.
+- **Recall:** the main idea `own`.
+- **Discrimination:** the twin `separated`.
+- **Composition:** an edge case `held` or `refined`.
 
-**Explained well** means every point is `own` or `asked`, at least two edge cases are `held` or `refined`, none that was put is `failed` or `open`, and the retelling is `kept`.
+**Explained well** means every point `own` or `asked`, at least two edge cases `held` or `refined`, none `failed` or `open`, and the retelling `kept`.
 
 **Ledger result.** If several rows fit, the lowest applies. Leave anything `unclear` out of every row but the main idea's own:
 
 | What happened | Result |
 |---|---|
-| Explained well | Layers shown are credited, and a row below `holding` goes up to it |
-| Every point `own`, `asked` or `not reached`, but not explained well | Layers shown are credited, status unchanged |
-| Any point `bare` | No layers credited, status unchanged, and the gap goes to the drill queue |
-| The main idea is `unclear` | Status unchanged. Layers shown are credited, unless a point is `bare` |
-| An edge case `failed` | `shaky`, miss `slip`. If it shows a wrong belief (`belief:` on its line), the last row applies |
-| The twin `confused` | `shaky`, miss `disc`, and the gap goes to the drill queue |
-| Any point `missing` | `shaky`, miss `cue`, and the gap goes to the drill queue. On a `deep` row, `drill` |
-| Any point `wrong`, or a voiced belief `accepted` | `drill`, miss `struct`, with the misconception recorded |
+| Explained well | Layers shown credited; a row below `holding` goes up to it |
+| Every point `own`, `asked` or `not reached`, but not explained well | Layers shown credited, status unchanged |
+| Any point `bare` | No layers credited, status unchanged, gap queued |
+| The main idea is `unclear` | Status unchanged. Layers shown credited, unless a point is `bare` |
+| An edge case `failed` | `shaky`, miss `slip`. With `belief:` on its line, the last row applies |
+| The twin `confused` | `shaky`, miss `disc`, gap queued |
+| Any point `missing` | `shaky`, miss `cue`, gap queued. On a `deep` row, `drill` |
+| Any point `wrong`, or a voiced belief `accepted` | `drill`, miss `struct`, misconception recorded |
 
-- Every gap that a fitting row sends to the drill queue still goes there. Only a row that says so credits layers.
-- **Only the first row can move a status up.** `shaky` never lifts a row that is already `drill`. Never set `solid`; a row that is `solid` stays so unless one of the last four rows applies. Never remove a layer.
-- **`Raises: no`:** gaps count as in the table, but no layer is credited and no status goes up.
-- `cal` becomes `over` if a line still says `insisted`. `miss` changes only when one of the last four rows applies.
+- Gaps queued by any fitting row still go to the drill queue. Only a row that says so credits layers.
+- **Only the first row can move a status up.** `shaky` never lifts a `drill` row. Never set `solid`. A `solid` status and `miss` stay as they are unless one of the last four rows applies. Never remove a layer.
+- **`Raises: no`:** gaps still count, but no layer is credited and no status goes up.
+- `cal` becomes `over` if a line still says `insisted`.
 
-**Then write, in this order:**
-1. **answers.md:** in one write, set `Stage: closing` and add `## Result` with the new ledger row in full.
-2. **An open exercise:** if the debrief gives away the idea of an objective on the `- sandbox open:` line, record it per `## Open exercise lines` in `AGENTS.md`.
-3. **ledger.md:** write the row from `## Result`, which holds `status`, `layers`, `cal`, `miss`, `last` (today) and, in the last cell, the misconception if there is one and `teach-back YYYY-MM-DD`, replacing an older one. Keep the rest of the cell, `deep` tags included. When finishing an interrupted close, leave the row alone if it matches neither `## Result` nor `Row at start:`.
-4. **state.md** (under 40 lines): recompute readiness per area and the verdict per `docs/rules/readiness.md`. Add the gaps to the drill queue (max 5), but none only under `## Earlier`. Reword a queue note that this session disproved to what is still owed, or remove it. Take the objective off the queue if the row went to `holding`. Set one next action: `/drill <track> <id>` for a gap. A `failed` edge case with no `belief:` isn't a gap. With no gap, keep the next action already there, unless it was about this row or an edge case `failed`: then a `/quiz <track> <area> practice` in a later session. Keep the lines named in `## Open exercise lines` of `AGENTS.md`.
-5. **log.md:** one entry of at most 4 lines, unless a finished one is already there. Say it was debriefed:
+**Then write, in order:**
+1. **answers.md:** in one write, `Stage: closing` and `## Result` with the full new ledger row.
+2. **An open exercise:** if the debrief gives away an idea it tests, follow `## Open exercise lines` in `AGENTS.md`.
+3. **ledger.md:** write the row from `## Result`: `status`, `layers`, `cal`, `miss`, `last` (today) and, in the last cell, any misconception and `teach-back YYYY-MM-DD`, replacing an older one. Keep the rest of the cell, `deep` tags included. After an interrupted close, leave alone a row that matches neither `## Result` nor `Row at start:`.
+4. **state.md** (under 40 lines): recompute readiness per area and the verdict per `docs/rules/readiness.md`. Add the gaps to the drill queue (max 5), but none only under `## Earlier`. Reword a queue note that this session disproved to what is still owed, or remove it. Take the objective off if the row went to `holding`. Set one next action: `/drill <track> <id>` for a gap. A `failed` edge case with no `belief:` isn't a gap. With no gap, keep the next action already there, unless it was about this row or an edge case `failed`: then `/quiz <track> <area> practice` in a later session. Follow `## Open exercise lines` in `AGENTS.md`.
+5. **log.md:** one entry, at most 4 lines, unless a finished one is there:
    ```
    ## YYYY-MM-DD · teach-back · <id>
    Result: <one line>. Debriefed <id>. Weak: <gaps, or none>. Next: <one line>.
