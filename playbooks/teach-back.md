@@ -191,9 +191,9 @@ Decide the result (section 8), write the debrief, write back, then send the debr
 
 Out of role and in plain words: no layer names, marks or IDs, except in a command or the verdict line. Don't describe the ledger row. In this order:
 1. The overall result in one line.
-2. What was right, in the learner's own words, with nothing added. Then what was wrong, missing or given without a reason, pointing at their words. Call a guess a guess. For each gap (also under `## Earlier`, unless since put right) and `failed` edge case, give the correct idea in a line or two. Name a `not reached` point as not covered, without explaining it, or, if the learner stated it, say its reason wasn't reached. Say that anything `unclear` didn't come through and wasn't counted.
+2. What was right, in the learner's own words, with nothing added. Then what was wrong, missing or given without a reason, pointing at their words. Call a guess a guess. For each gap (also under `## Earlier`, unless since put right) and `failed` edge case, give the correct idea in a line or two. Name a `not reached` point without `gave away` as not covered, without explaining it, or, if the learner stated it, say its reason wasn't reached. Say that anything `unclear` didn't come through and wasn't counted.
 3. Everything false the student said, and the truth, even if already corrected: each belief you voiced (also under `## Earlier`, but not `not voiced` ones) and any wrong claim said back.
-4. If the key was wrong, what changed. If the student gave a point away, which one, and that nothing was raised.
+4. If the key was wrong, what changed. If the student gave a point away, which one, and that it wasn't counted. With `Raises: no`, that nothing was raised.
 5. The next action (briefly why, if about another topic), then the readiness verdict. After a gap on a `deep` row, offer `/drill <track> <id>` now.
 
 ## 8. Grade and write back
@@ -201,7 +201,9 @@ If the key is wrong, fix it and mark again from the learner's words.
 
 **First,** settle the marks. A `bare` point without `followed up` becomes `not reached` and keeps the learner's words. An edge case or belief never put counts for nothing. So does a return still owed, but the part's mark stands.
 
-**Nothing to grade.** If every point is then `not reached`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing else. In the same message, correct any belief already voiced and name any point the student gave away. If either side has said the main idea, or this message gives it away, first do steps 2 and 5, with `Result: stopped before explaining`. One bare statement and a stop ends here: say it was stated without its reason.
+**Second look.** For each point still `own` or `asked`, take the reply its reason is quoted from and reread the student's message just before it. Cover the reply, and write the answer someone who doesn't know the point would most naturally give. If the message, that answer and what the learner had said and still held together hold the point and its reason, or the message made a link that was the learner's to make, the student gave it away. Put `gave away` on its line, keep the learner's words and settle it as `not reached`. Other marks stand. Leave `Raises:` as it is. If you can't reread that message, skip the point.
+
+**Nothing to grade.** If every point is then `not reached`, no line says `gave away`, nothing else was answered and there is no `## Earlier`, say so, delete `.teach-back/`, and write nothing else. In the same message, correct any belief already voiced and name any point the student gave away. If either side has said the main idea, or this message gives it away, first do steps 2 and 5, with `Result: stopped before explaining`. One bare statement and a stop ends here: say it was stated without its reason.
 
 **Layers shown:**
 - **Recall:** the main idea `own`.
@@ -229,7 +231,7 @@ If the key is wrong, fix it and mark again from the learner's words.
 - `cal` becomes `over` if a line still says `insisted`.
 
 **Then write, in order:**
-1. **answers.md:** in one write, `Stage: closing` and `## Result` with the full new ledger row.
+1. **answers.md:** in one write, `Stage: closing`, the settled marks and notes, and `## Result` with the full new ledger row.
 2. **An open exercise:** if the debrief gives away an idea it tests, follow `## Open exercise lines` in `AGENTS.md`.
 3. **ledger.md:** write the row from `## Result`: `status`, `layers`, `cal`, `miss`, `last` (today) and, in the last cell, any misconception and `teach-back YYYY-MM-DD`, replacing an older one. Keep the rest of the cell, `deep` tags included. After an interrupted close, leave alone a row that matches neither `## Result` nor `Row at start:`.
 4. **state.md** (under 40 lines): recompute readiness per area and the verdict per `docs/rules/readiness.md`. Add the gaps to the drill queue (max 5), but none only under `## Earlier`. Reword a queue note that this session disproved to what is still owed, or remove it. Take the objective off if the row went to `holding`. Set one next action: `/drill <track> <id>` for a gap. A `failed` edge case with no `belief:` isn't a gap. With no gap, keep the next action already there, unless it was about this row or an edge case `failed`: then `/quiz <track> <area> practice` in a later session. Follow `## Open exercise lines` in `AGENTS.md`.
