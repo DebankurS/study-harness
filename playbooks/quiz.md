@@ -8,7 +8,7 @@ This is the **practice doctrine**: it makes held knowledge come to mind under te
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Mock round (/quiz)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. The quiz becomes a mock interview round (open questions, no verdicts mid-block, debrief, one row in `assessments.md`).
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Keys cite pages, and `/quiz <track> <area>` for the area holding a chapter the learner just read is the reading-companion flow.
-- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/questions.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `data/<track>/state.md`, optional `data/profile.md`, then `guidelines.md`.
 - Scope slice only: `grep`/`sed` the syllabus rows and ledger rows for the chosen area (all areas for `mixed`: read the ledger table, skip notes).
 - `tail -n 30 data/<track>/log.md` only if the next action refers to a prior session.
@@ -28,12 +28,8 @@ Standing question: *what is the cheapest question that most strengthens, or most
 - **Difficulty** per target from its last outcome: clean success, one notch up; needed hints, hold; miss, one notch down.
 - Match the style the track will really be assessed in, from `guidelines.md` (scenario length, qualifiers, question types). If it has no external assessment, favour scenario and application questions.
 
-## 3. Write each question (the craft)
-1. **Solve it first, then try to break it.** A question solvable by a route that skips the target teaches the wrong thing, so fix or discard it. Confirm it needs nothing beyond the syllabus.
-2. **Verify any fact you are not certain of** before the question exists. Use authoritative sources (official docs, standards, primary texts, or run it). A wrong key grades the learner against a lie.
-3. **Never announce the target.** The scenario itself must make the concept come to mind.
-4. **Option craft.** Every option is a bare claim of the same grain and register, with no reasoning inside the options. Write the correct one first, then mutate it into each distractor, where each distractor is the answer someone holding a *specific, believable* wrong model would give. Eliminable-on-sight options are wasted. No asymmetric bolding. If you can pick the key without knowing the material, regenerate.
-5. **Commit the key** (answer, one-line why, the target ID, mode, and the wrong model behind each distractor) to `data/<track>/.session/key.md` before the learner sees the question. This file is deleted at the end.
+## 3. Write each question
+Every new question follows `docs/rules/questions.md`, closing retests included. Its entry in `key.md` also names the mode.
 
 ## 4. Delivery
 
@@ -46,7 +42,7 @@ Standing question: *what is the cheapest question that most strengthens, or most
 - After a wrong answer, state the verdict plainly and localise the first break without giving the correction. Wait for the next attempt. Reveal only when solved or when the learner asks to end the question.
 - Reveal the key and the wrong-model reason for each distractor **after** the question concludes.
 
-**Full mode (full-length, always)**: the question count and time are the track's real ones, from the `Full assessment length:` line in `guidelines.md`. Ignore any N the learner gives, and say so once. Area mix follows the syllabus weights, with question types and qualifiers as in the real assessment, if there is one. Full assessment questions must all be new (never reuse stems from earlier full assessments), and each must pass the solve-and-shortcut check.
+**Full mode (full-length, always)**: the question count and time are the track's real ones, from the `Full assessment length:` line in `guidelines.md`. Ignore any N the learner gives, and say so once. Area mix follows the syllabus weights, with question types and qualifiers as in the real assessment, if there is one. Full assessment questions must all be new (never reuse stems from earlier full assessments), and each must pass `docs/rules/questions.md`.
 - Context budget: write the whole paper to `data/<track>/.session/paper.md` (stems and options) and the keys to `data/<track>/.session/key.md`, in batches of at most 15 questions so no single generation is huge. Present the paper to the learner in blocks of about 15, one block per turn, and collect answers as a list (`1 B 70, 2 A 90, ...`; multi-select as `3 AC 60`). Record each block's answers in `.session/answers.md` as it arrives.
 - Give **no feedback until every block is answered.** No hints, no verdicts, no "correct" per block.
 - Tell the learner the time budget up front (you cannot time them; they should self-time) and ask them to report their finish time.

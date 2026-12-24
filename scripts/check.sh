@@ -44,7 +44,7 @@ done
 [ -f templates/shared/concepts.md ] || err "missing templates/shared/concepts.md"
 [ -f templates/profile.md ] || err "missing templates/profile.md"
 [ -f templates/plan.md ] || err "missing templates/plan.md"
-for r in deep-topics question-bank freshness readiness voice-input paid-resources; do
+for r in deep-topics questions question-bank freshness readiness voice-input paid-resources; do
   [ -f "docs/rules/$r.md" ] || err "missing docs/rules/$r.md"
 done
 [ -f docs/rules/interview.md ] || err "missing docs/rules/interview.md"
@@ -334,11 +334,14 @@ for n in 1 2 3 4 5 S1; do
 done
 [ "$(grep -cE "${full_row:-^}" "$tmp/assessments.md")" = 5 ] || err "readiness: five full assessments plus an S1 row do not count as 5"
 
-draw=$(sed -n 's/^7\. .*`\(od [^`]*\)`.*/\1/p' playbooks/probe.md)
-[ -n "$draw" ] || err "playbooks/probe.md gives no command to draw the key's letter"
+for p in playbooks/probe.md playbooks/quiz.md playbooks/drill.md; do
+  grep '^- Rules:' "$p" | grep -qF '`docs/rules/questions.md`' || err "$p does not load docs/rules/questions.md"
+done
+draw=$(sed -n 's/^7\. .*`\(od [^`]*\)`.*/\1/p' docs/rules/questions.md)
+[ -n "$draw" ] || err "docs/rules/questions.md gives no command to draw the key's letter"
 draws=$(i=0; while [ $i -lt 60 ]; do sh -c "${draw:-:}"; i=$((i + 1)); done)
-[ "$(echo "$draws" | grep -c '')" = 60 ] || err "probe: a draw of the key's letter does not print exactly one line"
-[ "$(echo "$draws" | sort -u | tr -d '\n')" = ABCD ] || err "probe: 60 draws of the key's letter do not cover exactly A to D"
+[ "$(echo "$draws" | grep -c '')" = 60 ] || err "questions: a draw of the key's letter does not print exactly one line"
+[ "$(echo "$draws" | sort -u | tr -d '\n')" = ABCD ] || err "questions: 60 draws of the key's letter do not cover exactly A to D"
 
 load_context=$(sed -n '/^## 1\. Load context$/,/^## 2\./p' playbooks/sandbox.md)
 open_row=$(echo "$load_context" | sed -n "s/.*\`grep -rl --include=exercise.md '\([^']*\)' data\/<track>\/sandbox\`.*/\1/p")
