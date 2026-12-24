@@ -81,6 +81,7 @@ git clone https://github.com/DebankurS/study-harness.git && cd study-harness
 Open your agent in that folder. Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`. Most other agents read `AGENTS.md` automatically. If yours doesn't, start with: *"Read AGENTS.md and follow it."*
 
 1. **Create a track,** one per learning goal: `/track-new rust-basics`, or `/track-new my-exam https://example.com/exam-guide.pdf`. It asks up to four questions about your goal. With a source (an exam guide, a course outline, a book, official docs) it builds the syllabus from that source only. Without one, it derives a syllabus from your goal, cross-checks it against references, marks it **self-derived**, and asks you to approve it. If you're studying several tracks, you can order them by skill progression in `data/plan.md`. Preparing for a job interview? Pass the job description instead (a file, PDF, link or pasted text): `/track-new acme-backend jd.pdf` makes an **interview track**. It saves a frozen snapshot of the JD, records what the recruiter told you, and asks once for the interview time and your prep hours. It then filters the JD: every item is tiered core, adjacent or noise (ignoring the JD's own "required" labels), syntax and API trivia are dropped, tool lists collapse into the concepts they share, and the syllabus is capped at about 4 objectives per prep hour. You approve it once, with "Filtered out" and "Cut for time" lists showing why each item was left out (see [`docs/rules/interview.md`](docs/rules/interview.md)). An optional resume is treated as claims to verify, not evidence: each relevant claim is measured on a **depth ladder** (define, how it works, trade-offs, failure modes and scale), and a claim below the depth its wording implies is flagged as an overclaim risk, with advice on how to talk about it honestly. On an interview track `/probe` is a fast multiple-choice gap scan, `/quiz` is a **mock interview round** (the agent plays the interviewer, asks 4–6 open questions with at most 2 follow-ups each, gives no verdicts until a debrief of the level reached, what a strong answer includes and any overclaims), and `/drill` repairs a gap or overclaim and retests it with open questions. A **mode** is picked from the time left and announced (Cram: interview within about 24h or under about 3 prep hours, one or two mock-and-patch sprints; Sprint: a few days, scan then mock → drills → mock; Steady: a week or more, the normal loop); you can switch any time, and every mode starts from your current ledger. `/status` shows a **talkability map** (each area solid, shaky or gap) and your risks to frame, and the verdict line reads like `Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)`. **Done** is earned only in mocks (every core objective at its bar, no adjacent gaps, every risk framed once) and can't be set by hand; if the interview passes first, the track shows `Closed — not done` with what was left.
+   Getting ready for a kind of role, with no interview booked? See [Preparing for a role](#preparing-for-a-role).
    Studying from a book? See [Studying from a book](#studying-from-a-book).
 2. **Map what you know, once:** `/probe rust-basics`.
 3. **Study loop:** `/drill rust-basics` to repair the top gap, then `/quiz rust-basics mixed practice 8` every few drills. When a topic is better shown by doing, use `/sandbox rust-basics`. See [Learning by doing](#learning-by-doing). To find out whether you can explain a topic you already get right, use `/teach-back rust-basics`. See [Learning by teaching](#learning-by-teaching).
@@ -97,6 +98,21 @@ Already have a track? `/source-add <track> <file>` attaches a book (up to 3 per 
 With a book attached, `/drill` teaches from the cited pages along the author's reasoning (problem, naive approach, why it breaks, resolution), ends with "read pp. X–Y for the full version", and offers a second book as another angle when the first explanation didn't land. Answer keys cite pages. Code from a PDF is never graded on whitespace. Facts that depend on versions are checked against current docs, and any disagreement is flagged in `syllabus.md` ("book says X (year), docs now say Y"); `/refresh` re-checks only those flags. A book track is done when every core objective is holding, every core + hard objective is solid, and every adjacent objective is holding. The book's text never leaves `data/`.
 
 **Reading companion.** Prefer to read the book yourself? Read a chapter, then run `/quiz <track> <area>` for the area holding that chapter to test it straight away. Rules: [`docs/rules/book.md`](docs/rules/book.md).
+
+### Preparing for a role
+
+A **career track** gets you ready for the jobs you want, not for one posting: `/track-new backend-roles ~/jobs/`. Give it a folder of job descriptions, a skill list, role names, or any mix.
+
+- **First, a talk about the role.** Not about one posting, but the job in general: what it is for, what you would own, what is expected at your level and what makes it hard. You start with your own picture, and the agent says where it agrees or differs and why.
+- **Wider than the postings.** They show what the market asks for. The track adds what the role needs even when no posting says so. If you aim at several kinds of role, each gets an equal share.
+- **Trimmed first.** Many roles are inflated: two jobs in one, long tool lists, asks from the level above. The track cuts what the job doesn't need, shows you each cut with its reason, and lets you put anything back.
+- **Ideas, not trivia.** Tools that rest on the same idea become one objective. Nothing asks you to recite syntax, flags or numbers.
+- **Deep where it counts.** At most 15 core objectives go as far as trade-offs, and up to 5 of those as far as failure and scale. The rest you only need to explain. The syllabus stops at 40, and what doesn't fit waits on a list for later.
+- **Five at a time.** You work on at most 5 open objectives. The next one comes in when one is finished.
+- **Your resume, tested.** Each relevant claim is something to show, not something assumed.
+- **Private.** Your resume, postings and progress stay in the gitignored `data/` folder. Web searches use role and technology names only.
+
+`/quiz` is a mock round for one of your target roles. The verdict reads `Building: 6/14 core in mocks · 11/22 breadth held · 24/36 tested` until you're `Interview-ready`. Keep applying meanwhile. When an interview is booked, make an interview track for that posting. To take in new postings, run `/refresh`, which asks before changing anything and keeps your progress. Rules: [`docs/rules/career.md`](docs/rules/career.md).
 
 ### Learning by doing
 
@@ -204,7 +220,7 @@ Then just ask. For example:
 
 | Command | Playbook | What it does |
 |---|---|---|
-| `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. A job description makes an interview track. |
+| `/track-new <slug> [source]` | [`track-new.md`](playbooks/track-new.md) | Creates a track and its syllabus, from a source or from your goal. One job description makes an interview track; several, a skill list or target roles make a career track. |
 | `/source-add <track> <file>` | [`source-add.md`](playbooks/source-add.md) | Attaches a book (PDF, EPUB, HTML or Markdown) to an existing track and cites its pages on the objectives it covers. The syllabus stays as it is. At most 3 books per track. |
 | `/probe <track> [area]` | [`probe.md`](playbooks/probe.md) | One question at a time. Finds the floor and ceiling of each objective. No teaching. Run once per track. |
 | `/drill <track> [id]` | [`drill.md`](playbooks/drill.md) | Probes briefly, teaches one reasoning step at a time (predict, teach, check), writes generators to notes, retests on fresh questions. Every turn ends with a question. |
@@ -265,7 +281,7 @@ templates/shared/          blank shared-concepts file
 templates/profile.md       blank learner profile template
 templates/plan.md          blank skill-ordered study plan template
 docs/method.md             the principles behind the playbooks
-docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, book)
+docs/rules/                on-demand rules (deep topics, question bank, freshness, readiness, voice input, paid resources, interview, career, book)
 data/                      your tracks (created on first use, never committed)
   profile.md               optional learner profile (background, held topics, deep topics)
   plan.md                  optional skill-ordered track sequence
@@ -276,10 +292,12 @@ data/                      your tracks (created on first use, never committed)
     ledger.md              one row per objective: status, floor/ceiling, calibration, misconception
     notes.md               your generators: a few base facts that explain many answers
     bank.md                missed and shaky questions, re-asked in later sessions
-    assessments.md         one row per full-length assessment (or mock round, on interview tracks), plus whole-target /sandbox exercises
+    assessments.md         one row per full-length assessment (or mock round, on interview and career tracks), plus whole-target /sandbox exercises
     log.md                 append-only session log
     jd.md                  interview tracks only: frozen snapshot of the job description
-    resume.md              interview tracks only, optional: the resume, kept as claims to verify
+    role.md                career tracks only: what each target role is for, owns and expects
+    jds/, demand.md        career tracks only: the job descriptions used, and what they ask for
+    resume.md              interview and career tracks, optional: the resume, kept as claims to verify
     sandbox/<exercise>/    one hands-on exercise: exercise.md (its memory), work/, checks/
     .teach-back/           a /teach-back in progress, deleted when it closes
     sources/<book>/        books: original file, text.md, report.md, index.md (at most 3)

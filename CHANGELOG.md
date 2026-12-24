@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Career tracks
+- **`Kind: career`:** `/track-new` with several job descriptions, a skill list or target roles makes a track aimed at those roles, with no interview date. Rules live in the new on-demand `docs/rules/career.md`, which reuses the interview rules.
+- **Role discussion:** before any syllabus, the agent and the learner talk through the role in general: its purpose, what it owns, what is expected and what is hard. It is kept in `role.md`, seeds the syllabus and informs mock rounds.
+- **Trimming:** inflated asks (several jobs in one, tool piles, asks from the level above, fashion, proxies such as years) are cut before the syllabus is sized. Each cut is shown with its reason and can be undone.
+- **Private by design:** career material stays under `data/`, and web searches never carry the learner's details, resume lines or the companies they are looking at.
+- **Coverage beyond the postings:** a role map adds what the job needs that no posting asks for. Role groups count equally, near-copies and thin postings are left out, and tools that share an idea become one objective.
+- **A humane load:** at most 40 objectives, 15 of them core, with the rest kept on a `## Later` list. At most 5 are open at a time (the focus set). Only core rows need trade-offs, and at most 5 need failure and scale.
+- **Interview-ready:** every core objective at its bar in a mock round, the breadth held, and a mock for every role group. It never says to hold off applying.
+- **`/refresh`** takes in new postings, asks before changing the syllabus, and keeps progress.
+
 ### Learning by teaching
 - **`/teach-back <track> [objective-id]`:** the roles swap. The learner explains a topic, by voice or typing, and the agent plays a student with a problem. The student asks and pushes back with edge cases until the explanation holds up, then asks for the whole thing once more. Its rules forbid saying what is right or giving a missing point away. After three tries on one part that get nowhere it comes back to it once, then offers three choices: try again, leave that part, or end and go to `/drill`.
 - **Prepared follow-ups and a written check:** the key also holds four follow-ups for each point, for when the learner is stuck, each with the easiest answer to it. Before every reply, `answers.md` gets a `Check:` line with the answer someone who doesn't know the point would most naturally give. If the reply and that answer hold the point, the reply is rewritten. An earlier check, on what was left for the learner to supply, still let four clear giveaways through in five trial sessions, so the form of the question is restricted too.

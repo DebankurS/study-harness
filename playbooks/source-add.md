@@ -4,7 +4,7 @@ Arguments: `$ARGUMENTS` → `<track> <file>`. The file is a PDF, EPUB, HTML or M
 
 Read these sections of `docs/rules/book.md`, sliced by heading: `## Ingest and index`, `## Attaching a source`.
 
-If `guidelines.md` says `Kind: interview`, also read `## Yield filter` and `## Tiering` of `docs/rules/interview.md`, sliced by heading. The book changes nothing about what gets tested.
+If `guidelines.md` says `Kind: interview` or `Kind: career`, also read `## Yield filter` and `## Tiering` of `docs/rules/interview.md`, sliced by heading. The book changes nothing about what gets tested.
 
 ## Steps
 

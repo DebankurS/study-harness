@@ -12,6 +12,7 @@ Each exercise lives in `data/<track>/sandbox/<exercise>/`:
 ## 1. Load context
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Sandbox (/sandbox)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Yield filter`, `## Modes`, `## Done`. They decide whether an exercise is allowed now and replace what section 8 writes to `layers` and `assessments.md`.
+- If `guidelines.md` says `Kind: career`, read these sections of `docs/rules/career.md`, sliced by heading: `## Career defaults`, `## Focus set`, `## Career sessions`, `## Interview-ready`. They name the interview sections that replace what section 8 writes to `layers` and `assessments.md`.
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md`, `guidelines.md`.

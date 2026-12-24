@@ -6,6 +6,8 @@ Argument: `$ARGUMENTS` → `[track]`. With no track, give the **cross-track view
 
 If a track's `guidelines.md` says `Kind: interview`, read the `## Talkability map` and `## Done` sections of `docs/rules/interview.md`, sliced by heading. Show its talkability map, risks to frame and verdict line in place of the readiness verdict, and skip the source-staleness flag. If the interview time has passed and the track isn't `Done`, show `Closed — not done` even though `state.md` still holds the progress line. In Cram mode or once closed, recommend `/sandbox` only to close an open exercise or remove paid resources.
 
+If a track's `guidelines.md` says `Kind: career`, read the `## Focus set` and `## Interview-ready` sections of `docs/rules/career.md`, sliced by heading. Show what they name in place of the readiness verdict, and take the recommended command from the focus set. Its risks to frame are the one part of `notes.md` to read.
+
 **Unfinished teach-back.** If `data/<track>/.teach-back/` exists, add one line: `Unfinished: /teach-back on <track>`, with `/teach-back <track>` to continue or debrief it. On an interview track in Cram or once closed, offer only the debrief. Read nothing in the folder and leave it alone.
 
 **Paid resources come first.** If a next action ends with ` · PAID RUNNING: <resources>`, open the reply with the track and those resources, before any table or verdict, even when no exercise is open.
