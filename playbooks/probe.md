@@ -8,7 +8,7 @@ This is the **prober doctrine**: your whole job is a precise map of what the lea
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Gap scan (/probe)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. The probe becomes a fast multiple-choice gap scan across core items and resume claims.
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Probe foundations before what `needs:` them, mark dependents of a missed foundation `unseen (blocked by <id>)`, and take core + hard rows to the deepest layer.
-- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/voice-input.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/questions.md`, `docs/rules/question-bank.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md` (what is held, what is thin, deep topics), `guidelines.md`, and the syllabus and ledger rows for the chosen area (grep the slice).
 - `data/shared/concepts.md` section for any `deep`-tagged rows in scope.
 - Rows already `holding` or `solid` with a recent `last` need no probing. Skip them. Resuming a half-finished probe means starting with any row whose note says `cued, re-probe`, whatever its status, then the first `unseen` row without a `gap` or `blocked by` note.
@@ -34,15 +34,7 @@ Ask, wait, then choose the next question from what the answer showed.
 - **Prefer questions that resolve several rows at once.** A scenario that needs three objectives, answered correctly from knowledge of all three, moves all three edges.
 
 ## 4. Writing the questions
-Same craft as `/quiz`:
-1. Solve it first and try to shortcut it. Fix or discard anything solvable without the target.
-2. Verify any fact you aren't sure of against an authoritative source before it goes into a question or key.
-3. Never announce the target. The scenario must make the concept come to mind.
-4. **Options match.** Each is a bare claim of about the same length, detail and register, with no reason or explanation in it ("because", "since", "so that"). If the key needs more words, give the distractors the same detail or cut the key down. Each distractor is a believable wrong model. No "all/none of the above", and no absolutes ("always", "never") used only in distractors.
-5. **Read the options without the stem.** If one stands out (longer, more specific, more hedged, or built differently from the rest), rewrite them, even when it is a distractor. The key must not be the option that shares the most parts with the others, which happens when every distractor is the key with one part changed: base some distractors on each other, or use every combination of the parts. Then read them against the stem: the key must not be the only one that echoes its wording or fits its grammar. After any rewrite, confirm again that exactly one option is right, because added detail can make a distractor true.
-6. **Check it against every question already in `.session/key.md`.** The new stem and options must not state an earlier question's answer, rule out one of its options or let the learner work it out, even once that question is graded, and the new question must not be answerable from an earlier stem or option. Take most care after a miss: the easier follow-up can hand over the missed answer.
-7. **Draw the key's letter with a command**, never by choice: `od -An -N2 -tu2 /dev/urandom | awk 'NF {print substr("ABCD", $1 % 4 + 1, 1)}'` (for another number of options, change both the letters and the 4). Draw again if it would be the key a third time in a row.
-8. Commit to `data/<track>/.session/key.md` before posing: the full stem and options, the key letter, the target IDs, each distractor's wrong model, and a `form:` line showing the check in rule 5 was done: each option's word count and its shape in a few words (`A 9 command, then command · B 8 command, then command · ...`). If one shape differs, or one count is well above or below the rest, rewrite before posing. "Git can't do this" or "none of them" beside three methods is a different shape. Keep earlier questions in the file, with the learner's answer to each.
+Every question follows `docs/rules/questions.md`.
 
 Delivery: one question per turn, in the turn format from `AGENTS.md` (all tool calls first, then one message: verdict, then the full question, nothing after the last option). The learner gives a letter, a confidence, and a few words on why or "guess" (`B 70, because ...` or `B 70 guess`). Say so with the first question, and that "guess" is never penalised. Tell the learner only "correct" or "incorrect". No explanation, no key and no hint during the probe. If the learner asks for the answer, say it comes at the end.
 

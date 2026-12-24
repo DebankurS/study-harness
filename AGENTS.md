@@ -90,6 +90,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | File | Read when |
 |---|---|
 | `docs/rules/deep-topics.md` | Teaching, testing or probing `deep` rows or using `data/profile.md` |
+| `docs/rules/questions.md` | Writing a new question (`/probe`, `/quiz`, `/drill`) |
 | `docs/rules/question-bank.md` | Re-asking or writing `bank.md` items (`/quiz` practice, `/drill`, `/probe`) |
 | `docs/rules/freshness.md` | Starting `/probe`, `/quiz`, `/drill`, `/sandbox` or `/teach-back` (quick source check), or a track marked `STALE` |
 | `docs/rules/readiness.md` | Stating or recomputing a readiness verdict (`/quiz`, `/drill`, `/sandbox`, `/teach-back`, `/status`) |

@@ -12,7 +12,7 @@ Drill can also be used **proactively** for a `deep`-tagged objective the learner
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Drill repair (/drill)`, `## Depth ladder`, `## Risks to frame`, `## JD judgement defaults`, `## Modes`, `## Done`. Repair the gap or overclaim to its bar, then retest with open questions.
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Drill a `needs:` foundation first, teach from the cited lines along the author's reasoning, and end with the pages to read.
-- Rules: `docs/rules/deep-topics.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
+- Rules: `docs/rules/deep-topics.md`, `docs/rules/questions.md`, `docs/rules/question-bank.md`, `docs/rules/readiness.md`, `docs/rules/voice-input.md`.
 - `state.md`, optional `data/profile.md`, `guidelines.md`.
 - Ledger row(s) for the target, the syllabus line for it, and the matching `notes.md` area section (existing generators are what you build from).
 - Do not load other areas.
@@ -46,7 +46,7 @@ When the steps are in place, ask them to show the **collapse**: which loose fact
 
 ## 6. Retest on fresh surfaces
 (First, as a warm-up in step 2, re-ask up to 2 eligible `bank.md` items for this objective verbatim, per `docs/rules/question-bank.md`. The retest below stays fresh variants.) (practice, not teaching)
-Pose 2–3 assessment-style questions on the repaired concept, using the `/quiz` craft (solve and shortcut-hunt first, never announce the target, believable distractors, key committed to `.session/key.md`). Use **fresh scenarios**, mix in one near-twin confusable from the ledger, and interleave with one earlier item from the same area so retrieval is real. Hold to the same hint ladder (one rung per request) and the same honest verdicts.
+Pose 2–3 assessment-style questions on the repaired concept, written per `docs/rules/questions.md`, as are the questions in steps 2 and 4. Use **fresh scenarios**, mix in one near-twin confusable from the ledger, and interleave with one earlier item from the same area so retrieval is real. Hold to the same hint ladder (one rung per request) and the same honest verdicts.
 
 ## 7. Write back (after each concluded step, so /clear is always safe)
 - **bank.md**: add questions from this session that were missed, shaky, hint-heavy or surrendered; update streaks on re-asked items.

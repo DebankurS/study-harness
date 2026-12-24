@@ -21,6 +21,10 @@
 - **`/teach-back` and `/sandbox` are about 30% shorter,** from 8,442 words together to under 6,000. Rules that tracked the same thing in different ways were merged. Steps for a session or a close left unfinished moved to the new on-demand `docs/rules/resume.md`, and rules for accounts, servers and cloud resources to `docs/rules/paid-resources.md`. In simulated sessions before and after, results were comparable and no student message gave a point away (`docs/method.md`).
 - `make check` now also guards the approval, credentials and pause rules for paid resources.
 
+### One set of question-writing rules
+- **`docs/rules/questions.md`:** `/probe`, `/quiz` and `/drill` now write questions by the same rules, which only `/probe` had in full. The key's letter is drawn by a command, options are read without the question, and each new question is checked against the earlier ones. In simulated practice and drill sessions before this, 10 of 15 keys were B. The form of the options gave nothing away in full assessments, before or after (`docs/method.md`).
+- `make check` checks that all three commands load the file.
+
 ### Guesses and giveaways in `/probe`
 - **What an answer was based on is recorded separately from confidence.** The learner adds a few words on why, or says "guess", which is never penalised. A sound answer counts even at low confidence. A guess earns nothing even at high confidence, and a wrong guess is a gap, not a misconception.
 - **One neutral follow-up.** When the basis isn't clear, the agent asks `What made you pick that?` before the verdict, in the same words whether the answer was right or wrong, at most once per objective. Interview tracks skip it.
