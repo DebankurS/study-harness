@@ -8,6 +8,7 @@ The session lives in `data/<track>/.teach-back/`: `key.md` (a good explanation) 
 
 ## 1. Load context
 - If `guidelines.md` says `Kind: interview`, read these sections of `docs/rules/interview.md`, sliced by heading: `## Teach-back (/teach-back)`, `## Depth ladder`, `## Modes`, `## Talkability map`, `## Done`. Follow them over this playbook where they differ.
+- If `guidelines.md` says `Kind: career`, read these sections of `docs/rules/career.md`, sliced by heading: `## Career defaults`, `## Focus set`, `## Career sessions`, `## Interview-ready`. Follow them over this playbook where they differ.
 - If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Teaching from a book`, `## Grading and citations`, `## Flagged facts`, `## Book readiness`. Points come from the pages the objective cites, and the debrief cites them.
 - Freshness quick check first, per `docs/rules/freshness.md`.
 - Rules: `docs/rules/deep-topics.md`, `docs/rules/voice-input.md`, `docs/rules/readiness.md`.

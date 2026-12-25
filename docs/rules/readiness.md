@@ -2,6 +2,8 @@
 
 Interview tracks (`Kind: interview` in `guidelines.md`) use the `## Talkability map` and `## Done` sections of `docs/rules/interview.md` instead of this verdict.
 
+Career tracks (`Kind: career`) use the `## Interview-ready` section of `docs/rules/career.md` instead of this verdict.
+
 Book tracks: if `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read the `## Book readiness` section of `docs/rules/book.md`, sliced by heading. On `Kind: book` tracks it adds the book target and sets the full-assessment mix; a track that only has attached books keeps this verdict.
 
 **Counting.** A full assessment is a row of `assessments.md` whose `#` is a plain number: `grep -cE '^\| *[0-9]+ *\|' data/<track>/assessments.md`. `S` rows (`S1`, `S2`, ...) are `/sandbox` exercises. They never count towards the number, average, last three, recency or calibration below.

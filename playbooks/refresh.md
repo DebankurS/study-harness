@@ -6,6 +6,8 @@ A track is **stale** when the `Checked:` date in `syllabus.md` (or `Retrieved or
 
 If `guidelines.md` says `Kind: interview`, read the `## Refresh (/refresh)` and `## Done` sections of `docs/rules/interview.md`, sliced by heading. Leave the JD snapshot alone and re-check only the fact sources.
 
+If `guidelines.md` says `Kind: career`, read the `## Career defaults`, `## Career intake`, `## Role discussion`, `## Trimming`, `## Coverage`, `## Career refresh`, `## Focus set` and `## Interview-ready` sections of `docs/rules/career.md`, sliced by heading. They replace steps 2 to 5.
+
 If `guidelines.md` says `Kind: book` or `data/<track>/sources/` exists, read these sections of `docs/rules/book.md`, sliced by heading: `## Flagged facts`. On a `Kind: book` track it replaces steps 2 to 6: re-check only `## Flagged facts` in `syllabus.md` and never re-fetch the book. Steps 7 and 8 still apply.
 
 ## Steps

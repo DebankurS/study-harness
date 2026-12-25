@@ -14,7 +14,7 @@ At the start of a session run `sh scripts/status.sh` and follow its reminder.
 
 | Command | Playbook | Purpose |
 |---|---|---|
-| `/track-new <track> [source]` | `playbooks/track-new.md` | Create `data/<track>/` from `templates/track/` and build the syllabus from a source (a job description makes an interview track), or from the learner's goal when there is none |
+| `/track-new <track> [source]` | `playbooks/track-new.md` | Create `data/<track>/` from `templates/track/` and build the syllabus from a source (one job description makes an interview track; several, a skill list or target roles make a career track), or from the learner's goal when there is none |
 | `/source-add <track> <file>` | `playbooks/source-add.md` | Attach a book (PDF, EPUB, HTML or Markdown, up to 3 per track) to an existing track and map its pages onto the objectives, without changing the syllabus |
 | `/probe <track> [area]` | `playbooks/probe.md` | One-time map of what you already know: bracket each objective with a floor and a ceiling, no teaching |
 | `/quiz <track> [area\|mixed] [full\|practice] [N]` | `playbooks/quiz.md` | Questions graded honestly, results written to the ledger |
@@ -37,12 +37,16 @@ data/<track>/
   ledger.md       One table row per syllabus ID: status, demonstrated layer, calibration, misconceptions, confusables.
   notes.md        The learner's distilled "generators" (few base facts that explain many), sectioned by area.
   bank.md         Missed and shaky questions, kept to be re-asked in later sessions. Max 40 active. Read by area slice.
-  assessments.md  One row per full-length assessment (or mock round, on interview tracks), plus `S` rows for /sandbox. Source of the readiness verdict. Small; read whole.
+  assessments.md  One row per full-length assessment (or mock round, on interview and career tracks), plus `S` rows for /sandbox. Source of the readiness verdict. Small; read whole.
   log.md          Append-only, one short entry per session. Never read in full.
   sandbox/<exercise>/  One hands-on exercise: exercise.md (<= 40 lines, longer only for a whole-target exercise's objectives; read first), work/, checks/. One open at a time.
   .teach-back/    A /teach-back in progress: key.md (the points, fixed first) and answers.md (what the learner has shown). Deleted after write-back.
   jd.md           Interview tracks only. Frozen job-description snapshot: the track's source.
-  resume.md       Interview tracks only, optional. The resume, kept as claims to verify.
+  resume.md       Interview and career tracks, optional. The resume, kept as claims to verify.
+  role.md         Career tracks only. What each target role is for, owns and expects, as discussed with the learner (<= 40 lines).
+  jds/            Career tracks only. The picked job descriptions, unedited.
+  demand.md       Career tracks only. Which concepts the roles ask for, counted per role group. Read only by /track-new and /refresh.
+  skill-list.md   Career tracks only, optional. The learner's own skill list, unedited.
 data/profile.md           Optional learner profile (background, held topics, deep topics) from templates/profile.md.
 data/plan.md              Optional skill-ordered sequence of tracks from templates/plan.md (display and recommendation order).
 data/shared/concepts.md   Generators for deep-understanding topics, learned once and reused across tracks.
@@ -97,6 +101,7 @@ Read these only when the task needs them. Each playbook names the ones it loads.
 | `docs/rules/voice-input.md` | Interpreting a learner's answer (any interactive session) |
 | `docs/rules/paid-resources.md` | Offering a `/sandbox` option that needs anything outside the exercise folder, free or paid, or an exercise that lists a resource under `## Resources` |
 | `docs/rules/interview.md` | Any command on a track whose `guidelines.md` says `Kind: interview`, or `/track-new` with a job description |
+| `docs/rules/career.md` | Any command on a track whose `guidelines.md` says `Kind: career`, or `/track-new` with several job descriptions, a skill list or target roles (by `## ` section) |
 | `docs/rules/book.md` | Ingesting a book with `scripts/ingest.sh`, attaching one with `/source-add`, reading a track's book through its `index.md`, or `/track-new` with a book file (by `## ` section) |
 | `docs/rules/resume.md` | `/teach-back` or `/sandbox` finds a session or a close left unfinished (by `## ` section) |
 | `docs/method.md` | Changing a playbook or the method itself |

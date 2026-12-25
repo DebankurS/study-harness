@@ -84,6 +84,23 @@ check_rule_pointers() {
     echo "$ptr" | grep -q '`## ' || err "$p points at $rule without naming the sections to read"
   done
 }
+check_rule_pointers docs/rules/career.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/teach-back.md playbooks/status.md playbooks/refresh.md docs/rules/readiness.md
+for h in 'Career defaults' 'Career intake' 'Role discussion' 'Trimming' 'Coverage' 'Focus set' 'Career sessions' 'Interview-ready' 'Career refresh'; do
+  grep -qxF "## $h" docs/rules/career.md 2>/dev/null || err "career rule lost its '## $h' section"
+done
+for p in track-new probe quiz drill sandbox teach-back status refresh; do
+  grep 'docs/rules/career.md' "playbooks/$p.md" | grep -q 'Kind: career' || err "playbooks/$p.md does not hand Kind: career tracks to docs/rules/career.md"
+done
+for c in probe quiz drill sandbox teach-back; do
+  sed -n '/^## Career sessions$/,/^## Interview-ready$/p' docs/rules/career.md | grep -F -- "- **\`/$c\`:**" | grep -qF 'docs/rules/interview.md' || err "docs/rules/career.md '## Career sessions' does not cover /$c"
+done
+grep -qF 'Web searches use role and technology names only' docs/rules/career.md || err "docs/rules/career.md lost its rule on what web searches may carry"
+for p in playbooks/track-new.md docs/rules/career.md; do
+  grep -qF '/track-new <slug> to finish setup' "$p" || err "$p does not resume an unfinished career setup"
+done
+grep '^- Kind: standard' templates/track/guidelines.md | grep -q 'career' || err "guidelines template's 'Kind:' line does not list career"
+grep -q '^## Career' templates/track/guidelines.md || err "guidelines template has no Career section"
+grep -qF 'delete its `## Career` section' playbooks/track-new.md || err "playbooks/track-new.md does not delete the template's Career section on other tracks"
 check_rule_pointers playbooks/quiz.md playbooks/sandbox.md
 check_rule_pointers playbooks/drill.md playbooks/sandbox.md
 check_rule_pointers docs/rules/interview.md playbooks/track-new.md playbooks/probe.md playbooks/quiz.md playbooks/drill.md playbooks/sandbox.md playbooks/status.md playbooks/refresh.md playbooks/teach-back.md docs/rules/readiness.md
@@ -322,6 +339,11 @@ out_job=$(sh "$tmp/scripts/status.sh")
 echo "$out_job" | grep -qF -- '- job | Done: 9/12 core · 0 adjacent gaps · 2/3 risks framed · interview in 18h (2026-12-12 10:00)' || err "status.sh: interview track not listed with its progress line and interview time"
 echo "$out_job" | grep -q '^- job | .*STALE' && err "status.sh: interview track flagged STALE"
 echo "$out_job" | grep -q '^- demo | .* | STALE:' || err "status.sh: standard track no longer flagged STALE beside an interview track"
+cp -R templates/track "$tmp/data/roles"
+sed 's/^- Kind: standard.*/- Kind: career/' templates/track/guidelines.md > "$tmp/data/roles/guidelines.md"
+sed 's/{{YYYY-MM-DD}}/2020-01-01/' templates/track/syllabus.md > "$tmp/data/roles/syllabus.md"
+awk '/^## Readiness verdict/{print; getline; print "Building: 6/14 core in mocks · 11/22 breadth held · 24/36 tested"; next} {print}' templates/track/state.md > "$tmp/data/roles/state.md"
+sh "$tmp/scripts/status.sh" | grep '^- roles | Building: 6/14 core in mocks · 11/22 breadth held · 24/36 tested | ' | grep -q 'STALE:' || err "status.sh: career track not listed with its progress line, or not flagged STALE"
 cp -R templates/track "$tmp/data/lab"
 awk '/^## Next action/{print; getline; print "/sandbox lab: run the checks again · PAID RUNNING: rented machine, disk (stopped, still billed)"; next} {print}' templates/track/state.md > "$tmp/data/lab/state.md"
 sh "$tmp/scripts/status.sh" | grep -q '^- lab | .* | next: .* · PAID RUNNING: rented machine, disk (stopped, still billed)$' || err "status.sh: paid resources still running not shown on the next-action line"
